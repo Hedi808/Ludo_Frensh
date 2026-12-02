@@ -1,5 +1,9 @@
 # LudoFrench
 
+## Phase 3: a teaching partner with a voice
+
+Give children time to answer. Ludo looks down at the paint the teacher actually chose, shows how it reaches the paper, and looks back to listen. A question is an invitation: his eyes and brush must not give away its answer. Praise is for the class’s effort. The teacher can quiet the room, stop the voice, repeat a word, or skip a gesture at any time.
+
 ## Phase 2: the living painting studio
 
 Give the group a place to visit rather than another page to read. Ludo can greet the children, listen while they repeat a word, direct a brush toward the easel and encourage another look. The teacher can explore a colour, choose a pigment, paint a recognisable shape, pause, repeat or clear it, and ask the group what changed. A short revision lets the group return to the pots before leaving.

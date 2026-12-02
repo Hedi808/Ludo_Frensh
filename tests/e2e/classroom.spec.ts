@@ -332,12 +332,8 @@ test('projector frame, local controls, fullscreen, mobile layout and reduced mot
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.getByRole('button', { name: '4 Bravo !', exact: true }).click();
   await expect(page.getByTestId('celebration')).toBeVisible();
-  expect(
-    await page
-      .locator('.celebration i')
-      .first()
-      .evaluate((e) => parseFloat(getComputedStyle(e).animationDuration)),
-  ).toBeLessThan(0.001);
+  await expect(page.locator('.celebration i')).toHaveCount(0);
+  await expect(page.locator('.bravo-ribbon')).toHaveCSS('animation-name', 'none');
   await page.getByRole('button', { name: 'Recommencer', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Recommencer', exact: true }).click();
   await expect(page.getByTestId('stage')).toHaveAttribute('data-step', '0');

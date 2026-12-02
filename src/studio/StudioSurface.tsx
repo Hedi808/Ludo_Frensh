@@ -18,6 +18,8 @@ import {
 } from '../../shared/lesson';
 import { studioTime } from '../lib/studioClock';
 import type { Graphics } from './settings';
+import type { Beat } from '../../shared/studioMix';
+import { painted } from './direction';
 const Live = lazy(() => import('./LiveStudio'));
 class RenderBoundary extends Component<
   { children: ReactNode; fail: () => void },
@@ -61,7 +63,7 @@ function IllustratedPaint({ s, reduced }: { s: Lesson; reduced: boolean }) {
     let frame = 0;
     const tick = () => {
       const p = reduced && s.stroke ? 1 : paintFraction(s.stroke, studioTime());
-      rect.current?.setAttribute('y', String((1 - p) * 100));
+      rect.current?.setAttribute('y', String((1 - painted(p)) * 100));
       if (p < 1 && s.stroke && !s.paused) frame = requestAnimationFrame(tick);
     };
     tick();
@@ -93,6 +95,7 @@ export function StudioSurface({
   s,
   say,
   party,
+  beat,
   g,
   reduced,
   ready,
@@ -101,6 +104,7 @@ export function StudioSurface({
   s: Lesson;
   say: Voice | null;
   party: number;
+  beat: Beat | null;
   g: Graphics;
   reduced: boolean;
   ready: boolean;
@@ -137,6 +141,7 @@ export function StudioSurface({
       className="studio-lens"
       ref={host}
       data-renderer={actual ? 'live' : live ? 'loading' : 'illustrated'}
+      data-beat={beat?.name || 'rest'}
     >
       <div className="stage-art">
         <img
@@ -165,6 +170,7 @@ export function StudioSurface({
                 lesson={s}
                 say={say}
                 party={party}
+                beat={beat}
                 quality={g.effective}
                 reduced={reduced}
                 ready={ready}

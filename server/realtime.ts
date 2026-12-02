@@ -2,6 +2,7 @@ import { Server } from 'socket.io';
 import type { Server as HttpServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { applyCommand, isCommand } from '../shared/lesson.ts';
+import { beatFor } from '../shared/cueSheet.ts';
 import type { ClientEvents, Role, ServerEvents } from '../shared/protocol.ts';
 import { createRoom, detach, newTeacherToken, sweepRooms, viewOf } from './sessions.ts';
 import type { Room } from './sessions.ts';
@@ -121,11 +122,15 @@ export function attachRealtime(http: HttpServer) {
     socket.on('command', (command) => {
       if (!bound() || !room || !isCommand(command)) return;
       if (role === 'teacher' && !room.screen) return;
-      const result = applyCommand(room.lesson, command, Date.now());
+      const now = Date.now(),
+        before = room.lesson;
+      const result = applyCommand(before, command, now);
       if (result.state !== room.lesson) {
         room.lesson = result.state;
         send(room);
       }
+      const name = beatFor(before, command, result.state);
+      if (name) io.to(room.code).emit('cue', { kind: 'beat', beat: { name, at: now } });
       for (const cue of result.cues) io.to(room.code).emit('cue', cue);
     });
     socket.on('pointer:move', (delta) => {
@@ -157,6 +162,18 @@ export function attachRealtime(http: HttpServer) {
       )
         return;
       room.audioReady = ready;
+      send(room);
+    });
+    socket.on('audio:speaking', (playing) => {
+      if (
+        !bound() ||
+        !room ||
+        role !== 'screen' ||
+        typeof playing !== 'boolean' ||
+        playing === room.speaking
+      )
+        return;
+      room.speaking = playing;
       send(room);
     });
     socket.on('room:leave', () => {

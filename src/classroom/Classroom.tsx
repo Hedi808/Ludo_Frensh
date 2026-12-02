@@ -34,7 +34,7 @@ export default function Classroom() {
   const graphics = useGraphics(),
     reduced = useReducedMotion();
   const presentation = usePresentation();
-  const fx = useFeedback(s, room.ready);
+  const fx = useFeedback(s, room.ready, room.view?.code, reduced);
   const close = useCallback(() => setPair(false), []);
   const { send } = room;
   useEffect(() => {
@@ -68,7 +68,13 @@ export default function Classroom() {
   const paired = room.ready && room.view?.teacherOnline;
   const silent = s.muted || s.volume === 0;
   return (
-    <div className="classroom" data-presentation={presentation.mode}>
+    <div
+      className="classroom"
+      data-presentation={presentation.mode}
+      data-calm={s.calm}
+      data-quiet={s.calm || reduced}
+      data-speaking={fx.say || ''}
+    >
       <header className="topbar">
         <div className="topbar-inner page-width">
           <div className="brand-cluster">
@@ -122,6 +128,7 @@ export default function Classroom() {
         ready={room.ready}
         restart={() => setReset(true)}
         party={fx.party}
+        beat={fx.beat}
         graphics={graphics}
         reduced={reduced}
       />
@@ -131,7 +138,9 @@ export default function Classroom() {
         spotlight={s.spotlight}
         start={room.view?.pointer || center}
       />
-      {fx.party > 0 && <Celebration key={fx.party} />}
+      {fx.party > 0 && (
+        <Celebration key={fx.party} name={fx.beat?.name} quiet={s.calm || reduced} />
+      )}
       {fx.locked && (
         <button className="sound-unlock btn primary" onClick={() => void fx.unlock()}>
           <AudioLines /> Activer le son en classe

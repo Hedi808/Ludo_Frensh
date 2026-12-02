@@ -1,0 +1,134 @@
+{
+    "intro":  {
+                  "id":  "intro",
+                  "text":  "Bonjour les amis ! Bienvenue dans mon atelier !",
+                  "path":  "/audio/directed/intro.mp3",
+                  "duration":  5.239,
+                  "source":  "Microsoft Hortense Desktop (fr-FR)",
+                  "rights":  "System voice; distribution terms require review before commercial release.",
+                  "context":  "welcome",
+                  "fallback":  {
+                                   "duration":  4.791,
+                                   "path":  "/audio/intro.mp3",
+                                   "text":  "Bonjour ! Découvrons les couleurs avec Ludo !"
+                               }
+              },
+    "rouge":  {
+                  "id":  "rouge",
+                  "text":  "Rouge.",
+                  "path":  "/audio/rouge.mp3",
+                  "duration":  1.559,
+                  "source":  "Microsoft Hortense Desktop (fr-FR)",
+                  "rights":  "System voice; distribution terms require review before commercial release.",
+                  "context":  "discovery / repeat",
+                  "fallback":  null
+              },
+    "bleu":  {
+                 "id":  "bleu",
+                 "text":  "Bleu.",
+                 "path":  "/audio/bleu.mp3",
+                 "duration":  1.412,
+                 "source":  "Microsoft Hortense Desktop (fr-FR)",
+                 "rights":  "System voice; distribution terms require review before commercial release.",
+                 "context":  "discovery / repeat",
+                 "fallback":  null
+             },
+    "jaune":  {
+                  "id":  "jaune",
+                  "text":  "Jaune.",
+                  "path":  "/audio/jaune.mp3",
+                  "duration":  1.457,
+                  "source":  "Microsoft Hortense Desktop (fr-FR)",
+                  "rights":  "System voice; distribution terms require review before commercial release.",
+                  "context":  "discovery / repeat",
+                  "fallback":  null
+              },
+    "vert":  {
+                 "id":  "vert",
+                 "text":  "Vert.",
+                 "path":  "/audio/vert.mp3",
+                 "duration":  1.555,
+                 "source":  "Microsoft Hortense Desktop (fr-FR)",
+                 "rights":  "System voice; distribution terms require review before commercial release.",
+                 "context":  "discovery / repeat",
+                 "fallback":  null
+             },
+    "find-rouge":  {
+                       "id":  "find-rouge",
+                       "text":  "Où est le rouge ?",
+                       "path":  "/audio/find-rouge.mp3",
+                       "duration":  1.854,
+                       "source":  "Microsoft Hortense Desktop (fr-FR)",
+                       "rights":  "System voice; distribution terms require review before commercial release.",
+                       "context":  "guided question",
+                       "fallback":  null
+                   },
+    "find-bleu":  {
+                      "id":  "find-bleu",
+                      "text":  "Où est le bleu ?",
+                      "path":  "/audio/find-bleu.mp3",
+                      "duration":  1.678,
+                      "source":  "Microsoft Hortense Desktop (fr-FR)",
+                      "rights":  "System voice; distribution terms require review before commercial release.",
+                      "context":  "guided question",
+                      "fallback":  null
+                  },
+    "find-jaune":  {
+                       "id":  "find-jaune",
+                       "text":  "Où est le jaune ?",
+                       "path":  "/audio/find-jaune.mp3",
+                       "duration":  1.81,
+                       "source":  "Microsoft Hortense Desktop (fr-FR)",
+                       "rights":  "System voice; distribution terms require review before commercial release.",
+                       "context":  "guided question",
+                       "fallback":  null
+                   },
+    "find-vert":  {
+                      "id":  "find-vert",
+                      "text":  "Où est le vert ?",
+                      "path":  "/audio/find-vert.mp3",
+                      "duration":  1.83,
+                      "source":  "Microsoft Hortense Desktop (fr-FR)",
+                      "rights":  "System voice; distribution terms require review before commercial release.",
+                      "context":  "guided question",
+                      "fallback":  null
+                  },
+    "yes":  {
+                "id":  "yes",
+                "text":  "Oui, bravo !",
+                "path":  "/audio/yes.mp3",
+                "duration":  2.091,
+                "source":  "Microsoft Hortense Desktop (fr-FR)",
+                "rights":  "System voice; distribution terms require review before commercial release.",
+                "context":  "group participation",
+                "fallback":  null
+            },
+    "again":  {
+                  "id":  "again",
+                  "text":  "Regardons encore une fois.",
+                  "path":  "/audio/directed/again.mp3",
+                  "duration":  2.726,
+                  "source":  "Microsoft Hortense Desktop (fr-FR)",
+                  "rights":  "System voice; distribution terms require review before commercial release.",
+                  "context":  "gentle retry",
+                  "fallback":  {
+                                   "duration":  2.391,
+                                   "path":  "/audio/again.mp3",
+                                   "text":  "Regardons encore."
+                               }
+              },
+    "bravo":  {
+                  "id":  "bravo",
+                  "text":  "Très bel effort ! À bientôt, les artistes !",
+                  "path":  "/audio/directed/bravo.mp3",
+                  "duration":  5.743,
+                  "source":  "Microsoft Hortense Desktop (fr-FR)",
+                  "rights":  "System voice; distribution terms require review before commercial release.",
+                  "context":  "conclusion",
+                  "fallback":  {
+                                   "duration":  2.507,
+                                   "path":  "/audio/bravo.mp3",
+                                   "text":  "Bravo les artistes !"
+                               }
+              }
+}

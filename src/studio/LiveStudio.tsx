@@ -25,6 +25,8 @@ import {
   COLORS,
   colorOf,
   paintFraction,
+  PAINT_MARK_IN,
+  PAINT_MARK_OUT,
   type Color,
   type Command,
   type Lesson,
@@ -34,11 +36,15 @@ import { studioTime } from '../lib/studioClock';
 import { articulate } from './actor';
 import { bindStudio, type Target } from './input';
 import type { Quality } from './settings';
+import type { Beat } from '../../shared/studioMix';
+import { sound } from '../lib/sound';
+import { contactMatte } from './contactMatte';
 
 export interface LiveProps {
   lesson: Lesson;
   say: Voice | null;
   party: number;
+  beat: Beat | null;
   quality: Exclude<Quality, 'illustrated'>;
   reduced: boolean;
   ready: boolean;
@@ -125,7 +131,7 @@ function Cast(props: LiveProps) {
       src.parent!.add(ghost);
       return ghost;
     });
-    const dab = new Mesh(new SphereGeometry(0.093, 16, 10), brushMat);
+    const dab = new Mesh(new SphereGeometry(0.043, 12, 8), brushMat);
     root.add(dab);
     dab.visible = false;
     const pots = COLORS.map((c) => root.getObjectByName(`Pot_${c}`)!);
@@ -136,6 +142,22 @@ function Cast(props: LiveProps) {
       item.traverse((o) => {
         if (o instanceof Mesh) o.material = glaze;
       });
+    // An easel-side sample cup uses the same pot sculpt and glaze. The four
+    // bench pots and their hit proxies never leave the children's answer row.
+    const easel = root.getObjectByName('WelcomePainting')!.parent!;
+    const cups = pots.map((p) => {
+      const cup = p.clone(true);
+      cup.name = 'Easel sample';
+      cup.scale.setScalar(0.29);
+      cup.position.set(-0.12, 1.409, 0.21);
+      cup.visible = false;
+      easel.add(cup);
+      return cup;
+    });
+    const actor = articulate(root, shapes as Record<Color, Object3D>);
+    const matte = contactMatte();
+    root.add(matte.mesh);
+    const fox = root.getObjectByName('Ludo')!;
     const invisible = new MeshBasicMaterial({ visible: false });
     const targets: Mesh[] = [];
     pots.forEach((pot, i) => {
@@ -167,9 +189,13 @@ function Cast(props: LiveProps) {
       homes,
       targets,
       invisible,
-      pose: articulate(root),
+      actor,
+      cups,
+      matte,
+      fox,
       welcome: root.getObjectByName('WelcomePainting')!,
       dispose() {
+        matte.dispose();
         common.dispose();
         glaze.dispose();
         brushMat.dispose();
@@ -184,14 +210,12 @@ function Cast(props: LiveProps) {
   const latest = useRef(props);
   latest.current = props;
   const hover = useRef<Target>(null),
-    birth = useRef(performance.now()),
-    time = useRef(0),
     marked = useRef(false);
   const ray = useMemo(() => new Raycaster(), []),
     uv = useMemo(() => new Vector2(), []);
-  const dabFrom = useMemo(() => new Vector3(), []),
-    dabTo = useMemo(() => new Vector3(), []);
   const samples = useRef({
+    profile: new URLSearchParams(location.search).has('motionProfile'),
+    poseMs: 0,
     times: [] as number[],
     prev: 0,
     downshift: false,
@@ -208,7 +232,6 @@ function Cast(props: LiveProps) {
     };
   }, [scene, probe]);
   useLayoutEffect(() => {
-    birth.current = performance.now();
     invalidate();
   }, [
     props.lesson.step,
@@ -236,10 +259,12 @@ function Cast(props: LiveProps) {
         null) as Target;
       const actual =
         target === 'canvas' && latest.current.lesson.activity !== 'paint' ? null : target;
-      hover.current = actual;
-      canvas.style.cursor = actual ? 'pointer' : '';
-      canvas.dataset.hover = actual ?? '';
-      invalidate();
+      if (hover.current !== actual) {
+        hover.current = actual;
+        canvas.style.cursor = actual ? 'pointer' : '';
+        canvas.dataset.hover = actual ?? '';
+        invalidate();
+      }
       if (select && actual) {
         if (actual === 'canvas') latest.current.send({ type: 'applyPaint' });
         else latest.current.send({ type: 'swatch', color: actual });
@@ -249,6 +274,7 @@ function Cast(props: LiveProps) {
     const off = bindStudio({
       hit,
       focus: (target) => {
+        if (hover.current === target) return;
         hover.current = target;
         canvas.dataset.hover = target ?? '';
         invalidate();
@@ -294,22 +320,35 @@ function Cast(props: LiveProps) {
   useFrame((_, dt) => {
     const s = latest.current.lesson,
       now = performance.now(),
-      clock = studioTime(),
-      age = (now - birth.current) / 1000;
-    if (!s.paused) time.current += Math.min(0.1, dt);
+      clock = studioTime();
     const p = paintFraction(s.stroke, clock),
       demo = s.activity === 'paint',
       word = s.step >= 1 && s.step <= 4 ? colorOf(s.step) : null;
-    rig.brushMat.color.set(tint[s.pigment || word || 'rouge']);
+    const inkColor = demo && s.stroke && p < 1 ? s.stroke.color : s.pigment || word || 'rouge';
+    rig.brushMat.color.set(
+      s.step >= 5 && s.step <= 8 && s.activity === 'guide'
+        ? s.choice && (s.outcome === 'correct' || s.outcome === 'revealed')
+          ? tint[s.choice]
+          : '#bb8451'
+        : tint[inkColor],
+    );
     rig.welcome.visible = !demo && (!word || s.activity === 'review');
     for (const c of COLORS) {
       const shape = rig.shapes[c]!,
         m = rig.shapeMats[c]!;
       shape.visible = !!word && word === c && s.activity !== 'review' && (!demo || !!s.stroke);
+      const arrival =
+        latest.current.beat?.name === 'word' && !demo && !latest.current.reduced
+          ? MathUtils.clamp((clock - latest.current.beat.at) / 320, 0, 1)
+          : 1;
+      if (!s.paused) shape.scale.setScalar(1 - 0.065 * (1 - arrival) ** 2);
       if (demo && s.stroke) {
         rig.inks[c]!.value = 1;
         m.color.set(tint[s.stroke.color]);
-        rig.clip.constant = 1.55 + 2.65 * (latest.current.reduced ? 1 : p);
+        if (word) rig.clip.constant = rig.actor.work.frontier(word, latest.current.reduced ? 1 : p);
+        m.roughness = latest.current.reduced
+          ? 0.61
+          : 0.35 + 0.26 * Math.min(1, Math.max(0, (p - 0.88) / 0.12));
         if (!m.clippingPlanes) {
           m.clippingPlanes = [rig.clip];
           m.needsUpdate = true;
@@ -317,6 +356,7 @@ function Cast(props: LiveProps) {
       } else {
         rig.inks[c]!.value = 0;
         m.color.set(0xffffff);
+        m.roughness = 0.61;
         if (m.clippingPlanes) {
           m.clippingPlanes = null;
           m.needsUpdate = true;
@@ -329,6 +369,7 @@ function Cast(props: LiveProps) {
         focused = hover.current === c;
       rig.ghosts[i].visible = demo && word === c && (!s.stroke || p < 1);
       const pot = rig.pots[i];
+      rig.cups[i].visible = demo && !!s.pigment && inkColor === c;
       const target = rig.homes[i] + (focused ? 0.17 : chosen ? 0.085 : 0);
       pot.position.y = MathUtils.lerp(
         pot.position.y,
@@ -336,31 +377,44 @@ function Cast(props: LiveProps) {
         latest.current.reduced ? 1 : 1 - Math.exp(-Math.min(dt, 0.15) * 15),
       );
     }
-    const state = rig.pose(
+    const profile = samples.current.profile,
+      poseStart = profile ? performance.now() : 0;
+    const state = rig.actor.pose(
       s,
+      latest.current.beat,
       latest.current.say,
-      latest.current.party,
+      sound.envelope(),
       clock,
-      time.current,
-      age,
       dt,
       hover.current,
       latest.current.reduced,
+      rig.cups[COLORS.indexOf(inkColor)],
     );
-    if (canvas.dataset.mood !== state) canvas.dataset.mood = state;
+    if (profile) samples.current.poseMs += performance.now() - poseStart;
+    rig.matte.mesh.position.set(rig.fox.position.x, 0.014, rig.fox.position.z + 0.12);
+    if (canvas.dataset.mood !== state.gesture) canvas.dataset.mood = state.gesture;
+    if (canvas.dataset.expression !== state.expression)
+      canvas.dataset.expression = state.expression;
+    if (canvas.dataset.focus !== state.focus) canvas.dataset.focus = state.focus;
+    const jaw = String(Math.round(state.aperture * 100));
+    if (canvas.dataset.jaw !== jaw) canvas.dataset.jaw = jaw;
     const ex = word ?? 'landscape',
       ink = s.stroke?.color ?? '';
     if (canvas.dataset.example !== ex) canvas.dataset.example = ex;
     if (canvas.dataset.ink !== ink) canvas.dataset.ink = ink;
-    rig.dab.visible = demo && !!s.stroke && p > 0 && p < 1 && !latest.current.reduced;
+    rig.dab.visible =
+      demo &&
+      !!s.stroke &&
+      p >= PAINT_MARK_IN &&
+      p <= PAINT_MARK_OUT &&
+      !latest.current.reduced &&
+      state.gesture === 'paint';
     if (rig.dab.visible) {
-      const u = (p * 3) % 1;
-      rig.tip.localToWorld(dabFrom.set(0, 0.37, 0));
-      dabTo.set(4.18 + 0.35 * Math.sin(p * Math.PI * 4), 2.23 + 1.65 * p, 0.22);
-      rig.dab.position.lerpVectors(dabFrom, dabTo, u);
-      rig.dab.position.y += Math.sin(u * Math.PI) * 0.18;
-      rig.dab.scale.setScalar(0.48 + 0.65 * Math.sin(u * Math.PI));
+      rig.dab.position.copy(rig.actor.work.actual);
+      rig.dab.scale.set(1, 0.76, 0.42);
     }
+    const contact = rig.dab.visible ? state.contactError.toFixed(3) : '';
+    if (canvas.dataset.contact !== contact) canvas.dataset.contact = contact;
     const info = samples.current;
     if (info.prev && !s.paused && !props.reduced) {
       info.times.push(now - info.prev);
@@ -372,6 +426,7 @@ function Cast(props: LiveProps) {
       info.lastReported = now;
       const avg = info.times.reduce((a, b) => a + b, 0) / (info.times.length || 1);
       canvas.dataset.stats = JSON.stringify({
+        poseMs: profile ? info.poseMs : undefined,
         at: now,
         frames: info.frames,
         hz: avg ? +(1000 / avg).toFixed(1) : null,

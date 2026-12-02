@@ -1,5 +1,14 @@
 # LudoFrench checkpoints — Les couleurs
 
+## Phase 3 worklist · character and sound
+
+- [x] Verify `40de758`, create the local Phase 3 branch, capture V0.2 motion and run its 8 + 12 baseline tests.
+- [x] Export and inspect face, tail, foot and brush-hand pivots; correct the wrist origin and verify fixed-length contact on all four reliefs.
+- [x] Implement playback-driven speech, the classroom mix, local voice catalogue and teacher-controlled calm/skip. Preserve offline pronunciation and original recordings.
+- [x] Exercise interruptions, reconnect, reduced motion and illustrated mode in production browsers. Final build: 13/13 lesson/direction/session tests and 17/17 production Chromium scenarios passed.
+- [x] Compare the same apple mid-stroke, capture synchronized picture/sound and the phone controls, verify standalone fullscreen, and measure 18 matched windows per revision. Record CPU/geometry deltas, the long intervals and the [remaining classroom checks](TEST_REPORT.md#physical-review-still-needed).
+- [ ] Owner decision on the V0.3 Git checkpoint after reviewing [the local handoff](TEST_REPORT.md#checkpoint-disposition). No Phase 3 commit or push yet.
+
 ## V0.2 — Phase 2 branch checkpoint
 
 - [x] Baseline code/asset audit; capture V0.1, run its 6 unit/integration and 5 browser tests, branch locally from the published checkpoint.

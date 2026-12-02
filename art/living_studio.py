@@ -104,7 +104,11 @@ new_mat(tip,red)
 plate('illustrated-empty')
 for actor in [ludo,easel,st,*pots]:
     for o in tree(actor):o.visible_camera=False
+# Ludo takes a short step to the easel. His contact matte follows his feet
+# in the renderer; do not leave a second fixed fox shadow on the floor.
+show(ludo,False)
 plate('room')
+show(ludo,True)
 for actor in [ludo,easel,st,*pots]:
     for o in tree(actor):o.visible_camera=True
 
@@ -121,9 +125,33 @@ for idx,s in enumerate([-1,1]):
 head.name='Head';brush_cap=empty('BrushPigment',(0,0,1.33),brush);local_parent(tip,brush_cap); art.name='WelcomePainting'
 for c,root in examples.items():root.name='Shape_'+c
 
+# The original hand-sculpted parts are rigid clay. Reparent in world space
+# rather than deforming the beret or stretching the painter's wrist to reach.
+def pivot(name, at, parent, parts):
+    p=empty(name,at,parent)
+    for obj in parts:local_parent(obj,p)
+    return p
+named=lambda *names:[bpy.data.objects[n] for n in names]
+wrist=pivot('BrushWrist',(-1.25,-.26,2.60),ludo,[brush,*named('Brush paw','Thumb on handle')]);local_parent(wrist,arm)
+tail_joint=pivot('TailBase',(.48,.34,.55),ludo,named('Fox tail','Vanilla tail tip'))
+jaw=pivot('Jaw',(0,-.73,-.41),head,named('Soft chin'))
+mouth=pivot('Mouth',(0,-1.004,-.45),head,named('Happy mouth','Tongue'))
+facial=[jaw,mouth]
+feet=[]
+for i,sign in enumerate([-1,1]):
+    side='L' if i==0 else 'R'; suffix='' if i==0 else '.001'
+    facial.append(pivot('Ear'+side,(sign*.75,.04,.53),head,named('Pointed ear'+suffix,'Velvet inner ear'+suffix)))
+    facial.append(pivot('Brow'+side,(sign*.49,-.75,.49),head,named('Kind brow'+suffix)))
+    # On a closed blink this little curved crease replaces the glossy bead.
+    lid=empty('Lid'+side,(sign*.49,-.901,.17),head)
+    stroke('Closed lid',[(-.104,-.012,-.01),(0,-.029,.018),(.104,-.012,-.01)],.018,burnt,lid)
+    facial.append(lid)
+    toes=['Toe crease'+('' if k==0 else '.%03d'%k) for k in [2*i,2*i+1]]
+    feet.append(pivot('Foot'+side,(sign*.43,0,.77),ludo,named('Soft foot'+suffix,'Overall leg'+suffix,*toes)))
+
 # Keep only visible detail that affects the silhouette. Export evaluated geometry,
 # hand-coloured vertices and one material per articulated group. No skin/clip fiction.
-assemblies=[ludo,head,arm,arm2,brush_cap,*eyes,*pots,easel,st,art,*examples.values()]
+assemblies=[ludo,head,arm,arm2,wrist,tail_joint,brush_cap,*eyes,*facial,*feet,*pots,easel,st,art,*examples.values()]
 bpy.context.view_layer.update()
 def owner(o):
     while o and o not in assemblies: o=o.parent

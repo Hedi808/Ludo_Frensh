@@ -9,6 +9,7 @@ export interface Room {
   lesson: Lesson;
   pointer: Point;
   audioReady: boolean;
+  speaking: boolean;
   screenToken: string;
   teacherToken: string | null;
   screen: string | null;
@@ -28,6 +29,7 @@ export function createRoom(rooms: Map<string, Room>, origin: string): Room {
     lesson: initialLesson(),
     pointer: { x: 0.5, y: 0.5 },
     audioReady: false,
+    speaking: false,
     screenToken: secret(),
     teacherToken: null,
     screen: null,
@@ -46,6 +48,7 @@ export function viewOf(room: Room): RoomView {
     lesson: room.lesson,
     pointer: room.pointer,
     audioReady: room.audioReady,
+    speaking: room.speaking,
     screenOnline: Boolean(room.screen),
     teacherOnline: Boolean(room.teacher),
   };
@@ -54,7 +57,10 @@ export function detach(room: Room, role: Role, id: string) {
   if (room[role] !== id) return;
   room[role] = null;
   room.idleSince = Date.now();
-  if (role === 'screen') room.audioReady = false;
+  if (role === 'screen') {
+    room.audioReady = false;
+    room.speaking = false;
+  }
   if (role === 'teacher') room.lesson = { ...room.lesson, spotlight: false };
 }
 export function sweepRooms(rooms: Map<string, Room>, now = Date.now()) {

@@ -1,0 +1,14 @@
+[
+  {"id":"intro","context":"welcome","parts":["Bonjour les amis !","Bienvenue dans mon atelier !"],"gapMs":320,"fallbackText":"Bonjour ! Découvrons les couleurs avec Ludo !"},
+  {"id":"rouge","context":"discovery / repeat","parts":["Rouge."]},
+  {"id":"bleu","context":"discovery / repeat","parts":["Bleu."]},
+  {"id":"jaune","context":"discovery / repeat","parts":["Jaune."]},
+  {"id":"vert","context":"discovery / repeat","parts":["Vert."]},
+  {"id":"find-rouge","context":"guided question","parts":["Où est le rouge ?"]},
+  {"id":"find-bleu","context":"guided question","parts":["Où est le bleu ?"]},
+  {"id":"find-jaune","context":"guided question","parts":["Où est le jaune ?"]},
+  {"id":"find-vert","context":"guided question","parts":["Où est le vert ?"]},
+  {"id":"yes","context":"group participation","parts":["Oui, bravo !"]},
+  {"id":"again","context":"gentle retry","parts":["Regardons encore une fois."],"gapMs":0,"fallbackText":"Regardons encore."},
+  {"id":"bravo","context":"conclusion","parts":["Très bel effort !","À bientôt, les artistes !"],"gapMs":360,"fallbackText":"Bravo les artistes !"}
+]

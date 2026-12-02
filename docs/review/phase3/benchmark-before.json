@@ -1,0 +1,553 @@
+{
+  "browser": "158.0.8127.37",
+  "viewport": [
+    1280,
+    720
+  ],
+  "seconds": 12,
+  "warmupSeconds": 3,
+  "repetitions": 2,
+  "conditions": "Headed, DOM focus emulation, screen wake lock, native occlusion disabled, DPR 1. Every sampled buffer and visibility edge checked.",
+  "samples": [
+    {
+      "quality": "balanced",
+      "task": "idle",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 1,
+      "frames": 480,
+      "elapsedMs": 11974.1,
+      "fps": 40,
+      "p50Ms": 25.1,
+      "p95Ms": 32,
+      "maxMs": 33.3,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 478,
+      "scriptMs": 250
+    },
+    {
+      "quality": "balanced",
+      "task": "idle",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 2,
+      "frames": 481,
+      "elapsedMs": 12003.7,
+      "fps": 39.99,
+      "p50Ms": 25,
+      "p95Ms": 33.2,
+      "maxMs": 35.3,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 485,
+      "scriptMs": 237
+    },
+    {
+      "quality": "balanced",
+      "task": "speech",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 1,
+      "frames": 500,
+      "elapsedMs": 11970.8,
+      "fps": 41.68,
+      "p50Ms": 24.4,
+      "p95Ms": 32.9,
+      "maxMs": 35.2,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89416,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 700,
+      "scriptMs": 346
+    },
+    {
+      "quality": "balanced",
+      "task": "speech",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 2,
+      "frames": 500,
+      "elapsedMs": 11992.2,
+      "fps": 41.61,
+      "p50Ms": 22.6,
+      "p95Ms": 32.1,
+      "maxMs": 33.5,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89416,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 600,
+      "scriptMs": 296
+    },
+    {
+      "quality": "balanced",
+      "task": "paint",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 1,
+      "frames": 483,
+      "elapsedMs": 12003,
+      "fps": 40.16,
+      "p50Ms": 24.9,
+      "p95Ms": 31.3,
+      "maxMs": 33.4,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 16,
+      "triangles": 94148,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 578,
+      "scriptMs": 304
+    },
+    {
+      "quality": "balanced",
+      "task": "paint",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 2,
+      "frames": 483,
+      "elapsedMs": 11992.5,
+      "fps": 40.19,
+      "p50Ms": 24.9,
+      "p95Ms": 29.6,
+      "maxMs": 35.1,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 16,
+      "triangles": 94148,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 523,
+      "scriptMs": 262
+    },
+    {
+      "quality": "balanced",
+      "task": "reward",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 1,
+      "frames": 486,
+      "elapsedMs": 11994.6,
+      "fps": 40.43,
+      "p50Ms": 25,
+      "p95Ms": 33,
+      "maxMs": 42.3,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 2,
+      "missedSlots": 2,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 1428,
+      "scriptMs": 237
+    },
+    {
+      "quality": "balanced",
+      "task": "reward",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 2,
+      "frames": 484,
+      "elapsedMs": 11970.4,
+      "fps": 40.35,
+      "p50Ms": 25,
+      "p95Ms": 25.6,
+      "maxMs": 28.9,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 1555,
+      "scriptMs": 247
+    },
+    {
+      "quality": "balanced",
+      "task": "pointer",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 1,
+      "frames": 674,
+      "elapsedMs": 12008.4,
+      "fps": 56.04,
+      "p50Ms": 17.4,
+      "p95Ms": 31,
+      "maxMs": 34.1,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 946,
+      "scriptMs": 330
+    },
+    {
+      "quality": "balanced",
+      "task": "pointer",
+      "comparable": true,
+      "liveLoadMs": 779,
+      "rep": 2,
+      "frames": 675,
+      "elapsedMs": 11996.9,
+      "fps": 56.18,
+      "p50Ms": 17,
+      "p95Ms": 32.5,
+      "maxMs": 38.8,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 1,
+      "missedSlots": 1,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 1005,
+      "scriptMs": 355
+    },
+    {
+      "quality": "high",
+      "task": "idle",
+      "comparable": true,
+      "liveLoadMs": 628,
+      "rep": 1,
+      "frames": 749,
+      "elapsedMs": 11993.8,
+      "fps": 62.37,
+      "p50Ms": 16.7,
+      "p95Ms": 17.2,
+      "maxMs": 22.9,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 786,
+      "scriptMs": 402
+    },
+    {
+      "quality": "high",
+      "task": "idle",
+      "comparable": true,
+      "liveLoadMs": 628,
+      "rep": 2,
+      "frames": 750,
+      "elapsedMs": 11985.6,
+      "fps": 62.49,
+      "p50Ms": 16.7,
+      "p95Ms": 17.1,
+      "maxMs": 19.3,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 807,
+      "scriptMs": 404
+    },
+    {
+      "quality": "high",
+      "task": "paint",
+      "comparable": true,
+      "liveLoadMs": 628,
+      "rep": 1,
+      "frames": 736,
+      "elapsedMs": 12003.7,
+      "fps": 61.23,
+      "p50Ms": 16.7,
+      "p95Ms": 17.8,
+      "maxMs": 183.9,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 1,
+      "missedSlots": 10,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 16,
+      "triangles": 94148,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 773,
+      "scriptMs": 412
+    },
+    {
+      "quality": "high",
+      "task": "paint",
+      "comparable": true,
+      "liveLoadMs": 628,
+      "rep": 2,
+      "frames": 751,
+      "elapsedMs": 11987,
+      "fps": 62.57,
+      "p50Ms": 16.7,
+      "p95Ms": 17.1,
+      "maxMs": 18.6,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1280x720"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1280,
+        720
+      ],
+      "calls": 16,
+      "triangles": 94148,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 877,
+      "scriptMs": 471
+    },
+    {
+      "quality": "low",
+      "task": "idle",
+      "comparable": true,
+      "liveLoadMs": 599,
+      "rep": 1,
+      "frames": 267,
+      "elapsedMs": 11959.2,
+      "fps": 22.24,
+      "p50Ms": 45.1,
+      "p95Ms": 56,
+      "maxMs": 68.1,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1088x612"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1088,
+        612
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 304,
+      "scriptMs": 148
+    },
+    {
+      "quality": "low",
+      "task": "idle",
+      "comparable": true,
+      "liveLoadMs": 599,
+      "rep": 2,
+      "frames": 267,
+      "elapsedMs": 11973.1,
+      "fps": 22.22,
+      "p50Ms": 45.2,
+      "p95Ms": 56,
+      "maxMs": 59.9,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1088x612"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1088,
+        612
+      ],
+      "calls": 14,
+      "triangles": 89346,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 274,
+      "scriptMs": 127
+    },
+    {
+      "quality": "low",
+      "task": "paint",
+      "comparable": true,
+      "liveLoadMs": 599,
+      "rep": 1,
+      "frames": 268,
+      "elapsedMs": 11951,
+      "fps": 22.34,
+      "p50Ms": 45.1,
+      "p95Ms": 56.2,
+      "maxMs": 60.6,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1088x612"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1088,
+        612
+      ],
+      "calls": 16,
+      "triangles": 94148,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 325,
+      "scriptMs": 155
+    },
+    {
+      "quality": "low",
+      "task": "paint",
+      "comparable": true,
+      "liveLoadMs": 599,
+      "rep": 2,
+      "frames": 268,
+      "elapsedMs": 11960.3,
+      "fps": 22.32,
+      "p50Ms": 45.4,
+      "p95Ms": 57.4,
+      "maxMs": 60.2,
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1088x612"
+      ],
+      "lateIntervals": 0,
+      "missedSlots": 0,
+      "buffer": [
+        1088,
+        612
+      ],
+      "calls": 16,
+      "triangles": 94148,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": null,
+      "mainTaskMs": 329,
+      "scriptMs": 165
+    }
+  ]
+}

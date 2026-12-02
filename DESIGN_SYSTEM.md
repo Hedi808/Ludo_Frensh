@@ -1,6 +1,12 @@
 # L’atelier de Ludo
 
-## Current direction — the living studio (Phase 2)
+## Phase 3 motion and sound direction
+
+Keep the V0.2 slate, honey button, enamel labels, Fredoka and Nunito Sans. The new foreground action is the fox’s performance. A beat has an anticipation, a readable held pose, and a return. Pupils, brow and ears have smaller travel than the head. The brush stays in the paw; the paint’s leading edge follows its tip. The word on the slate remains at least 80% opaque during a change. Four slow light grains are confined to the window during the welcome; active teaching quiets them.
+
+The only new opening action is **Écouter Ludo**, beside **Commencer**. A small voice mark appears in the existing speech balloon only during playback. An answer earns a small seal near the easel; manual group praise and the conclusion get a short ribbon. In calm/reduced mode keep a static acknowledgment without confetti. On the phone the four labelled faders sit inside a closed-by-default sound panel; previous/next keep their thumb dock. [Screens and motion review](TEST_REPORT.md).
+
+## Established layout — the living studio (Phase 2)
 
 One full-bleed miniature stage. The word lives **on a hanging slate**; answers are **actual pots on a carpenter’s workbench**, with small ivory enamel nameplates. Ludo and the easel share the children's eye line. Use the green slate `#214d49`, warm chalk `#fff8df`, honey action `#ffce63`, eucalyptus woodwork, and the existing vermilion/cobalt/sunflower/clover pigments. Preserve Fredoka for words and Nunito Sans for directions. No website header band, hero container, answer-card grid or bottom footer band on the projector.
 

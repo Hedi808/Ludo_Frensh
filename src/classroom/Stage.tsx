@@ -24,18 +24,32 @@ import { Underline } from '../ui/Primitives';
 import { StudioSurface } from '../studio/StudioSurface';
 import type { Graphics } from '../studio/settings';
 import { PaintPalette } from './Palette';
+import type { Beat } from '../../shared/studioMix';
+import { usePaintPhase } from './usePaintPhase';
 
 type Props = {
   lesson: Lesson;
   say: Voice | null;
   party: number;
+  beat: Beat | null;
   ready: boolean;
   send: (c: Command) => void;
   restart: () => void;
   graphics: Graphics;
   reduced: boolean;
 };
-export function Stage({ lesson: s, say, party, ready, send, restart, graphics, reduced }: Props) {
+export function Stage({
+  lesson: s,
+  say,
+  party,
+  beat,
+  ready,
+  send,
+  restart,
+  graphics,
+  reduced,
+}: Props) {
+  const paintPhase = usePaintPhase(s.stroke, reduced || s.calm);
   const phase = chapterOf(s.step),
     word = colorOf(s.step),
     demo = s.activity === 'paint',
@@ -56,28 +70,42 @@ export function Stage({ lesson: s, say, party, ready, send, restart, graphics, r
     ? 'Petite pause'
     : say && isColor(say)
       ? `${capital(say)} !`
-      : demo
-        ? s.stroke
-          ? 'Voilà !'
-          : 'À vos pinceaux !'
-        : review
-          ? 'À vous !'
-          : phase === 0
-            ? 'Bonjour !'
-            : phase === 2
-              ? s.outcome === 'retry'
-                ? 'Encore !'
-                : s.outcome === 'revealed'
+      : say?.startsWith('find-')
+        ? 'Écoutons…'
+        : say === 'again'
+          ? 'Encore une fois.'
+          : say === 'yes' || say === 'bravo'
+            ? 'Bravo !'
+            : demo
+              ? s.stroke
+                ? paintPhase === 'done'
                   ? 'Voilà !'
-                  : solved
-                    ? 'Bravo !'
-                    : 'À vous !'
-              : phase === 3
-                ? 'Bravo !'
-                : 'Répétons !';
+                  : paintPhase === 'pickup'
+                    ? 'Au pinceau !'
+                    : 'Je peins !'
+                : 'À vos pinceaux !'
+              : review
+                ? 'À vous !'
+                : phase === 0
+                  ? 'Bonjour !'
+                  : phase === 2
+                    ? s.outcome === 'retry'
+                      ? 'Encore !'
+                      : s.outcome === 'revealed'
+                        ? 'Voilà !'
+                        : solved
+                          ? 'Bravo !'
+                          : 'À vous !'
+                    : phase === 3
+                      ? 'Bravo !'
+                      : 'Répétons !';
   const desc = demo
     ? s.stroke
-      ? 'De quelle couleur est la forme ?'
+      ? paintPhase === 'done'
+        ? 'De quelle couleur est la forme ?'
+        : s.paused
+          ? 'Le pinceau attend la classe.'
+          : 'Suivez le pinceau de Ludo.'
       : s.pigment
         ? 'Touchez la toile pour peindre.'
         : 'Choisissez un pot de peinture.'
@@ -100,26 +128,58 @@ export function Stage({ lesson: s, say, party, ready, send, restart, graphics, r
       data-testid="stage"
       data-step={s.step}
       data-activity={s.activity}
+      data-paint-phase={paintPhase}
       aria-label="Atelier de la classe"
     >
-      <div className={`stage-world phase-${phase} ${demo ? 'painting' : ''}`}>
+      <div
+        className={`stage-world phase-${phase} ${demo ? 'painting' : ''}`}
+        data-rest={
+          s.step === 0 &&
+          !s.paused &&
+          !say &&
+          !party &&
+          !reduced &&
+          !s.calm &&
+          graphics.effective !== 'low' &&
+          beat?.name !== 'skip'
+        }
+      >
         <StudioSurface
           key={graphics.epoch}
           s={s}
           say={say}
           party={party}
+          beat={beat}
           g={graphics}
-          reduced={reduced}
+          reduced={reduced || s.calm}
           ready={ready}
           send={send}
         />
-        <div className="studio-speech" key={speech}>
+        <div className="beam-grains" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="studio-speech" data-voice={!!say} key={speech}>
+          {say && (
+            <span className="voice-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
           {speech}
         </div>
         <div
           key={`${s.step}/${s.activity}`}
           className={`slate-copy ${word ? `study-${word}` : ''}`}
         >
+          {beat &&
+            ['word', 'ask', 'revise', 'studio', 'finale'].includes(beat.name) &&
+            !s.calm &&
+            !reduced &&
+            !s.paused && <i key={beat.at} className="chalk-turn" aria-hidden="true" />}
           <div className="slate-caption">
             {demo ? (
               <Brush />
@@ -281,6 +341,17 @@ export function Stage({ lesson: s, say, party, ready, send, restart, graphics, r
                   </button>
                 )}
               </>
+            )}
+            {phase === 0 && !review && (
+              <button
+                className="chalk-link"
+                data-remote
+                disabled={!ready || s.muted || !s.volume || !s.mix.narration}
+                onClick={() => send({ type: 'pronounce' })}
+              >
+                <Volume2 />
+                Écouter Ludo
+              </button>
             )}
           </div>
         </div>

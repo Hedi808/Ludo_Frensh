@@ -1,176 +1,290 @@
-import type { Voice } from '../../shared/lesson';
+import { initialLesson, type Lesson, type Voice } from '../../shared/lesson';
+import { BUSES, type Bus } from '../../shared/studioMix';
+import catalog from './narration.json';
+import { makeFoley, type Effect } from './foley';
+import { envelopeOf, mouthAt, WINDOW_S } from './voiceEnvelope';
 
-/** One classroom mixer. The phone never creates an audio graph. */
+type Take = { buffer: AudioBuffer; levels: Float32Array; step: number };
+type Playing = { source: AudioBufferSourceNode; gain: GainNode };
+function fade(p: AudioParam, v: number, t: number, s = 0.018) {
+  if (typeof p.cancelAndHoldAtTime === 'function') p.cancelAndHoldAtTime(t);
+  else {
+    const held = p.value;
+    p.cancelScheduledValues(t);
+    p.setValueAtTime(held, t);
+  }
+  p.setTargetAtTime(v, t, s);
+}
+
+/** One graph on the projector. Only voice edges, never audio samples, reach React. */
 class AtelierSound {
-  private context: AudioContext | null = null;
-  private master: GainNode | null = null;
-  private cache = new Map<Voice, Promise<AudioBuffer>>();
-  private active: AudioBufferSourceNode | null = null;
-  private sequence = 0;
-  private effects = new Set<AudioScheduledSourceNode>();
-  private level = 0.8;
+  private ctx: AudioContext | null = null;
+  private master!: GainNode;
+  private buses = {} as Record<Bus, GainNode>;
+  private duck!: GainNode;
+  private lesson = initialLesson();
+  private quiet = false;
+  private parked = false;
+  private cache = new Map<Voice, Promise<Take>>();
+  private samples = new Map<Effect, AudioBuffer>();
+  private beds = new Map<'air' | 'melody', Playing>();
+  private effects = new Set<Playing>();
+  private active: ({ clip: Voice; take: Take; start: number } & Playing) | null = null;
+  private seq = 0;
+  private listeners = new Set<() => void>();
+  subscribe = (fn: () => void) => {
+    this.listeners.add(fn);
+    return () => {
+      this.listeners.delete(fn);
+    };
+  };
+  private notify() {
+    for (const f of this.listeners) f();
+  }
   get ready() {
-    return this.context?.state === 'running';
+    return this.ctx?.state === 'running';
+  }
+  voice = () => (this.ready && this.active ? this.active.clip : null);
+  envelope() {
+    const a = this.active;
+    return a && this.ready
+      ? mouthAt(a.take.levels, this.ctx!.currentTime - a.start, a.take.step)
+      : 0;
   }
   async unlock() {
-    if (!this.context) {
-      this.context = new AudioContext();
-      this.master = this.context.createGain();
-      this.master.gain.value = this.level;
-      this.master.connect(this.context.destination);
+    if (!this.ctx) {
+      const ctx = (this.ctx = new AudioContext());
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -7;
+      limiter.knee.value = 4;
+      limiter.ratio.value = 12;
+      limiter.attack.value = 0.003;
+      limiter.release.value = 0.12;
+      this.master = ctx.createGain();
+      this.master.connect(limiter).connect(ctx.destination);
+      this.duck = ctx.createGain();
+      this.duck.connect(this.master);
+      for (const id of BUSES) {
+        const g = (this.buses[id] = ctx.createGain());
+        g.connect(id === 'narration' ? this.master : this.duck);
+      }
+      ctx.onstatechange = () => {
+        if (!this.ready) this.stop();
+        this.notify();
+      };
     }
-    await this.context.resume();
+    await this.ctx.resume();
+    this.configure(this.lesson, this.quiet);
     return this.ready;
   }
-  volume(value: number) {
-    this.level = value;
-    if (this.context && this.master)
-      this.master.gain.setTargetAtTime(value, this.context.currentTime, 0.014);
-    if (value === 0) this.stop();
+  configure(next: Lesson, quiet: boolean) {
+    const old = this.lesson;
+    const changed =
+      old.musicOn !== next.musicOn ||
+      old.mix.ambience !== next.mix.ambience ||
+      old.mix.music !== next.mix.music ||
+      old.muted !== next.muted ||
+      old.paused !== next.paused ||
+      old.calm !== next.calm;
+    this.lesson = next;
+    this.quiet = quiet;
+    if (changed) this.parked = false;
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const level = next.muted ? 0 : next.volume;
+    fade(this.master.gain, level * 0.84, t);
+    for (const id of BUSES)
+      fade(this.buses[id].gain, id !== 'narration' && quiet ? 0 : next.mix[id], t);
+    if (!level) {
+      this.stop();
+      return;
+    }
+    if (!next.mix.narration) this.stopVoice();
+    if (quiet || !next.mix.effects || next.paused) this.clearEffects();
+    this.syncBeds();
   }
-  stop() {
-    this.stopVoice();
-    for (const fx of this.effects) {
-      try {
-        fx.stop();
-      } catch {
-        /* finished */
+  private make(buffer: AudioBuffer, bus: Bus, loop = false) {
+    const ctx = this.ctx!,
+      source = ctx.createBufferSource(),
+      gain = ctx.createGain();
+    source.buffer = buffer;
+    source.loop = loop;
+    source.connect(gain).connect(this.buses[bus]);
+    gain.gain.value = 0;
+    gain.gain.setTargetAtTime(1, ctx.currentTime, 0.005);
+    return { source, gain };
+  }
+  private release(n: Playing) {
+    const t = this.ctx!.currentTime;
+    fade(n.gain.gain, 0, t, 0.004);
+    try {
+      n.source.stop(t + 0.016);
+    } catch {
+      /* already ended */
+    }
+  }
+  private dispose(n: Playing) {
+    n.source.disconnect();
+    n.gain.disconnect();
+  }
+  private sample(id: Effect) {
+    let v = this.samples.get(id);
+    if (!v) {
+      v = makeFoley(this.ctx!, id);
+      this.samples.set(id, v);
+    }
+    return v;
+  }
+  private syncBeds() {
+    if (!this.ctx) return;
+    for (const id of ['air', 'melody'] as const) {
+      const bus = id === 'air' ? 'ambience' : 'music';
+      const on =
+        this.ready &&
+        !this.parked &&
+        !this.quiet &&
+        !this.lesson.paused &&
+        !this.lesson.muted &&
+        !!this.lesson.volume &&
+        !!this.lesson.mix[bus] &&
+        (id === 'air' || this.lesson.musicOn);
+      const old = this.beds.get(id);
+      if (!on && old) {
+        this.beds.delete(id);
+        this.release(old);
+      } else if (on && !old) {
+        const n = this.make(this.sample(id), bus, true);
+        this.beds.set(id, n);
+        n.source.onended = () => this.dispose(n);
+        n.source.start();
       }
     }
+  }
+  effect(id: Effect, offsetSeconds = 0) {
+    if (
+      !this.ready ||
+      this.quiet ||
+      this.lesson.muted ||
+      !this.lesson.volume ||
+      !this.lesson.mix.effects ||
+      this.lesson.paused
+    )
+      return;
+    if (this.effects.size >= 5) {
+      const first = this.effects.values().next().value!;
+      this.effects.delete(first);
+      this.release(first);
+    }
+    const buffer = this.sample(id);
+    if (offsetSeconds >= buffer.duration) return;
+    const n = this.make(buffer, 'effects');
+    this.effects.add(n);
+    n.source.onended = () => {
+      this.effects.delete(n);
+      this.dispose(n);
+    };
+    n.source.start(0, offsetSeconds);
+  }
+  private clearEffects() {
+    for (const n of this.effects) this.release(n);
     this.effects.clear();
   }
   private stopVoice() {
-    this.sequence++;
-    if (this.active) {
-      try {
-        this.active.stop();
-      } catch {
-        /* already ended */
-      }
-      this.active = null;
-    }
+    this.seq++;
+    if (!this.active) return;
+    const a = this.active;
+    this.active = null;
+    this.release(a);
+    fade(this.duck.gain, 1, this.ctx!.currentTime, 0.1);
+    this.notify();
   }
-  private buffer(voice: Voice) {
-    let cached = this.cache.get(voice);
-    if (!cached) {
-      cached = fetch(`/audio/${voice}.mp3`)
-        .then((r) => {
-          if (!r.ok) throw new Error('Clip unavailable');
-          return r.arrayBuffer();
-        })
-        .then((data) => this.context!.decodeAudioData(data))
-        .then((buffer) => {
-          // Trim only trailing silence, never the onset of a consonant. Level
-          // the short speech clips once at decode, with gain and peak ceilings.
-          const samples = buffer.getChannelData(0);
-          let peak = 0,
-            last = 0,
-            energy = 0,
-            count = 0;
-          for (let i = 0; i < samples.length; i++) {
-            const v = Math.abs(samples[i]);
-            peak = Math.max(peak, v);
-            if (v > 0.004) {
-              last = i;
-              energy += v * v;
-              count++;
-            }
-          }
-          const gain = Math.min(
-            2.25,
-            0.8 / Math.max(0.001, peak),
-            0.125 / Math.max(0.001, Math.sqrt(energy / Math.max(1, count))),
-          );
-          const length = Math.max(
-            1,
-            Math.min(buffer.length, last + Math.round(0.11 * buffer.sampleRate)),
-          );
-          const clip = this.context!.createBuffer(
-            buffer.numberOfChannels,
-            length,
-            buffer.sampleRate,
-          );
-          for (let n = 0; n < buffer.numberOfChannels; n++) {
-            const to = clip.getChannelData(n),
-              from = buffer.getChannelData(n);
-            for (let i = 0; i < length; i++) to[i] = from[i] * gain;
-          }
-          return clip;
-        });
-      cached.catch(() => this.cache.delete(voice));
-      this.cache.set(voice, cached);
-    }
-    return cached;
-  }
-  async say(voice: Voice): Promise<number> {
-    // A new word interrupts the old word, not the gentle chime paired with it.
-    // Explicit stop, mute and navigation still cancel the entire mix.
+  stop() {
+    this.parked = true;
     this.stopVoice();
-    const seq = this.sequence;
-    if (!this.context || !this.ready || !this.master) return 0;
-    const buffer = await this.buffer(voice);
-    if (seq !== this.sequence || !this.level) return 0;
-    const source = this.context.createBufferSource();
-    source.buffer = buffer;
-    source.connect(this.master);
-    this.active = source;
-    source.onended = () => {
-      source.disconnect();
-      if (this.active === source) this.active = null;
-    };
-    source.start();
-    return buffer.duration;
+    this.clearEffects();
+    this.syncBeds();
   }
-  brush() {
-    const ctx = this.context;
-    if (!ctx || !this.ready || !this.master || !this.level) return;
-    const duration = 0.49,
-      b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate),
-      v = b.getChannelData(0);
-    for (let i = 0; i < v.length; i++) {
-      const t = i / v.length;
-      v[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) ** 2 * 0.18;
+  resumeBeds() {
+    this.parked = false;
+    this.syncBeds();
+  }
+  private async read(voice: Voice): Promise<Take> {
+    const spec = catalog[voice];
+    let buffer: AudioBuffer | undefined;
+    for (const path of [
+      ...new Set([spec.path, spec.fallback?.path].filter((v): v is string => !!v)),
+    ]) {
+      try {
+        const r = await fetch(path);
+        if (!r.ok) continue;
+        buffer = await this.ctx!.decodeAudioData(await r.arrayBuffer());
+        break;
+      } catch {
+        /* try original local take */
+      }
     }
-    const src = ctx.createBufferSource(),
-      filter = ctx.createBiquadFilter();
-    src.buffer = b;
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(1100, ctx.currentTime);
-    filter.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + duration);
-    src.connect(filter);
-    filter.connect(this.master);
-    this.effects.add(src);
-    src.onended = () => {
-      src.disconnect();
-      filter.disconnect();
-      this.effects.delete(src);
+    if (!buffer) throw Error('Local speech unavailable');
+    const pcm = buffer.getChannelData(0);
+    let last = 0,
+      peak = 0,
+      energy = 0,
+      count = 0;
+    for (let i = 0; i < pcm.length; i++) {
+      const v = Math.abs(pcm[i]);
+      peak = Math.max(peak, v);
+      if (v > 0.004) {
+        last = i;
+        energy += v * v;
+        count++;
+      }
+    }
+    const gain = Math.min(
+      2.25,
+      0.72 / Math.max(0.001, peak),
+      0.125 / Math.max(0.001, Math.sqrt(energy / Math.max(1, count))),
+    );
+    const length = Math.max(1, Math.min(buffer.length, last + Math.round(0.1 * buffer.sampleRate)));
+    const clip = this.ctx!.createBuffer(1, length, buffer.sampleRate),
+      out = clip.getChannelData(0);
+    for (let i = 0; i < length; i++) out[i] = pcm[i] * gain;
+    return {
+      buffer: clip,
+      levels: envelopeOf(out, clip.sampleRate),
+      step: Math.round(clip.sampleRate * WINDOW_S) / clip.sampleRate,
     };
-    src.start();
   }
-  bell(big: boolean) {
-    if (!this.ready || !this.context || !this.master || !this.level) return;
-    const ctx = this.context;
-    const start = ctx.currentTime;
-    (big ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 880]).forEach((hz, i) => {
-      const t = start + i * 0.105;
-      const osc = ctx.createOscillator();
-      const vol = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = hz;
-      vol.gain.setValueAtTime(0.0001, t);
-      vol.gain.exponentialRampToValueAtTime(0.12, t + 0.012);
-      vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.59);
-      osc.connect(vol);
-      vol.connect(this.master!);
-      osc.start(t);
-      this.effects.add(osc);
-      osc.stop(t + 0.61);
-      osc.onended = () => {
-        this.effects.delete(osc);
-        osc.disconnect();
-        vol.disconnect();
-      };
-    });
+  async say(voice: Voice) {
+    this.stopVoice();
+    const ticket = this.seq;
+    if (!this.ready || this.lesson.muted || !this.lesson.volume || !this.lesson.mix.narration)
+      return;
+    let promise = this.cache.get(voice);
+    if (!promise) {
+      promise = this.read(voice);
+      this.cache.set(voice, promise);
+      promise.catch(() => this.cache.delete(voice));
+    }
+    let take: Take;
+    try {
+      take = await promise;
+    } catch (e) {
+      if (ticket === this.seq) throw e;
+      return;
+    }
+    if (ticket !== this.seq || !this.ready) return;
+    const n = this.make(take.buffer, 'narration'),
+      start = this.ctx!.currentTime + 0.016;
+    fade(this.duck.gain, 0.32, this.ctx!.currentTime, 0.025);
+    n.source.onended = () => {
+      this.dispose(n);
+      if (this.active?.source !== n.source) return;
+      this.active = null;
+      fade(this.duck.gain, 1, this.ctx!.currentTime, 0.13);
+      this.notify();
+    };
+    n.source.start(start);
+    this.active = { ...n, clip: voice, take, start };
+    this.notify();
   }
 }
 export const sound = new AtelierSound();

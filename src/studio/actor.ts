@@ -1,123 +1,210 @@
-import type { Lesson, Voice } from '../../shared/lesson';
-import { colorOf, isGame, paintFraction, COLORS } from '../../shared/lesson';
 import { MathUtils, type Object3D } from 'three';
+import { COLORS, type Color, type Lesson, type Voice } from '../../shared/lesson';
+import type { Beat } from '../../shared/studioMix';
 import type { Target } from './input';
-export type Mood =
-  'idle' | 'wave' | 'look' | 'point' | 'listen' | 'think' | 'paint' | 'cheer' | 'encourage';
-export function mood(
-  s: Lesson,
-  voice: Voice | null,
-  party: number,
-  p: number,
-  age: number,
-  focus: Target,
-): Mood {
-  if (s.paused) return 'idle';
-  if (party || (s.outcome === 'correct' && age < 2.0)) return 'cheer';
-  if (s.activity === 'paint' && s.stroke && p < 1) return 'paint';
-  if (s.outcome === 'retry' && age < 2.6) return 'encourage';
-  if (voice) return 'listen';
-  if (focus && focus !== 'canvas') return 'look';
-  if (s.activity === 'paint') return 'point';
-  if (s.step === 0 && age < 2.2) return 'wave';
-  if (isGame(s.step) && s.activity === 'guide' && age < 3) return 'think';
-  if (colorOf(s.step) && age < 2.7) return 'point';
-  return 'idle';
-}
-export function articulate(root: Object3D) {
-  const actor = root.getObjectByName('Ludo')!,
-    head = root.getObjectByName('Head')!,
-    arm = root.getObjectByName('BrushArm')!,
-    other = root.getObjectByName('FreeArm')!;
-  const eyes = ['EyeL', 'EyeR'].map((k) => root.getObjectByName(k)!);
-  const h = head.rotation.clone(),
-    a = arm.rotation.clone(),
-    o = other.rotation.clone(),
-    base = actor.scale.clone(),
-    y = actor.position.y;
-  return (
-    s: Lesson,
-    voice: Voice | null,
-    party: number,
-    now: number,
-    t: number,
-    age: number,
-    delta: number,
-    focus: Target,
-    reduced: boolean,
-  ) => {
-    const p = paintFraction(s.stroke, now),
-      state = mood(s, voice, party, p, age, focus);
-    if (s.paused) return state; // Hold the pose as well as the painted region.
-    const k = reduced ? 1 : 1 - Math.exp(-Math.min(delta, 0.16) * 9),
-      wave = Math.sin(age * 11) * Math.max(0, 1 - age / 2.2);
-    const color = focus && focus !== 'canvas' ? focus : s.pigment || colorOf(s.step);
-    const look = color ? (COLORS.indexOf(color) - 1.5) * 0.13 : 0;
-    const turn =
-      state === 'paint'
-        ? 0.46
-        : state === 'point'
-          ? 0.23
-          : state === 'look'
-            ? look
-            : state === 'listen'
-              ? -0.08
+import { direct, smooth } from './direction';
+import { buildBrushWork } from './brushWork';
+
+/** One composer owns each pivot. Layer weights affect goals, not competing tweens. */
+export function articulate(root: Object3D, shapes: Record<Color, Object3D>) {
+  const find = (n: string) => {
+    const o = root.getObjectByName(n);
+    if (!o) throw Error(`Missing clay pivot: ${n}`);
+    return o;
+  };
+  const joint = (n: string) => {
+    const o = find(n);
+    return { o, p: o.position.clone(), r: o.rotation.clone(), s: o.scale.clone() };
+  };
+  const body = joint('Ludo'),
+    head = joint('Head'),
+    free = joint('FreeArm'),
+    tail = joint('TailBase'),
+    jaw = joint('Jaw'),
+    mouth = joint('Mouth');
+  const sides = ['L', 'R'].map((k) => ({
+    eye: joint('Eye' + k),
+    lid: joint('Lid' + k),
+    brow: joint('Brow' + k),
+    ear: joint('Ear' + k),
+    foot: joint('Foot' + k),
+  }));
+  const work = buildBrushWork(root, shapes);
+  let breath = 0,
+    aperture = 0,
+    reach = 0,
+    contactError = 0;
+  return {
+    work,
+    pose(
+      s: Lesson,
+      beat: Beat | null,
+      say: Voice | null,
+      envelope: number,
+      now: number,
+      dt: number,
+      hover: Target,
+      quiet: boolean,
+      cup: Object3D,
+    ) {
+      const d = direct(s, beat, now, say, hover, quiet),
+        g = d.gesture,
+        face = d.expression;
+      if (s.paused) {
+        if (!say) {
+          aperture = 0;
+          jaw.o.position.y = jaw.p.y;
+          jaw.o.rotation.x = jaw.r.x;
+          mouth.o.position.y = mouth.p.y;
+          mouth.o.scale.y = mouth.s.y * 0.52;
+        }
+        return { ...d, aperture, contactError };
+      }
+      const delta = Math.min(0.13, dt),
+        k = quiet ? 1 : 1 - Math.exp(-12 * delta),
+        ease = (v: number, n: number) => MathUtils.lerp(v, n, k);
+      const expressive = !quiet && beat?.name !== 'skip';
+      breath += delta;
+      const strength = expressive ? 1 : 0;
+      const sine = Math.sin,
+        age = Number.isFinite(d.age) ? d.age : 3;
+      const bounce = g === 'cheer' || g === 'bow' ? Math.sin(Math.PI * smooth(age / 1.35)) : 0;
+      const nod =
+        g === 'encourage'
+          ? 0.12 * Math.sin(2 * Math.PI * smooth(age / 1.45))
+          : g === 'bow'
+            ? 0.22 * bounce
+            : g === 'listen'
+              ? 0.052
               : 0;
-    const nod =
-      state === 'think'
-        ? -0.095
-        : state === 'listen'
-          ? 0.077
-          : state === 'encourage'
-            ? Math.sin(age * 5) * 0.075
-            : state === 'look'
-              ? 0.14
-              : 0;
-    const apply = (v: number, g: number) => MathUtils.lerp(v, g, k);
-    const lift =
-      state === 'wave'
-        ? 0.12 + wave * 0.17
-        : state === 'paint'
-          ? 0.46 + Math.sin(p * Math.PI * 6) * 0.12
-          : state === 'point'
-            ? 0.22
-            : state === 'cheer'
-              ? -0.18
-              : 0;
-    head.rotation.y = apply(head.rotation.y, h.y - (reduced ? 0 : turn));
-    head.rotation.x = apply(
-      head.rotation.x,
-      h.x + (reduced ? 0 : nod + 0.013 * Math.sin(t * 1.42)),
-    );
-    head.rotation.z = apply(
-      head.rotation.z,
-      h.z +
-        (reduced
-          ? 0
-          : state === 'listen'
+      const color = d.focus !== 'canvas' && d.focus !== 'audience' ? d.focus : null;
+      const yaw = d.focus === 'canvas' ? -0.56 : color ? -0.24 * (COLORS.indexOf(color) - 1.5) : 0;
+      const tilt =
+        g === 'think'
+          ? -0.135
+          : g === 'listen' || g === 'invite'
             ? 0.1
-            : state === 'think'
-              ? -0.085
-              : 0.014 * Math.sin(t * 0.86)),
-    );
-    arm.rotation.z = apply(arm.rotation.z, a.z + (reduced ? 0 : lift));
-    arm.rotation.x = apply(
-      arm.rotation.x,
-      a.x + (reduced ? 0 : state === 'paint' ? 0.13 * Math.sin(p * Math.PI * 4) : 0),
-    );
-    other.rotation.z = apply(other.rotation.z, o.z + (reduced ? 0 : state === 'cheer' ? -0.23 : 0));
-    actor.scale.y = base.y * (reduced ? 1 : 1 + 0.005 * Math.sin(t * 2.1));
-    actor.position.y =
-      y +
-      (reduced
-        ? 0
-        : state === 'cheer'
-          ? Math.abs(Math.sin(age * 5.5)) * 0.065 * Math.max(0, 1 - age / 2)
-          : 0);
-    const blink = reduced
-      ? 1
-      : 1 - 0.93 * Math.max(0, 1 - Math.abs(((t + 0.91) % 4.84) - 0.115) / 0.115);
-    for (const e of eyes) e.scale.y = blink;
-    return state;
+            : g === 'wave'
+              ? 0.063
+              : g === 'sign'
+                ? -0.09
+                : 0;
+      const demo = s.activity === 'paint';
+      const stepDistance = 1.12,
+        side = demo ? stepDistance : 0;
+      body.o.position.x = ease(
+        body.o.position.x,
+        body.p.x + side + strength * 0.014 * sine(breath * 1.22),
+      );
+      body.o.position.y = ease(
+        body.o.position.y,
+        body.p.y + strength * (0.055 * bounce + 0.009 * sine(breath * 1.7)),
+      );
+      body.o.scale.y = body.s.y * (1 + strength * (0.004 * sine(breath * 2) + 0.017 * bounce));
+      aperture = quiet
+        ? say
+          ? 0.18
+          : 0
+        : MathUtils.lerp(
+            aperture,
+            envelope,
+            1 - Math.exp(-(envelope > aperture ? 35 : 22) * delta),
+          );
+      head.o.rotation.set(
+        ease(
+          head.o.rotation.x,
+          head.r.x + strength * (nod + (color ? 0.13 : 0) + 0.025 * aperture),
+        ),
+        ease(head.o.rotation.y, head.r.y + yaw * (quiet ? 0.28 : 1)),
+        ease(head.o.rotation.z, head.r.z + strength * (tilt + 0.012 * sine(breath * 0.85))),
+      );
+      jaw.o.rotation.x = ease(jaw.o.rotation.x, jaw.r.x + 0.24 * aperture);
+      jaw.o.position.y = jaw.p.y - 0.115 * aperture;
+      const smile = face === 'happy' || face === 'encouraging' || face === 'celebrating';
+      mouth.o.scale.set(
+        mouth.s.x * (1 + (smile ? 0.16 : 0) - 0.14 * aperture),
+        mouth.s.y * (0.52 + 1.0 * aperture + (smile ? 0.09 : 0)),
+        mouth.s.z,
+      );
+      mouth.o.position.y = mouth.p.y - 0.064 * aperture;
+      const blink = expressive ? Math.max(0, 1 - Math.abs((breath % 4.67) - 2.38) / 0.115) : 0;
+      const slide = MathUtils.clamp((body.o.position.x - body.p.x) / stepDistance, 0, 1);
+      sides.forEach(({ eye, lid, brow, ear, foot }, i) => {
+        const sign = i ? 1 : -1;
+        const stride = smooth((slide - i * 0.45) / 0.55);
+        foot.o.position.x = foot.p.x - (stride - slide) * stepDistance * 0.91 * strength;
+        foot.o.position.y = foot.p.y + 0.105 * sine(stride * Math.PI) * strength;
+        eye.o.position.x = ease(eye.o.position.x, eye.p.x + 0.075 * yaw);
+        eye.o.position.y = ease(eye.o.position.y, eye.p.y - (color ? 0.027 : 0));
+        eye.o.scale.y = eye.s.y * (1 - 0.97 * blink) * (smile ? 0.9 : 1);
+        lid.o.visible = blink > 0.64;
+        const lift =
+          face === 'curious'
+            ? i
+              ? 0.08
+              : 0.022
+            : face === 'surprised'
+              ? 0.09
+              : face === 'thinking'
+                ? i
+                  ? 0.055
+                  : -0.025
+                : smile
+                  ? 0.035
+                  : 0;
+        brow.o.position.y = ease(brow.o.position.y, brow.p.y + lift * (quiet ? 0.4 : 1));
+        brow.o.rotation.z = ease(
+          brow.o.rotation.z,
+          brow.r.z + sign * (smile ? 0.1 : face === 'thinking' ? 0.15 : 0),
+        );
+        ear.o.rotation.z = ease(
+          ear.o.rotation.z,
+          ear.r.z +
+            sign *
+              strength *
+              ((g === 'listen' ? 0.1 : 0) + 0.11 * bounce + 0.034 * sine(breath * 1.2 + i)),
+        );
+      });
+      tail.o.rotation.z = ease(
+        tail.o.rotation.z,
+        tail.r.z + strength * (0.059 * sine(breath * 1.65) + 0.16 * bounce),
+      );
+      free.o.rotation.z = ease(
+        free.o.rotation.z,
+        free.r.z - strength * (g === 'invite' ? 0.27 : g === 'think' ? 0.19 : 0.34 * bounce),
+      );
+      free.o.rotation.x = ease(
+        free.o.rotation.x,
+        free.r.x - strength * (g === 'invite' || g === 'listen' ? 0.16 : 0),
+      );
+      const wave = g === 'wave' ? smooth(age / 0.27) * (1 - smooth((age - 1.55) / 0.5)) : 0;
+      const armZ =
+        strength *
+        (wave * (0.19 + 0.2 * sine(age * 9)) + (g === 'point' ? 0.36 : 0) + 0.22 * bounce);
+      const wants =
+        demo && s.stroke && expressive && beat?.name !== 'skip'
+          ? d.p < 1
+            ? smooth(d.p / 0.1)
+            : g === 'sign'
+              ? 1 - smooth((age - 1.95) / 0.6)
+              : 0
+          : 0;
+      reach = wants < reach ? ease(reach, wants) : wants;
+      // With weights at one, aim exactly at the sampled surface. At the start/end
+      // of an interrupted take, blend the physical joints back to their rest pose.
+      const alpha = reach > 0.995 ? 1 : k;
+      contactError = work.pose(
+        s.step >= 1 && s.step <= 4 ? COLORS[s.step - 1] : 'rouge',
+        d.p,
+        cup,
+        reach,
+        armZ,
+        strength * (g === 'point' ? 0.08 : 0),
+        strength * (wave * 0.22 * sine(age * 9 - 0.5) + 0.08 * bounce),
+        alpha,
+        g === 'point' && !quiet ? color : null,
+      );
+      return { ...d, aperture, contactError };
+    },
   };
 }

@@ -42,6 +42,7 @@ import { useRoom } from '../lib/room';
 import { JoinClass } from './Join';
 import { Touchpad } from './Touchpad';
 import { PaintTools } from './PaintTools';
+import { SoundDesk } from './SoundDesk';
 import './teacher.css';
 
 function LessonCue({ lesson: s }: { lesson: Lesson }) {
@@ -218,7 +219,7 @@ export default function Teacher() {
                 <div className="tool-grid">
                   <button
                     className="tool-button"
-                    disabled={!live || s.muted || !s.volume}
+                    disabled={!live || s.muted || !s.volume || !s.mix.narration}
                     onClick={doPronounce}
                   >
                     <Volume2 /> Prononcer
@@ -288,7 +289,12 @@ export default function Teacher() {
               </div>
               <section className="remote-audio">
                 <h3>
-                  <SlidersHorizontal /> Son de la classe
+                  <SlidersHorizontal /> Son de la classe{' '}
+                  {live && view.speaking && (
+                    <small className="reading-indicator" role="status">
+                      Ludo parle
+                    </small>
+                  )}
                 </h3>
                 <div className="volume-row">
                   <button
@@ -313,6 +319,7 @@ export default function Teacher() {
                   <span>{silent ? 'Muet' : `${Math.round(s.volume * 100)} %`}</span>
                 </div>
               </section>
+              <SoundDesk s={s} live={live} send={send} />
               <div className="remote-resets">
                 <button disabled={!live} onClick={() => setConfirm('activity')}>
                   <CircleHelp /> Recommencer le jeu

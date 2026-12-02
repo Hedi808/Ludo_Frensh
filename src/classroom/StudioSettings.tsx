@@ -1,4 +1,4 @@
-import { Pause, Play, RotateCcw } from 'lucide-react';
+import { Leaf, SkipForward, Pause, Play, RotateCcw } from 'lucide-react';
 import { QUALITIES, QUALITY_NAMES, type Graphics } from '../studio/settings';
 import { Dialog } from '../ui/Primitives';
 import type { Command, Lesson } from '../../shared/lesson';
@@ -48,6 +48,19 @@ export function StudioSettings({
       <button className="btn quiet wide" disabled={!ready} onClick={restart}>
         <RotateCcw />
         Recommencer la leçon
+      </button>
+      <button
+        className="btn quiet wide"
+        disabled={!ready}
+        aria-pressed={s.calm}
+        onClick={() => send({ type: 'calm', value: !s.calm })}
+      >
+        <Leaf />
+        Mode calme
+      </button>
+      <button className="btn quiet wide" disabled={!ready} onClick={() => send({ type: 'skip' })}>
+        <SkipForward />
+        Passer le geste
       </button>
       <p>
         Le plein écran se lance par un clic sur l’ordinateur de classe. Échap permet de revenir à la

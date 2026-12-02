@@ -62,6 +62,12 @@ test(
     const remote = await peer();
     const attached = await join(remote, { role: 'teacher', code: screen.ticket.code });
     assert.ok(attached.ok);
+    // A controller command can request speech; only the screen can report that
+    // a source actually started. A same-socket join ack is an ordered barrier.
+    remote.emit('audio:speaking', true);
+    const stillQuiet = await join(remote, { role: 'teacher', ...attached.ticket });
+    assert.ok(stillQuiet.ok);
+    assert.equal(stillQuiet.view.speaking, false);
     const other = await peer();
     assert.equal((await join(other, { role: 'teacher', code: screen.ticket.code })).ok, false);
     // An unbound socket (including a failed join) cannot change the room.
@@ -89,9 +95,12 @@ test(
     assert.ok(rejoin.ok);
     assert.equal(rejoin.view.lesson.step, 1);
     assert.equal(rejoin.ticket.token, attached.ticket.token);
+    const playing = wait(resumed, (v) => v.speaking);
+    display.emit('audio:speaking', true);
+    await playing;
     const hidden = wait(resumed, (v) => !v.screenOnline);
     display.close();
-    await hidden;
+    assert.equal((await hidden).speaking, false);
     const screen2 = await peer();
     const restored = await join(screen2, { role: 'screen', ...screen.ticket });
     assert.ok(restored.ok);

@@ -81,7 +81,10 @@ test('paint is teacher-triggered and pause/reconnect preserves the stroke, witho
   assert.equal(halfway, 0.5);
   s = applyCommand(s, { type: 'pause' }, 2975).state;
   assert.equal(paintFraction(s.stroke, 10000), halfway);
-  s = applyCommand(JSON.parse(JSON.stringify(s)), { type: 'pause' }, 12000).state;
+  const resumed = applyCommand(JSON.parse(JSON.stringify(s)), { type: 'pause' }, 12000);
+  assert.deepEqual(resumed.cues, [{ kind: 'paint' }]); // Re-enter the existing Foley take at its held offset.
+  s = resumed.state;
+  assert.equal(paintFraction(s.stroke, 12000), halfway);
   assert.equal(paintFraction(s.stroke, 14100), 1);
   assert.equal(s.step, 1);
   s = applyCommand(s, { type: 'applyPaint' }, 15000).state;

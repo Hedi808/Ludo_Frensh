@@ -16,6 +16,7 @@ export interface RoomView {
   screenOnline: boolean;
   teacherOnline: boolean;
   audioReady: boolean;
+  speaking: boolean;
   pointer: Point;
 }
 export type Join = { role: Role; code?: string; token?: string };
@@ -27,6 +28,7 @@ export interface ClientEvents {
   'pointer:move': (delta: Point) => void;
   'pointer:tap': () => void;
   'audio:ready': (ready: boolean) => void;
+  'audio:speaking': (playing: boolean) => void;
 }
 export interface ServerEvents {
   view: (view: RoomView) => void;

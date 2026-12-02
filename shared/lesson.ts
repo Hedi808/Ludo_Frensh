@@ -1,3 +1,4 @@
+import { initialMix, isBus, type Mix, type Bus, type Beat } from './studioMix.ts';
 export const COLORS = ['rouge', 'bleu', 'jaune', 'vert'] as const;
 export type Color = (typeof COLORS)[number];
 export const WORDS: Record<Color, { example: string; prompt: string }> = {
@@ -30,6 +31,9 @@ export const CHAPTERS = [
 ] as const;
 export type Outcome = 'waiting' | 'retry' | 'correct' | 'revealed';
 export const PAINT_MS = 1950;
+// Presentation landmarks on the existing stroke, not lesson transition timers.
+export const PAINT_MARK_IN = 0.32,
+  PAINT_MARK_OUT = 0.9;
 export interface Stroke {
   color: Color;
   elapsed: number;
@@ -64,10 +68,15 @@ export interface Lesson {
   pigment: Color | null;
   stroke: Stroke | null;
   paused: boolean;
+  mix: Mix;
+  calm: boolean;
+  musicOn: boolean;
 }
 export type Voice = Color | `find-${Color}` | 'intro' | 'bravo' | 'again' | 'yes';
 export type Cue =
-  { kind: 'voice'; clip: Voice } | { kind: 'celebrate' | 'chime' | 'paint' | 'stop' };
+  | { kind: 'voice'; clip: Voice }
+  | { kind: 'celebrate' | 'chime' | 'paint' | 'stop' }
+  | { kind: 'beat'; beat: Beat };
 export type Command =
   | {
       type:
@@ -87,10 +96,13 @@ export type Command =
         | 'clearCanvas'
         | 'pause'
         | 'hideAnswer'
-        | 'stopSound';
+        | 'stopSound'
+        | 'skip';
     }
   | { type: 'jump'; step: number }
   | { type: 'volume'; value: number }
+  | { type: 'mix'; bus: Bus; value: number }
+  | { type: 'calm' | 'music'; value: boolean }
   | { type: 'swatch'; color: Color };
 export const initialLesson = (): Lesson => ({
   step: 0,
@@ -103,6 +115,9 @@ export const initialLesson = (): Lesson => ({
   pigment: null,
   stroke: null,
   paused: false,
+  mix: initialMix(),
+  calm: false,
+  musicOn: false,
 });
 export const isColor = (v: unknown): v is Color => COLORS.includes(v as Color);
 export const chapterOf = (step: number) =>
@@ -142,6 +157,18 @@ export function applyCommand(s: Lesson, c: Command, now = 0): { state: Lesson; c
     if (step === LAST_STEP) cues.push({ kind: 'celebrate' });
   };
   switch (c.type) {
+    case 'mix':
+      if (isBus(c.bus) && Number.isFinite(c.value))
+        state = { ...s, mix: { ...s.mix, [c.bus]: Math.max(0, Math.min(1, c.value)) } };
+      break;
+    case 'calm':
+      state = { ...s, calm: c.value };
+      break;
+    case 'music':
+      state = { ...s, musicOn: c.value };
+      break;
+    case 'skip':
+      break; // A presentation beat only; the lesson and stroke remain unchanged.
     case 'demo':
       if (s.step >= 1 && s.step <= 4)
         state = { ...s, activity: 'paint', pigment: null, stroke: null };
@@ -163,6 +190,8 @@ export function applyCommand(s: Lesson, c: Command, now = 0): { state: Lesson; c
         : null;
       state = { ...s, paused, stroke };
       if (paused) cues.push({ kind: 'stop' });
+      else if (s.activity === 'paint' && stroke && stroke.elapsed < PAINT_MS)
+        cues.push({ kind: 'paint' });
       break;
     }
     case 'stopSound':
@@ -248,6 +277,17 @@ export function applyCommand(s: Lesson, c: Command, now = 0): { state: Lesson; c
 export function isCommand(v: unknown): v is Command {
   if (!v || typeof v !== 'object' || !('type' in v) || typeof v.type !== 'string') return false;
   if (v.type === 'swatch') return 'color' in v && isColor(v.color);
+  if (v.type === 'mix')
+    return (
+      'bus' in v &&
+      isBus(v.bus) &&
+      'value' in v &&
+      typeof v.value === 'number' &&
+      Number.isFinite(v.value) &&
+      v.value >= 0 &&
+      v.value <= 1
+    );
+  if (v.type === 'calm' || v.type === 'music') return 'value' in v && typeof v.value === 'boolean';
   if (v.type === 'jump')
     return (
       'step' in v && Number.isInteger(v.step) && Number(v.step) >= 0 && Number(v.step) <= LAST_STEP
@@ -272,5 +312,6 @@ export function isCommand(v: unknown): v is Command {
     'pause',
     'hideAnswer',
     'stopSound',
+    'skip',
   ].includes(String(v.type));
 }

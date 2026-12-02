@@ -1,14 +1,12 @@
-# LudoFrench V0.2 · L’atelier vivant
+# LudoFrench · Ludo prend la parole (Phase 3, local review)
 
 One teacher, one projected studio, one phone remote. Children aged 4–8 learn **rouge, bleu, jaune, vert** by listening, pointing and speaking together. The teacher controls the pace; children need neither accounts nor devices.
 
 ## Install and start
 
-Install **Node.js 22.12 or newer**, including npm. V0.2 is on [`phase2/living-studio`](https://github.com/Hedi808/Ludo_Frensh/tree/phase2/living-studio); `main` retains the [V0.1 checkpoint](https://github.com/Hedi808/Ludo_Frensh/commit/321f45c7b05b4d9113754b2f93651d063a85338b).
+Install **Node.js 22.12 or newer**, including npm. Use the existing **local** `phase3/character-and-sound` checkout for this review. Its parent is [the published V0.2 checkpoint](https://github.com/Hedi808/Ludo_Frensh/commit/40de7584d0c56a9ae8c739ab7ac176c8d3cc1fd5); `main` retains V0.1. Cloning the published Phase 2 branch gives the earlier version.
 
 ```sh
-git clone --branch phase2/living-studio https://github.com/Hedi808/Ludo_Frensh.git
-cd Ludo_Frensh
 npm ci
 npm run dev
 ```
@@ -41,6 +39,15 @@ This uses the same port and routes. Stop the development server first, or pass a
 
 ## Teach in the living studio
 
+For a short Phase 3 walkthrough:
+
+1. On the computer, click **Écouter Ludo**. His mouth and chin follow the French recording; the class can listen before the teacher chooses **Commencer**.
+2. From the phone, advance to *jaune*, open the demonstration and select a pigment. Ludo steps to the easel, dips the held brush into a matching sample, marks the relief and lifts the bristles. **Pause des animations**, **Repeindre** and **Effacer la toile** remain teacher actions.
+3. During a question, Ludo attends to the class. An incorrect choice gets a gentle nod; a correct choice gets a short acknowledgment. Use **Passer le geste** to interrupt a flourish without changing the answer or lesson step.
+4. Under **Son de la classe**, open **Réglages du son** for voice, effects, atmosphere and music. Ambience and the music box start off. **Mode calme** keeps pronunciation and selection available while suppressing decorative sound and motion. **Ludo parle** on the phone reports actual classroom playback.
+
+**Watch with sound:** [Ludo greets the class and paints an apple (9.37 s)](docs/review/phase3/speech-and-stroke.webm). For comparison: [V0.2 motion](docs/review/phase3/before-motion.mp4) · [Phase 3 classroom walkthrough](docs/review/phase3/after-motion.webm) · [Classroom audio excerpt](docs/review/phase3/classroom-mix.webm) · [Animation and sound reference](ANIMATION_AUDIO.md).
+
 Use **Commencer** or the phone’s **Suivant** to discover the four words. During discovery, **Ouvrir la démonstration** lets the group choose a pot, colour the shape, pause mid-stroke, repeat or clear the canvas. In **Jeu**, accept the class’s spoken choice by touching a physical pot, its nameplate or its colour on the phone. Reveal/hide the answer as needed. **Réviser les couleurs** is available after the last response and at the conclusion. No animation advances the lesson.
 
 Use **Réglages de l’atelier** on the computer to choose Haute, Équilibrée (default), Légère or Illustrée. The illustrated mode has the same educational controls without WebGL. The lightweight phone UI never loads the GLB or Three.js. **Pause des animations** holds Ludo and the paint stroke; **Arrêter le son** interrupts playback independently.
@@ -53,7 +60,7 @@ Fullscreen requires a **local click** on the classroom computer. Open the classr
 | Phone | Actual connection status, private teaching notes, next/previous, pronunciation, answer choices, reveal, touchpad, spotlight, mute and volume. |
 | Synchronization | QR or manual pairing, server-owned lesson state, one active teacher, reload recovery and automatic reconnection after a dropped connection. |
 
-**Visual review:** [V0.1 classroom](docs/screenshots/classroom.png) → [V0.2 live studio](docs/review/phase2/classroom.png) · [Native Windows fullscreen](docs/review/phase2/windows-fullscreen.png) · [Paint demonstration](docs/review/phase2/painting.png) · [Phone remote](docs/review/phase2/teacher.png). Review captures mask the phone’s pairing code.
+**Visual review:** [V0.2 classroom](docs/review/phase3/before.webp) → [Phase 3 classroom](docs/review/phase3/welcome.webp) · [Native Windows fullscreen](docs/review/phase3/windows-fullscreen.png) · [Brush contact](docs/review/phase3/paint.webp) · [Phone mixer](docs/review/phase3/phone-mixer.webp). The test report also retains the V0.1 and V0.2 evidence.
 
 ## Reproduce the checks
 
@@ -64,7 +71,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-`npm test` runs the lesson and socket-session suites. `test:e2e` builds for production, starts a temporary server on **4179** (leave that port free) and tests independent classroom and phone browser contexts. It decodes the QR image and checks pairing, touch, audio, reconnect, native and fallback fullscreen, and painting sampled from the rendered pixels. Routine captures and failure traces stay out of Git. See the [checkpoint test results](TEST_REPORT.md) and [physical-device checklist](TASKS.md#next-one-real-classroom-pilot).
+`npm test` runs the lesson, direction, envelope and socket-session checks. `test:e2e` builds for production, starts a temporary server on **4179** (leave that port free) and tests independent classroom and phone browser contexts. It decodes the QR image and checks pairing, touch, real audio output, reconnect, native and fallback fullscreen, and painting sampled from rendered pixels. Routine captures and failure traces stay out of Git. See the [checkpoint test results](TEST_REPORT.md) and [physical-device checklist](TASKS.md#next-one-real-classroom-pilot).
 
 ## Repository guide
 
@@ -81,13 +88,13 @@ npm run test:e2e
 
 ### Art and sound
 
-- `art/ludo.glb` preserves the original sculpt. `blender -b --python-exit-code 1 -P art/studio.py -- --live` generates the Phase 2 studio plates and optimized articulated GLB. `node art/bake_softboxes.mjs` regenerates the local reflection atlas. See [asset inventory and licences](ASSET_MANIFEST.md).
-- `public/audio/` holds twelve local MP3s (179,383 bytes total). The **temporary French voice performance** uses Microsoft Hortense. `art/voice.ps1` can regenerate the clips on Windows with French desktop speech and ffmpeg installed. Feedback chimes use Web Audio.
+- `art/ludo.glb` preserves the original sculpt. `blender -b --python-exit-code 1 -P art/studio.py -- --live` generates the studio plates and the current articulated GLB. `node art/bake_softboxes.mjs` regenerates the local reflection atlas. See [asset inventory and licences](ASSET_MANIFEST.md).
+- `public/audio/` retains the twelve original MP3s. Three directed Hortense takes are under `directed/`. `art/direct-voice.ps1` builds these takes and their [catalogue](src/lib/narration.json); `art/voice.ps1` is the original generator. A French-speaking teacher still needs to approve diction and pacing.
 
 ## Known limits and next checks
 
 This slice supports one module on a **trusted classroom LAN**. Sessions live in memory; stopping the server ends them. A brief connection loss or tab reload can resume the current session while that server remains running. The remote cannot bypass a browser’s local audio-permission gesture.
 
-The automated mobile checks use touch-enabled Chromium emulation. Physical iPhone/Android pairing and sleep/wake on school Wi-Fi, back-row projector legibility, speaker/pronunciation review and a full lesson on the oldest classroom computer are still pending. The [performance measurements](TEST_REPORT.md#performance-measurements) cover short, warmed-up intro samples on one Intel UHD GPU. They do not establish sustained projector frame rates.
+The automated mobile checks use touch-enabled Chromium emulation. Physical iPhone/Android pairing and sleep/wake on school Wi-Fi, back-row projector legibility, speaker/pronunciation review and a full lesson on the oldest classroom computer are still pending. The [Phase 3 performance comparison](TEST_REPORT.md#controlled-rendering-comparison) measures repeated idle, speech, paint, reward and cursor workloads on one Intel UHD system. It does not establish sustained projector frame rates.
 
 Further reading: [Project vision](PROJECT_VISION.md) · [Architecture](ARCHITECTURE.md) · [Design system](DESIGN_SYSTEM.md) · [Verification, measurements and manual checklist](TEST_REPORT.md) · [Milestone checklist](TASKS.md).

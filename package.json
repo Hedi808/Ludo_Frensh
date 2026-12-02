@@ -1,6 +1,6 @@
 {
   "name": "ludofrench-atelier",
-  "version": "0.2.0",
+  "version": "0.3.0-dev.0",
   "private": true,
   "type": "module",
   "description": "Un atelier de français sur grand écran, guidé par l’enseignant.",
@@ -18,7 +18,7 @@
     "start": "tsx server/index.ts",
     "preview": "tsx server/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/lesson.test.ts tests/sessions.test.ts",
+    "test": "tsx --test tests/lesson.test.ts tests/sessions.test.ts tests/direction.test.ts",
     "pretest:e2e": "npm run build",
     "test:e2e": "playwright test"
   },

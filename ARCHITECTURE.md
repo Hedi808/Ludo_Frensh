@@ -1,5 +1,11 @@
 # Architecture
 
+## Phase 3 performance direction
+
+The existing teacher/screen session and reducer still decide lesson state. Additive validated commands set the four mix values, calm preference and optional music; `skip` is ephemeral. A successful command may produce a semantic beat through `shared/cueSheet.ts`. The server sends the snapshot before its cues. Rejoining sends a snapshot without regenerating beats, narration or rewards. `audio:speaking` is an edge-triggered boolean accepted only from the bound classroom screen and cleared on detachment. No frame data or PCM crosses the connection.
+
+`feedback.tsx` consumes live views and cues in socket order so an interruption invalidates even an unresolved audio decode. React subscribes to actual voice edges; R3F samples the local envelope and the lesson clock on its bounded frame loop. `direction.ts` decides intent, `actor.ts` composes the joints, and `brushWork.ts` solves the reach. Illustrated mode uses the same stroke timing and speech indicators. Only the classroom imports the mixer and voice catalogue; only live rendering imports Three. [Detailed hierarchy and lifecycle](ANIMATION_AUDIO.md).
+
 ```text
 classroom /                     one HTTP origin                     phone /teacher
 React HUD + R3F / illustrated   ← Socket.IO / in-memory room →      React remote + pad
@@ -24,15 +30,16 @@ Web Audio mixer                 authoritative lesson reducer       no audio play
 | `room:join` | Create/resume screen or claim/resume teacher; acknowledge ticket + view | Both clients see actual presence and current step |
 | `command` | Validate, reduce once, broadcast `view`, then transient `cue` | Navigation, reveal, retry, correct, mute, spotlight, restart |
 | `pointer:move` | Clamp normalized deltas; volatile latest coordinates to screen | Cursor moves independent of React rendering |
-| `pointer:tap` | Send current coordinates to screen | Hit-test allowlisted lesson buttons only; setup dialogs excluded |
+| `pointer:tap` | Send current coordinates to screen | Hit-test allowlisted lesson buttons or raycast live pot/sheet proxies; setup dialogs excluded |
 | `audio:ready` | Accept readiness only from classroom socket | Remote knows if a local audio gesture is needed |
+| `audio:speaking` | Accept playback transitions only from the bound screen | Phone reports an active classroom voice; no audio renderer on the remote |
 | `room:leave` / disconnect | Notify peer, clear abandoned spotlight; retain lesson | Controls reflect availability; reconnect rehydrates without replaying sounds |
 
 ## Lifetime and limits
 
 No persistent student or lesson analytics. Rooms expire 90 minutes after both peers disconnect. This is a single-node classroom service, intentionally not a multi-tenant internet deployment. The QR encodes the configured public origin or a LAN-reachable hostname, never a resume secret. Use HTTPS at a reverse proxy for hosted use.
 
-## Renderer choice
+## V0.1 renderer (historical)
 
 The fixed teaching camera needs no physics or orbit control. Blender bakes original geometry, materials and soft shadows into an introductory studio plate, four word-specific teaching plates and four transparent swatches. During discovery the fox turns towards the easel, the brush tip matches the word, and the painting becomes an apple, sky, sun or leaf. Only the current plate is requested. The complete opening studio image is about 100 KB; the four transparent pots total about 31 KB. The Draco-compressed GLB is an authoring handoff; it is **not** sent to the browser. DOM overlays retain accessible text, keyboard focus, smooth CSS interaction, and reduced-motion support. A future live R3F scene can consume the same state/cue interface without changing the classroom protocol.
 

@@ -1,7 +1,8 @@
 # Independent headed Windows check. Use only an isolated Chrome profile and target
 # its verified window. No CDP emulation, kiosk, F11, or window maximization.
-param([string]$Origin='http://localhost:5183')
+param([string]$Origin='http://localhost:5183', [string]$OutputDir=(Join-Path $PSScriptRoot '../docs/review/phase2'))
 $ErrorActionPreference='Stop'
+[void][IO.Directory]::CreateDirectory($OutputDir)
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Drawing,System.Windows.Forms
 Add-Type -TypeDefinition @'
 using System;
@@ -60,7 +61,7 @@ try {
     # Print this window only. Do not capture any unrelated desktop or browser.
     $bmp=New-Object Drawing.Bitmap($during[2],$during[3]);$graph=[Drawing.Graphics]::FromImage($bmp);$dc=$graph.GetHdc()
     try{$ok=[LFWindow]::PrintWindow($hw,$dc,2)}finally{$graph.ReleaseHdc($dc);$graph.Dispose()}
-    if($ok){$bmp.Save((Join-Path $PSScriptRoot '../docs/review/phase2/windows-fullscreen.png'),[Drawing.Imaging.ImageFormat]::Png)};$bmp.Dispose()
+    if($ok){$bmp.Save((Join-Path $OutputDir 'windows-fullscreen.png'),[Drawing.Imaging.ImageFormat]::Png)};$bmp.Dispose()
   }
   $address1=Find-Name 'Address and search bar';$address2=Find-Name ('Barre d'+[char]0x2019+'adresse et de recherche')
   $addressVisible=($address1 -and !$address1.Current.IsOffscreen) -or ($address2 -and !$address2.Current.IsOffscreen)
@@ -69,8 +70,8 @@ try {
   $end=[DateTime]::UtcNow.AddSeconds(4);do{$restored=[bool](Find-Name $label);if($restored){break};Start-Sleep -Milliseconds 120}while([DateTime]::UtcNow -lt $end)
   $report=[ordered]@{before=$before;afterClick=$during;monitor=@($screen.Width,$screen.Height);liveScene=$live;nativeExitLabel=$nativeLabel;coversMonitor=$expanded;documentBounds=@($area.X,$area.Y,$area.Width,$area.Height);documentFillsMonitor=$pageFills;addressBarReportedVisible=$addressVisible;escapeRestoredLabel=$restored;afterEscape=(Size-Of-Window)}
   $json=$report|ConvertTo-Json -Depth 4;$json
-  $out=Join-Path $PSScriptRoot '../docs/review/phase2/windows-native.json';[IO.File]::WriteAllText($out,$json)
-  if(!$expanded -or !$nativeLabel -or !$pageFills -or !$restored){throw 'Native Windows fullscreen geometry or Escape restoration was not verified.'}
+  $out=Join-Path $OutputDir 'windows-native.json';[IO.File]::WriteAllText($out,$json)
+  if(!$expanded -or !$nativeLabel -or !$pageFills -or !$restored -or (($report.afterEscape -join ',') -ne ($before -join ','))){throw 'Native Windows fullscreen geometry or Escape restoration was not verified.'}
 }finally{
   [System.Windows.Forms.Cursor]::Position=$beforeCursor
   if(!$app.HasExited){[void]$app.CloseMainWindow();if(!$app.WaitForExit(4000)){$app.Kill()}}
