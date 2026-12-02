@@ -1,0 +1,172 @@
+export const COLORS = ['rouge', 'bleu', 'jaune', 'vert'] as const;
+export type Color = (typeof COLORS)[number];
+export const WORDS: Record<Color, { example: string; prompt: string }> = {
+  rouge: {
+    example: 'Rouge comme une pomme.',
+    prompt: 'Dites « rouge » en montrant le pot. Qui voit quelque chose de rouge dans la classe ?',
+  },
+  bleu: {
+    example: 'Bleu comme le ciel.',
+    prompt:
+      'Montrez le ciel dans la fenêtre de Ludo. Invitez les enfants à répéter « bleu » avec vous.',
+  },
+  jaune: {
+    example: 'Jaune comme le soleil.',
+    prompt: 'Dessinez un soleil dans l’air. Dites « jaune », puis laissez la classe vous répondre.',
+  },
+  vert: {
+    example: 'Vert comme une feuille.',
+    prompt:
+      'Montrez une feuille dans l’atelier. Demandez aux enfants de trouver du vert autour d’eux.',
+  },
+};
+export const ROUNDS: readonly Color[] = ['bleu', 'vert', 'rouge', 'jaune'];
+export const LAST_STEP = 9;
+export const CHAPTERS = [
+  { name: 'Introduction', start: 0 },
+  { name: 'Découverte', start: 1 },
+  { name: 'Jeu', start: 5 },
+  { name: 'Bravo !', start: LAST_STEP },
+] as const;
+export type Outcome = 'waiting' | 'retry' | 'correct' | 'revealed';
+export interface Lesson {
+  step: number;
+  outcome: Outcome;
+  choice: Color | null;
+  muted: boolean;
+  volume: number;
+  spotlight: boolean;
+}
+export type Voice = Color | `find-${Color}` | 'intro' | 'bravo' | 'again' | 'yes';
+export type Cue = { kind: 'voice'; clip: Voice } | { kind: 'celebrate' } | { kind: 'chime' };
+export type Command =
+  | {
+      type:
+        | 'next'
+        | 'previous'
+        | 'pronounce'
+        | 'reveal'
+        | 'restart'
+        | 'restartActivity'
+        | 'celebrate'
+        | 'spotlight'
+        | 'mute';
+    }
+  | { type: 'jump'; step: number }
+  | { type: 'volume'; value: number }
+  | { type: 'swatch'; color: Color };
+export const initialLesson = (): Lesson => ({
+  step: 0,
+  outcome: 'waiting',
+  choice: null,
+  muted: false,
+  volume: 0.8,
+  spotlight: false,
+});
+export const isColor = (v: unknown): v is Color => COLORS.includes(v as Color);
+export const chapterOf = (step: number) =>
+  step === 0 ? 0 : step < 5 ? 1 : step < LAST_STEP ? 2 : 3;
+export const isGame = (s: number) => chapterOf(s) === 2;
+export const colorOf = (s: number): Color | null =>
+  s >= 1 && s <= 4 ? COLORS[s - 1] : isGame(s) ? ROUNDS[s - 5] : null;
+export const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+export const voiceOf = (s: number): Voice =>
+  s === 0 ? 'intro' : s === LAST_STEP ? 'bravo' : isGame(s) ? `find-${colorOf(s)!}` : colorOf(s)!;
+export const promptOf = (s: number) =>
+  s === 0
+    ? 'Saluez Ludo ensemble. Touchez un pot pour faire entendre son nom, puis commencez la découverte.'
+    : s === LAST_STEP
+      ? 'Reprenez les quatre mots avec les enfants. Quelle couleur aimeraient-ils utiliser pour peindre ?'
+      : isGame(s)
+        ? 'Lisez la question, puis laissez les enfants pointer ou répondre à voix haute. Touchez le pot qu’ils proposent.'
+        : WORDS[colorOf(s)!].prompt;
+
+/** The only progression rules. No renderer, socket, timers or automatic advance. */
+export function applyCommand(s: Lesson, c: Command): { state: Lesson; cues: Cue[] } {
+  let state = s;
+  const cues: Cue[] = [];
+  const go = (n: number, force = false) => {
+    const step = Math.max(0, Math.min(LAST_STEP, n));
+    if (step === s.step && !force) return;
+    state = { ...s, step, outcome: 'waiting', choice: null, spotlight: false };
+    if (step === LAST_STEP) cues.push({ kind: 'celebrate' });
+  };
+  switch (c.type) {
+    case 'next':
+      go(s.step + 1);
+      break;
+    case 'previous':
+      go(s.step - 1);
+      break;
+    case 'jump':
+      if (Number.isInteger(c.step)) go(c.step);
+      break;
+    case 'restart':
+      go(0, true);
+      break;
+    case 'restartActivity':
+      go(5, true);
+      break;
+    case 'spotlight':
+      state = { ...s, spotlight: !s.spotlight };
+      break;
+    case 'mute':
+      state = s.volume === 0 ? { ...s, muted: false, volume: 0.8 } : { ...s, muted: !s.muted };
+      break;
+    case 'volume':
+      if (Number.isFinite(c.value))
+        state = { ...s, volume: Math.max(0, Math.min(1, c.value)), muted: false };
+      break;
+    case 'celebrate':
+      cues.push({ kind: 'celebrate' });
+      break;
+    case 'pronounce':
+      cues.push({ kind: 'voice', clip: voiceOf(s.step) });
+      break;
+    case 'reveal':
+      if (isGame(s.step) && s.outcome !== 'correct') {
+        state = { ...s, outcome: 'revealed', choice: colorOf(s.step) };
+        cues.push({ kind: 'voice', clip: colorOf(s.step)! });
+      }
+      break;
+    case 'swatch':
+      if (!isColor(c.color)) break;
+      if (!isGame(s.step)) {
+        cues.push({ kind: 'voice', clip: c.color });
+        break;
+      }
+      if (s.outcome === 'correct' || s.outcome === 'revealed') break;
+      if (c.color === colorOf(s.step)) {
+        state = { ...s, choice: c.color, outcome: 'correct' };
+        cues.push({ kind: 'chime' }, { kind: 'voice', clip: 'yes' });
+      } else {
+        state = { ...s, choice: c.color, outcome: 'retry' };
+        cues.push({ kind: 'voice', clip: 'again' });
+      }
+      break;
+  }
+  return { state, cues };
+}
+
+/** Socket payloads are untrusted even on a local network. */
+export function isCommand(v: unknown): v is Command {
+  if (!v || typeof v !== 'object' || !('type' in v)) return false;
+  if (v.type === 'swatch') return 'color' in v && isColor(v.color);
+  if (v.type === 'jump')
+    return (
+      'step' in v && Number.isInteger(v.step) && Number(v.step) >= 0 && Number(v.step) <= LAST_STEP
+    );
+  if (v.type === 'volume')
+    return 'value' in v && typeof v.value === 'number' && Number.isFinite(v.value);
+  return [
+    'next',
+    'previous',
+    'pronounce',
+    'reveal',
+    'restart',
+    'restartActivity',
+    'celebrate',
+    'spotlight',
+    'mute',
+  ].includes(String(v.type));
+}

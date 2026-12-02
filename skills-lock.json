@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "frontend-design": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "imagegen": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "350968bf5dda3bf1261fe5c6af570ca79cf25252cbb3ddd0d5dfe91cd516885d",
+      "skillPath": "skills/.system/imagegen/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    },
+    "react-three-fiber-game": {
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "computedHash": "51fc02f9b92a8037e4676ab67d007f0505a09ee6ee449d4d27e5b26b1f28dc2a",
+      "skillPath": "plugins/game-studio/skills/react-three-fiber-game/SKILL.md",
+      "source": "openai/plugins",
+      "sourceType": "github"
+    },
+    "web-3d-asset-pipeline": {
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "computedHash": "62267f7f1140ea17b9bb50c7cca9cb1289588c512b758b67a0cf6077de0e5da0",
+      "skillPath": "plugins/game-studio/skills/web-3d-asset-pipeline/SKILL.md",
+      "source": "openai/plugins",
+      "sourceType": "github"
+    },
+    "web-game-foundations": {
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "computedHash": "8fac38faa5c1d15e065e3db94d2121d4aeb20cfc181b75fd996a9a1dbbd81629",
+      "skillPath": "plugins/game-studio/skills/web-game-foundations/SKILL.md",
+      "source": "openai/plugins",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

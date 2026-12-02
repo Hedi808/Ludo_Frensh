@@ -1,0 +1,39 @@
+# Architecture
+
+```text
+classroom /                     one HTTP origin                     phone /teacher
+React DOM + baked Blender art   ← Socket.IO / in-memory room →      React remote + pad
+Web Audio mixer                 authoritative lesson reducer       no audio playback
+```
+
+**One process, two surfaces.** `server/index.ts` attaches Socket.IO to the HTTP server. In development Vite runs as middleware; production serves `dist`. The routes load separate UI bundles. QR encoding is lazy-loaded only when pairing opens. No database, user records, external fonts, or runtime art-generation service.
+
+## Ownership
+
+- `shared/lesson.ts`: vocabulary, teacher prompts, ten steps, four activity rounds, input validation and pure progression rules. A command returns a new serializable state and, when needed, one-shot cues. Restart preserves audio settings and pairing.
+- `shared/protocol.ts`: typed join, command, snapshot, pointer and cue contracts. The full snapshot is small enough to avoid a patch protocol.
+- `server/sessions.ts`, `server/realtime.ts`: cryptographically generated six-digit room codes and per-role resume secrets. Only a socket bound to a room can send commands. One active screen and teacher. Teacher claims use the displayed code; competing phones cannot take over an active teacher. Failed code attempts are throttled. Secrets are not broadcast to peers.
+- `src/lib/room.ts`: per-tab resume ticket in `sessionStorage`; joins on every transport connect, disables offline commands and applies a fresh snapshot. No queued offline navigation. Explicit disconnect releases the phone. On server restart the classroom creates a new session; the teacher rejoins using its new code.
+- `src/classroom/`: separate stage, palette, path, pairing dialog, pointer and feedback. No renderer-owned progression. `src/lib/sound.ts` decodes local MP3 buffers only after a classroom gesture; one mixer enforces volume, interruption and mute. Remote commands with locked audio surface a local activation button.
+- `src/teacher/`: join form, private lesson guidance, remote tools and relative touchpad. Native dialog confirmation for destructive navigation. The projector never sees the teacher’s notes.
+
+## Messages
+
+| Input | Server behaviour | Visible result |
+|---|---|---|
+| `room:join` | Create/resume screen or claim/resume teacher; acknowledge ticket + view | Both clients see actual presence and current step |
+| `command` | Validate, reduce once, broadcast `view`, then transient `cue` | Navigation, reveal, retry, correct, mute, spotlight, restart |
+| `pointer:move` | Clamp normalized deltas; volatile latest coordinates to screen | Cursor moves independent of React rendering |
+| `pointer:tap` | Send current coordinates to screen | Hit-test allowlisted lesson buttons only; setup dialogs excluded |
+| `audio:ready` | Accept readiness only from classroom socket | Remote knows if a local audio gesture is needed |
+| `room:leave` / disconnect | Notify peer, clear abandoned spotlight; retain lesson | Controls reflect availability; reconnect rehydrates without replaying sounds |
+
+## Lifetime and limits
+
+No persistent student or lesson analytics. Rooms expire 90 minutes after both peers disconnect. This is a single-node classroom service, intentionally not a multi-tenant internet deployment. The QR encodes the configured public origin or a LAN-reachable hostname, never a resume secret. Use HTTPS at a reverse proxy for hosted use.
+
+## Renderer choice
+
+The fixed teaching camera needs no physics or orbit control. Blender bakes original geometry, materials and soft shadows into an introductory studio plate, four word-specific teaching plates and four transparent swatches. During discovery the fox turns towards the easel, the brush tip matches the word, and the painting becomes an apple, sky, sun or leaf. Only the current plate is requested. The complete opening studio image is about 100 KB; the four transparent pots total about 31 KB. The Draco-compressed GLB is an authoring handoff; it is **not** sent to the browser. DOM overlays retain accessible text, keyboard focus, smooth CSS interaction, and reduced-motion support. A future live R3F scene can consume the same state/cue interface without changing the classroom protocol.
+
+The phone batches relative pointer movement at up to ~30 Hz. Pointer pixels update through CSS properties on the classroom overlay rather than rerendering the lesson. Page exit releases its socket; returning from a browser back/forward cache reconnects. Join acknowledgements are idempotent for the already-bound client. A transport interruption triggers a fresh snapshot rather than replaying commands from the outage.

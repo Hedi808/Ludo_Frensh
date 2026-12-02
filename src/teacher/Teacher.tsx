@@ -1,0 +1,326 @@
+// @refresh reset
+import { useEffect, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Check,
+  CircleHelp,
+  Crosshair,
+  Eye,
+  Hand,
+  LogOut,
+  MessageCircle,
+  PartyPopper,
+  RotateCcw,
+  SlidersHorizontal,
+  Smartphone,
+  Volume2,
+  VolumeX,
+  WifiOff,
+} from 'lucide-react';
+import {
+  CHAPTERS,
+  COLORS,
+  LAST_STEP,
+  WORDS,
+  capital,
+  chapterOf,
+  colorOf,
+  isGame,
+  promptOf,
+  type Command,
+  type Lesson,
+} from '../../shared/lesson';
+import { Brand, Confirm } from '../ui/Primitives';
+import { useRoom } from '../lib/room';
+import { JoinClass } from './Join';
+import { Touchpad } from './Touchpad';
+import './teacher.css';
+
+function LessonCue({ lesson: s }: { lesson: Lesson }) {
+  const c = colorOf(s.step);
+  const phase = chapterOf(s.step);
+  const heading =
+    phase === 0
+      ? 'Bonjour, Ludo !'
+      : phase === 3
+        ? 'Bravo les artistes !'
+        : phase === 1
+          ? capital(c!)
+          : `Où est le ${c} ?`;
+  return (
+    <section className={`teacher-cue ${c ? `color-${c}` : ''}`}>
+      <div className="cue-meta">
+        <span>{CHAPTERS[phase].name}</span>
+        <span>Étape {s.step + 1} / 10</span>
+      </div>
+      <div className="cue-title">
+        <h2>{heading}</h2>
+        {c ? (
+          <img alt="" src={`/art/pot-${c}.webp`} />
+        ) : (
+          <img className="cue-flower" src="/marque.svg" alt="" />
+        )}
+      </div>
+      {phase === 1 && <p className="cue-example">{WORDS[c!].example}</p>}
+      <div className="teacher-note">
+        <MessageCircle />
+        <p>{promptOf(s.step)}</p>
+      </div>
+    </section>
+  );
+}
+export default function Teacher() {
+  const room = useRoom('teacher');
+  const [tab, setTab] = useState<'lesson' | 'pad'>('lesson');
+  const [confirm, setConfirm] = useState<'restart' | 'activity' | 'leave' | null>(null);
+  const [ack, setAck] = useState('');
+  useEffect(() => {
+    document.title = 'Télécommande — LudoFrench';
+  }, []);
+  useEffect(() => {
+    if (!ack) return;
+    const t = setTimeout(() => setAck(''), 2100);
+    return () => clearTimeout(t);
+  }, [ack]);
+  const view = room.view;
+  const s = view?.lesson;
+  const live = room.ready && !!view?.screenOnline;
+  const silent = s?.muted || s?.volume === 0;
+  const send = (command: Command) => {
+    if (live) room.send(command);
+  };
+  const doPronounce = () => {
+    send({ type: 'pronounce' });
+    setAck(
+      view?.audioReady
+        ? 'Prononciation envoyée à la classe.'
+        : 'Touchez « Activer le son » sur l’écran de classe.',
+    );
+  };
+  return (
+    <div className="remote-page">
+      <header className="remote-header">
+        <div className="remote-header-inner">
+          <Brand />
+          {view ? (
+            <span className={`live-badge ${live ? '' : 'disconnected'}`}>
+              <i className="status-dot" />
+              {live ? 'Connecté' : 'Hors ligne'}
+            </span>
+          ) : (
+            <Smartphone className="remote-phone-mark" />
+          )}
+        </div>
+      </header>
+      {!s || !view ? (
+        <JoinClass room={room} />
+      ) : (
+        <main className="remote-main">
+          <div className="remote-title">
+            <div>
+              <div className="class-code-small">
+                Classe {view.code.slice(0, 3)} {view.code.slice(3)}
+              </div>
+              <h1>Les couleurs</h1>
+            </div>
+            <button
+              className="icon-btn"
+              aria-label="Déconnecter le téléphone"
+              onClick={() => setConfirm('leave')}
+            >
+              <LogOut />
+            </button>
+          </div>
+          {!live && (
+            <div className="offline-note" role="status">
+              <WifiOff />
+              {room.ready
+                ? 'Écran de classe déconnecté. Rouvrez-le pour continuer.'
+                : 'Connexion interrompue. Reconnexion en cours…'}
+            </div>
+          )}
+          <div className="mode-tabs" role="group" aria-label="Mode de la télécommande">
+            <button aria-pressed={tab === 'lesson'} onClick={() => setTab('lesson')}>
+              <BookOpen /> Leçon
+            </button>
+            <button aria-pressed={tab === 'pad'} onClick={() => setTab('pad')}>
+              <Hand /> Pavé tactile
+            </button>
+          </div>
+          {tab === 'pad' ? (
+            <Touchpad
+              enabled={live}
+              spotlight={s.spotlight}
+              toggle={() => send({ type: 'spotlight' })}
+            />
+          ) : (
+            <>
+              <LessonCue lesson={s} />
+              <div className="remote-navigation">
+                <button
+                  className="btn quiet"
+                  disabled={!live || s.step === 0}
+                  onClick={() => send({ type: 'previous' })}
+                >
+                  <ArrowLeft /> Précédent
+                </button>
+                <button
+                  className="btn primary"
+                  disabled={!live}
+                  onClick={() =>
+                    s.step === LAST_STEP ? setConfirm('restart') : send({ type: 'next' })
+                  }
+                >
+                  {s.step === LAST_STEP ? 'Recommencer' : 'Suivant'} <ArrowRight />
+                </button>
+              </div>
+              {isGame(s.step) && (
+                <section className="remote-answers">
+                  <h3>Réponse de la classe</h3>
+                  <div>
+                    {COLORS.map((c) => (
+                      <button
+                        key={c}
+                        className={`answer-color color-${c}`}
+                        disabled={!live || s.outcome === 'correct' || s.outcome === 'revealed'}
+                        onClick={() => send({ type: 'swatch', color: c })}
+                      >
+                        {s.choice === c &&
+                          (s.outcome === 'revealed' || s.outcome === 'correct') && (
+                            <Check size={13} />
+                          )}{' '}
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                  <p role="status">
+                    {s.outcome === 'retry'
+                      ? 'Invitez les enfants à essayer encore.'
+                      : s.outcome === 'correct'
+                        ? 'Bonne réponse ! Continuez quand la classe est prête.'
+                        : s.outcome === 'revealed'
+                          ? `Réponse révélée : ${colorOf(s.step)}.`
+                          : 'Choisissez le pot proposé par les enfants.'}
+                  </p>
+                </section>
+              )}
+              <section className="remote-toolbox">
+                <h3>Outils de classe</h3>
+                <div className="tool-grid">
+                  <button
+                    className="tool-button"
+                    disabled={!live || s.muted || !s.volume}
+                    onClick={doPronounce}
+                  >
+                    <Volume2 /> Prononcer
+                  </button>
+                  <button
+                    className="tool-button"
+                    disabled={
+                      !live ||
+                      !isGame(s.step) ||
+                      s.outcome === 'correct' ||
+                      s.outcome === 'revealed'
+                    }
+                    onClick={() => send({ type: 'reveal' })}
+                  >
+                    <Eye /> Révéler la réponse
+                  </button>
+                  <button
+                    className="tool-button"
+                    disabled={!live}
+                    onClick={() => {
+                      send({ type: 'celebrate' });
+                      setAck('Célébration envoyée.');
+                    }}
+                  >
+                    <PartyPopper /> Célébrer
+                  </button>
+                  <button
+                    className={`tool-button ${s.spotlight ? 'on' : ''}`}
+                    disabled={!live}
+                    aria-pressed={s.spotlight}
+                    onClick={() => send({ type: 'spotlight' })}
+                  >
+                    <Crosshair /> Spot lumineux
+                  </button>
+                </div>
+              </section>
+              <section className="remote-audio">
+                <h3>
+                  <SlidersHorizontal /> Son de la classe
+                </h3>
+                <div className="volume-row">
+                  <button
+                    className="icon-btn"
+                    disabled={!live}
+                    aria-pressed={silent}
+                    aria-label={silent ? 'Rétablir le son' : 'Couper le son'}
+                    onClick={() => send({ type: 'mute' })}
+                  >
+                    {silent ? <VolumeX /> : <Volume2 />}
+                  </button>
+                  <input
+                    aria-label="Volume de la classe"
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value={Math.round(s.volume * 100)}
+                    disabled={!live}
+                    onChange={(e) => send({ type: 'volume', value: Number(e.target.value) / 100 })}
+                  />
+                  <span>{silent ? 'Muet' : `${Math.round(s.volume * 100)} %`}</span>
+                </div>
+              </section>
+              <div className="remote-resets">
+                <button disabled={!live} onClick={() => setConfirm('activity')}>
+                  <CircleHelp /> Recommencer le jeu
+                </button>
+                <button disabled={!live} onClick={() => setConfirm('restart')}>
+                  <RotateCcw /> Recommencer la leçon
+                </button>
+              </div>
+            </>
+          )}
+          <p className="remote-footnote">
+            <Smartphone size={14} /> Télécommande de l’enseignant
+          </p>
+        </main>
+      )}
+      {ack && (
+        <div className="notice" role="status">
+          {ack}
+        </div>
+      )}
+      {confirm && (
+        <Confirm
+          title={
+            confirm === 'leave'
+              ? 'Quitter la classe ?'
+              : confirm === 'restart'
+                ? 'Recommencer la leçon ?'
+                : 'Recommencer le jeu ?'
+          }
+          detail={
+            confirm === 'leave'
+              ? 'La leçon restera ouverte sur l’écran de classe.'
+              : confirm === 'restart'
+                ? 'La classe reviendra à l’introduction. Votre téléphone restera connecté.'
+                : 'Les quatre questions reprendront au premier pot à trouver.'
+          }
+          label={confirm === 'leave' ? 'Déconnecter' : 'Recommencer'}
+          onClose={() => setConfirm(null)}
+          onConfirm={() => {
+            if (confirm === 'leave') {
+              room.leave();
+              setTab('lesson');
+            } else send({ type: confirm === 'restart' ? 'restart' : 'restartActivity' });
+          }}
+        />
+      )}
+    </div>
+  );
+}
