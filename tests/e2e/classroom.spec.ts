@@ -3,18 +3,13 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import jsQR from 'jsqr';
+import { observe } from './console';
 
 const evidence = join(tmpdir(), 'opencode', 'ludofrench-qa');
 async function capture(p: Page, name: string) {
   await mkdir(evidence, { recursive: true });
   await p.evaluate(() => document.fonts.ready.then(() => true));
   await p.screenshot({ path: join(evidence, `${name}.png`), animations: 'disabled', scale: 'css' });
-}
-function observe(p: Page, errors: string[]) {
-  p.on('pageerror', (e) => errors.push(e.message));
-  p.on('console', (m) => {
-    if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text());
-  });
 }
 async function setup(
   screen: Page,
@@ -112,10 +107,20 @@ test('decoded QR → real phone remote → four words → retry, success, reveal
       await next.click();
       await expect(page.locator('.stage h1')).toHaveText(color);
       await expect(page.locator('.stage-art img')).toHaveJSProperty('complete', true);
-      await expect(page.locator('.stage-art img')).toHaveAttribute(
-        'src',
-        `/art/studio-${color}.webp`,
-      );
+      // The same example is now a real relief mesh; the illustrated mode
+      // retains a matching plate if the browser cannot create WebGL2.
+      await expect
+        .poll(async () => {
+          const lens = page.locator('.studio-lens');
+          return (await lens.getAttribute('data-renderer')) === 'live'
+            ? await page.locator('canvas[data-studio]').getAttribute('data-example')
+            : (await page.locator('.stage-art img').getAttribute('src'))?.includes(
+                  `illustrated-${color}.webp`,
+                )
+              ? color
+              : null;
+        })
+        .toBe(color);
       const audio = page.waitForResponse((r) => r.url().endsWith(`/audio/${color}.mp3`) && r.ok());
       await phone.getByRole('button', { name: 'Prononcer', exact: true }).click();
       await audio;
@@ -142,9 +147,11 @@ test('decoded QR → real phone remote → four words → retry, success, reveal
     await phone.getByRole('button', { name: 'rouge', exact: true }).click();
     await next.click();
     await phone.getByRole('button', { name: 'jaune', exact: true }).click();
-    await next.click();
+    await Promise.all([
+      page.getByTestId('celebration').waitFor({ state: 'visible' }),
+      next.click(),
+    ]);
     await expect(page.getByTestId('stage')).toHaveAttribute('data-step', '9');
-    await expect(page.getByTestId('celebration')).toBeVisible();
     await phone.getByRole('button', { name: 'Recommencer le jeu', exact: true }).click();
     await phone
       .getByRole('dialog')
@@ -313,8 +320,12 @@ test('projector frame, local controls, fullscreen, mobile layout and reduced mot
   }
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.getByRole('button', { name: 'Plein écran', exact: true }).click();
+  await expect
+    .poll(() => page.evaluate(() => document.fullscreenElement === document.documentElement))
+    .toBe(true);
   await expect(page.getByRole('button', { name: 'Quitter le plein écran' })).toBeVisible();
   await page.getByRole('button', { name: 'Quitter le plein écran' }).click();
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement === null)).toBe(true);
   await page.getByRole('button', { name: 'Commencer', exact: true }).click();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.stage h1')).toHaveText('bleu');

@@ -9,6 +9,7 @@ export interface Point {
   y: number;
 }
 export interface RoomView {
+  serverTime: number;
   code: string;
   origin: string;
   lesson: Lesson;

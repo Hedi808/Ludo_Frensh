@@ -1,5 +1,15 @@
 # L’atelier de Ludo
 
+## Current direction — the living studio (Phase 2)
+
+One full-bleed miniature stage. The word lives **on a hanging slate**; answers are **actual pots on a carpenter’s workbench**, with small ivory enamel nameplates. Ludo and the easel share the children's eye line. Use the green slate `#214d49`, warm chalk `#fff8df`, honey action `#ffce63`, eucalyptus woodwork, and the existing vermilion/cobalt/sunflower/clover pigments. Preserve Fredoka for words and Nunito Sans for directions. No website header band, hero container, answer-card grid or bottom footer band on the projector.
+
+Brand, chapter progress and local utilities are small floating edge controls. A short direct instruction, one main action, an identifiable object example and all four pots stay in the same frame. During painting a small lens move draws attention to the easel. The nameplates, outline, vocabulary and feedback work without a colour-only signal. Keyboard users can choose the same pots and canvas using focused buttons.
+
+On the phone, keep private notes above contextual classroom actions and previous/next within a fixed thumb dock. Painting colours and clear/repeat are shown only in demonstration mode. Motion uses a held rest pose, brief gestures, a brush stroke and short celebration; there is no countdown or continuous music. Teacher pause and OS reduced motion take precedence over decorative animation.
+
+The inventory and review below describe the **preserved V0.1 reference**, not the Phase 2 layout. See [actual comparisons](TEST_REPORT.md) and the [asset manifest](ASSET_MANIFEST.md).
+
 ## Design brief and implementation inventory
 
 A small stop-motion painter’s studio, presented like a double-page picture book. The hero is the world itself, not a catalogue or landing page. Clay, turned wood, glassy paint, a tilted French beret, and a brilliant paintbrush give the lesson its visual identity.

@@ -8,6 +8,7 @@ import {
   initialLesson,
   isCommand,
   LAST_STEP,
+  paintFraction,
   type Command,
 } from '../shared/lesson.ts';
 
@@ -68,4 +69,43 @@ test('invalid payloads cannot create invalid lesson states', () => {
     { type: 'volume', value: Infinity },
   ])
     assert.equal(isCommand(x), false);
+});
+
+test('paint is teacher-triggered and pause/reconnect preserves the stroke, without advancing', () => {
+  let s = applyCommand(initialLesson(), { type: 'next' }).state;
+  s = applyCommand(s, { type: 'demo' }, 1000).state;
+  assert.equal(applyCommand(s, { type: 'applyPaint' }, 1200).state.stroke, null);
+  s = applyCommand(s, { type: 'swatch', color: 'jaune' }, 1500).state;
+  s = applyCommand(s, { type: 'applyPaint' }, 2000).state;
+  const halfway = paintFraction(s.stroke, 2975);
+  assert.equal(halfway, 0.5);
+  s = applyCommand(s, { type: 'pause' }, 2975).state;
+  assert.equal(paintFraction(s.stroke, 10000), halfway);
+  s = applyCommand(JSON.parse(JSON.stringify(s)), { type: 'pause' }, 12000).state;
+  assert.equal(paintFraction(s.stroke, 14100), 1);
+  assert.equal(s.step, 1);
+  s = applyCommand(s, { type: 'applyPaint' }, 15000).state;
+  assert.equal(s.stroke?.take, 2);
+  s = applyCommand(s, { type: 'clearCanvas' }, 15100).state;
+  assert.equal(s.stroke, null);
+  s = applyCommand(s, { type: 'next' }, 16000).state;
+  assert.equal(s.activity, 'guide');
+  assert.equal(s.step, 2);
+});
+test('teacher can hide a reveal, revise and return without modifying the recorded answer', () => {
+  let s = applyCommand(initialLesson(), { type: 'restartActivity' }).state;
+  s = applyCommand(s, { type: 'reveal' }).state;
+  s = applyCommand(s, { type: 'hideAnswer' }).state;
+  assert.equal(s.choice, null);
+  s = applyCommand(s, { type: 'swatch', color: 'bleu' }).state;
+  assert.equal(s.outcome, 'correct');
+  s = applyCommand(s, { type: 'review' }).state;
+  assert.deepEqual(applyCommand(s, { type: 'swatch', color: 'rouge' }).cues, [
+    { kind: 'voice', clip: 'rouge' },
+  ]);
+  s = applyCommand(s, { type: 'backToLesson' }).state;
+  assert.equal(s.outcome, 'correct');
+  assert.equal(s.choice, 'bleu');
+  assert.equal(applyCommand(s, { type: 'applyPaint' }).state, s);
+  assert.equal(isCommand({ type: {} }), false);
 });

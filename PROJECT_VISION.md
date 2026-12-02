@@ -1,5 +1,11 @@
 # LudoFrench
 
+## Phase 2: the living painting studio
+
+Give the group a place to visit rather than another page to read. Ludo can greet the children, listen while they repeat a word, direct a brush toward the easel and encourage another look. The teacher can explore a colour, choose a pigment, paint a recognisable shape, pause, repeat or clear it, and ask the group what changed. A short revision lets the group return to the pots before leaving.
+
+The teacher still determines every transition. No child needs a device. A room with an ordinary integrated GPU or only the illustrated mode receives the same words, prompts, choices and feedback. The next milestone is a teacher-led projector pilot, not additional educational modules.
+
 The teacher teaches. The children participate. The technology brings the lesson to life.
 
 **First lesson: Les couleurs.** A small French artist’s studio lives on the classroom wall. Ludo, its fox painter, invites children aged 4–8 to listen, repeat, point, and describe real things around them. The teacher decides when the group moves on. There are no timers, scores, student logins, or individual devices.

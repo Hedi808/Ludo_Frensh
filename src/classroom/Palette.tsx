@@ -1,8 +1,9 @@
-import { AudioLines, Check, Ear, Hand, Volume2 } from 'lucide-react';
+import { AudioLines, Check, Volume2 } from 'lucide-react';
 import { COLORS, colorOf, isGame, type Color, type Lesson, type Voice } from '../../shared/lesson';
-
+import { focusStudio } from '../studio/input';
+export const POT_X = [18.938, 39.646, 60.354, 81.062];
 export function PaintPalette({
-  lesson,
+  lesson: s,
   say,
   ready,
   choose,
@@ -10,59 +11,46 @@ export function PaintPalette({
   lesson: Lesson;
   say: Voice | null;
   ready: boolean;
-  choose: (color: Color) => void;
+  choose: (c: Color) => void;
 }) {
-  const game = isGame(lesson.step);
-  const solved = game && ['correct', 'revealed'].includes(lesson.outcome);
+  const game = isGame(s.step) && s.activity === 'guide',
+    done = game && ['correct', 'revealed'].includes(s.outcome);
   return (
-    <section className="palette-section" aria-labelledby="palette-title">
-      <div className="palette-heading">
-        <h2 id="palette-title">Notre palette</h2>
-        <span>
-          {solved ? <Check /> : game ? <Hand /> : <Ear />}
-          {solved
-            ? lesson.outcome === 'revealed'
-              ? 'Réponse révélée'
-              : 'Bonne réponse !'
-            : game
-              ? 'Choisissez un pot'
-              : 'Touchez pour écouter'}
-        </span>
-      </div>
-      <div className="swatches">
-        {COLORS.map((c) => {
-          const selected = game ? lesson.choice === c : colorOf(lesson.step) === c;
-          const active = say === c;
-          const checked = selected && solved;
-          return (
-            <button
-              key={c}
-              data-remote
-              data-testid={`swatch-${c}`}
-              className={`swatch color-${c} ${selected ? 'selected' : ''} ${active ? 'playing' : ''} ${lesson.outcome === 'retry' && selected ? 'try-again' : ''}`}
-              aria-label={game ? `Choisir ${c}` : `Écouter ${c}`}
-              disabled={!ready || solved || (!game && (lesson.muted || lesson.volume === 0))}
-              onClick={() => choose(c)}
-            >
-              <span className="pot-picture">
-                <img alt="" draggable="false" src={`/art/pot-${c}.webp`} />
-              </span>
-              <span className="swatch-word">{c}</span>
-              <span className="swatch-sound">
-                {checked ? (
-                  <Check />
-                ) : active ? (
-                  <AudioLines />
-                ) : game ? (
-                  <span className="choice-dot" />
-                ) : (
-                  <Volume2 />
-                )}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+    <section className="bench-labels" aria-label="Notre palette">
+      {COLORS.map((c, i) => {
+        const selected =
+          (game ? s.choice : s.pigment || (s.activity === 'guide' ? colorOf(s.step) : null)) === c;
+        return (
+          <button
+            key={c}
+            data-remote
+            data-color={c}
+            data-testid={`swatch-${c}`}
+            style={{ left: `${POT_X[i]}%` }}
+            className={`swatch color-${c} ${selected ? 'selected' : ''} ${say === c ? 'playing' : ''}`}
+            aria-label={`${game || s.activity === 'paint' ? 'Choisir' : 'Écouter'} ${c}`}
+            disabled={!ready || done}
+            aria-pressed={selected}
+            onFocus={() => focusStudio(c)}
+            onBlur={() => focusStudio(null)}
+            onPointerEnter={() => focusStudio(c)}
+            onPointerLeave={() => focusStudio(null)}
+            onClick={() => choose(c)}
+          >
+            <i className="label-pin" />
+            <span>{c}</span>
+            {done && selected ? (
+              <Check />
+            ) : say === c ? (
+              <AudioLines />
+            ) : game || s.activity === 'paint' ? (
+              <span className="choice-mark" />
+            ) : (
+              <Volume2 />
+            )}
+          </button>
+        );
+      })}
     </section>
   );
 }

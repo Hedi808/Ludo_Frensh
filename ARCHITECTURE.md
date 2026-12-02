@@ -2,7 +2,7 @@
 
 ```text
 classroom /                     one HTTP origin                     phone /teacher
-React DOM + baked Blender art   ← Socket.IO / in-memory room →      React remote + pad
+React HUD + R3F / illustrated   ← Socket.IO / in-memory room →      React remote + pad
 Web Audio mixer                 authoritative lesson reducer       no audio playback
 ```
 
@@ -37,3 +37,15 @@ No persistent student or lesson analytics. Rooms expire 90 minutes after both pe
 The fixed teaching camera needs no physics or orbit control. Blender bakes original geometry, materials and soft shadows into an introductory studio plate, four word-specific teaching plates and four transparent swatches. During discovery the fox turns towards the easel, the brush tip matches the word, and the painting becomes an apple, sky, sun or leaf. Only the current plate is requested. The complete opening studio image is about 100 KB; the four transparent pots total about 31 KB. The Draco-compressed GLB is an authoring handoff; it is **not** sent to the browser. DOM overlays retain accessible text, keyboard focus, smooth CSS interaction, and reduced-motion support. A future live R3F scene can consume the same state/cue interface without changing the classroom protocol.
 
 The phone batches relative pointer movement at up to ~30 Hz. Pointer pixels update through CSS properties on the classroom overlay rather than rerendering the lesson. Page exit releases its socket; returning from a browser back/forward cache reconnects. Join acknowledgements are idempotent for the already-bound client. A transport interruption triggers a fresh snapshot rather than replaying commands from the outage.
+
+## Phase 2 — live presentation
+
+The previous renderer description records the V0.1 baseline. The new default is **balanced live 3D**, with the matching illustrated set already visible while the renderer/GLB load. `StudioSurface` owns capability checks, a renderer error boundary, context-loss recovery and local quality choice. `LiveStudio` owns an orthographic R3F canvas, local meshopt decoder, runtime materials, studio lighting, semantic proxies and render instrumentation. The room shell is a lens-matched Blender render; the fox, easel, stool, artist palette, paint pots and painted reliefs are actual meshes. This hybrid preserves soft contact shadows at a modest draw-call cost. A prefiltered local reflection atlas avoids a costly environment convolution on the projector GPU. No physics or free-orbit camera is needed.
+
+`actor.ts` maps the current lesson, voice, focus and transient cues to a pose, without owning lesson state. Render-on-demand is invalidated at bounded rates, stops continuous drawing when paused/backgrounded, and skips idle motion under reduced motion. High/balanced/low vary DPR, antialiasing, shadow maps and update cadence. Sustained slow rendering reduces internal resolution. Viewport and CSS dimensions stay independent of drawing-buffer resolution.
+
+**Pointer path:** touchpad deltas → original server clamp → CSS viewport coordinates → DOM hit test. A labelled lesson button takes its existing command path. If the foremost element is the scene canvas, `src/studio/input.ts` forwards the same local CSS point to the renderer. The renderer reads the **current canvas bounding rect** and casts an NDC ray through pot/sheet proxies. Both local and remote selection emit checked `swatch`/`applyPaint` intents. Focused and hovered objects lift. No remote click reaches fullscreen, settings or modal controls.
+
+**Additive lesson contract:** the ten existing guide steps are unchanged. `activity` selects the guide, an optional demonstration within discovery, or revision. `pigment`, `paused`, and `stroke` are serializable room state. Paint has server-stamped start time, accumulated elapsed time and take number. `pause` freezes it, `applyPaint` repeats it, and navigation cancels it. Views carry `serverTime`; clients anchor to `performance.now()` rather than assuming phones and computers share a clock. The 1.95-second fill never advances a lesson. `stopSound` interrupts speech/effects including pending decodes. The existing authentication and session transport remain in place.
+
+**Fullscreen:** `usePresentation.ts` distinguishes browser-owned native fullscreen, application viewport fallback and ordinary window mode. Only a trusted local activation requests `navigationUI: 'hide'`; the browser has the last word. Actual change/error events, Promise rejection and Escape update the local state. See [test report](TEST_REPORT.md) for the headed Windows diagnosis.

@@ -64,6 +64,20 @@ test(
     assert.ok(attached.ok);
     const other = await peer();
     assert.equal((await join(other, { role: 'teacher', code: screen.ticket.code })).ok, false);
+    // An unbound socket (including a failed join) cannot change the room.
+    other.emit('command', { type: 'jump', step: 8 });
+    const probe = await join(display, { role: 'screen', ...screen.ticket });
+    assert.ok(probe.ok);
+    assert.equal(probe.view.lesson.step, 0);
+    const second = await peer();
+    const own = await join(second, { role: 'screen' });
+    assert.ok(own.ok);
+    const isolated = wait(second, (v) => v.lesson.step === 3);
+    second.emit('command', { type: 'jump', step: 3 });
+    await isolated;
+    const firstState = await join(display, { role: 'screen', ...screen.ticket });
+    assert.ok(firstState.ok);
+    assert.equal(firstState.view.lesson.step, 0);
     const advanced = wait(display, (v) => v.lesson.step === 1);
     remote.emit('command', { type: 'next' });
     await advanced;

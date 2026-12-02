@@ -40,6 +40,7 @@ export function createRoom(rooms: Map<string, Room>, origin: string): Room {
 export const newTeacherToken = secret;
 export function viewOf(room: Room): RoomView {
   return {
+    serverTime: Date.now(),
     code: room.code,
     origin: room.origin,
     lesson: room.lesson,

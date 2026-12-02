@@ -1,12 +1,16 @@
 {
   "name": "ludofrench-atelier",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Un atelier de français sur grand écran, guidé par l’enseignant.",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "overrides": {
-    "engine.io-client@6.6.8": { "ws": "8.23.1" }
+    "engine.io-client@6.6.8": {
+      "ws": "8.23.1"
+    }
   },
   "scripts": {
     "dev": "tsx server/index.ts --dev",
@@ -21,6 +25,7 @@
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.2.0",
     "@fontsource-variable/nunito-sans": "^5.2.0",
+    "@react-three/fiber": "^9.8.2",
     "express": "^5.1.0",
     "lucide-react": "^0.577.0",
     "qrcode": "^1.5.4",
@@ -28,6 +33,7 @@
     "react-dom": "^19.2.0",
     "socket.io": "^4.8.1",
     "socket.io-client": "^4.8.1",
+    "three": "^0.182.0",
     "tsx": "^4.21.0"
   },
   "devDependencies": {
@@ -37,6 +43,7 @@
     "@types/qrcode": "^1.5.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.182.0",
     "@vitejs/plugin-react": "^5.1.0",
     "jsqr": "^1.4.0",
     "typescript": "~5.9.3",

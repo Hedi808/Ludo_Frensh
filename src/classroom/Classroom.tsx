@@ -4,7 +4,7 @@ import {
   AudioLines,
   Maximize,
   Minimize,
-  Monitor,
+  Settings2,
   QrCode,
   Smartphone,
   Volume2,
@@ -15,10 +15,12 @@ import { initialLesson } from '../../shared/lesson';
 import { useRoom } from '../lib/room';
 import { Brand, Confirm } from '../ui/Primitives';
 import { Stage } from './Stage';
-import { PaintPalette } from './Palette';
 import { LessonPath } from './Path';
 import { useFeedback, Celebration } from './feedback';
 import { ClassroomPointer } from './Pointer';
+import { usePresentation } from './usePresentation';
+import { useGraphics, useReducedMotion } from '../studio/settings';
+import { StudioSettings } from './StudioSettings';
 import './classroom.css';
 const Pairing = lazy(() => import('./Pairing').then((m) => ({ default: m.Pairing })));
 const initial = initialLesson();
@@ -28,14 +30,15 @@ export default function Classroom() {
   const s = room.view?.lesson || initial;
   const [pair, setPair] = useState(false);
   const [reset, setReset] = useState(false);
-  const [full, setFull] = useState(false);
-  const [fullscreenError, setFullscreenError] = useState('');
+  const [settings, setSettings] = useState(false);
+  const graphics = useGraphics(),
+    reduced = useReducedMotion();
+  const presentation = usePresentation();
   const fx = useFeedback(s, room.ready);
   const close = useCallback(() => setPair(false), []);
   const { send } = room;
   useEffect(() => {
     document.title = 'LudoFrench — Les couleurs';
-    const changed = () => setFull(!!document.fullscreenElement);
     const key = (e: KeyboardEvent) => {
       if (
         e.repeat ||
@@ -51,21 +54,11 @@ export default function Classroom() {
         send({ type: e.key === 'ArrowRight' ? 'next' : 'previous' });
       }
     };
-    document.addEventListener('fullscreenchange', changed);
     window.addEventListener('keydown', key);
     return () => {
-      document.removeEventListener('fullscreenchange', changed);
       window.removeEventListener('keydown', key);
     };
   }, [send]);
-  const fullscreen = async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch {
-      setFullscreenError('Utilisez le mode plein écran du navigateur (F11 sur ordinateur).');
-    }
-  };
   useEffect(() => {
     if (pair && room.view?.teacherOnline) {
       const id = setTimeout(close, 1250);
@@ -75,24 +68,30 @@ export default function Classroom() {
   const paired = room.ready && room.view?.teacherOnline;
   const silent = s.muted || s.volume === 0;
   return (
-    <div className="classroom">
+    <div className="classroom" data-presentation={presentation.mode}>
       <header className="topbar">
         <div className="topbar-inner page-width">
           <div className="brand-cluster">
             <Brand />
-            <span className="screen-label">
-              <Monitor /> Écran de classe
-            </span>
           </div>
           <div className="header-tools">
             <button
               className={`pair-btn ${paired ? 'paired' : ''}`}
+              aria-label={paired ? 'Téléphone connecté' : 'Connecter le téléphone'}
               disabled={!room.ready}
               onClick={() => setPair(true)}
             >
               {paired ? <Smartphone /> : <QrCode />}
-              <span>{paired ? 'Téléphone connecté' : 'Connecter le téléphone'}</span>
+              <span>{paired ? 'Connecté' : 'Télécommande'}</span>
               {paired && <i className="status-dot" />}
+            </button>
+            <button
+              className="icon-btn"
+              aria-label="Réglages de l’atelier"
+              title="Réglages de l’atelier"
+              onClick={() => setSettings(true)}
+            >
+              <Settings2 />
             </button>
             <button
               className="icon-btn audio-control"
@@ -106,30 +105,26 @@ export default function Classroom() {
             </button>
             <button
               className="icon-btn fullscreen-btn"
-              aria-label={full ? 'Quitter le plein écran' : 'Plein écran'}
-              title="Plein écran"
-              onClick={fullscreen}
+              aria-label={presentation.label}
+              aria-pressed={presentation.mode !== 'window'}
+              title={`${presentation.label} · Clic sur l’ordinateur de classe`}
+              onClick={(event) => void presentation.toggle(event.nativeEvent.isTrusted)}
             >
-              {full ? <Minimize /> : <Maximize />}
+              {presentation.mode !== 'window' ? <Minimize /> : <Maximize />}
             </button>
           </div>
         </div>
       </header>
-      <main className="studio-main page-width">
-        <Stage
-          lesson={s}
-          say={fx.say}
-          send={send}
-          ready={room.ready}
-          restart={() => setReset(true)}
-        />
-        <PaintPalette
-          lesson={s}
-          say={fx.say}
-          ready={room.ready}
-          choose={(color) => send({ type: 'swatch', color })}
-        />
-      </main>
+      <Stage
+        lesson={s}
+        say={fx.say}
+        send={send}
+        ready={room.ready}
+        restart={() => setReset(true)}
+        party={fx.party}
+        graphics={graphics}
+        reduced={reduced}
+      />
       <LessonPath step={s.step} send={send} ready={room.ready} />
       <ClassroomPointer
         enabled={!!paired}
@@ -148,9 +143,9 @@ export default function Classroom() {
           {room.error || 'Connexion interrompue. Reconnexion en cours…'}
         </div>
       )}
-      {(fx.note || fullscreenError) && (
-        <button className="notice" role="status" onClick={() => setFullscreenError('')}>
-          {fx.note || fullscreenError}
+      {(fx.note || presentation.message) && (
+        <button className="notice" role="status" onClick={presentation.dismiss}>
+          {fx.note || presentation.message}
         </button>
       )}
       {pair && room.view && (
@@ -165,6 +160,19 @@ export default function Classroom() {
           label="Recommencer"
           onClose={() => setReset(false)}
           onConfirm={() => send({ type: 'restart' })}
+        />
+      )}
+      {settings && (
+        <StudioSettings
+          g={graphics}
+          s={s}
+          send={send}
+          ready={room.ready}
+          close={() => setSettings(false)}
+          restart={() => {
+            setSettings(false);
+            setReset(true);
+          }}
         />
       )}
     </div>

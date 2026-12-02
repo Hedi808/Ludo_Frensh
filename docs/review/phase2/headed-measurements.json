@@ -1,0 +1,141 @@
+{
+  "browser": "158.0.8127.37",
+  "platform": "win32",
+  "before": {
+    "bounds": {
+      "left": 36,
+      "top": 36,
+      "width": 1280,
+      "height": 800,
+      "windowState": "normal"
+    },
+    "doc": {
+      "enabled": true,
+      "element": null,
+      "viewport": [
+        1266,
+        650
+      ],
+      "outer": [
+        1280,
+        800
+      ],
+      "monitor": [
+        1536,
+        864
+      ],
+      "label": "Plein écran"
+    }
+  },
+  "native": {
+    "bounds": {
+      "left": 36,
+      "top": 36,
+      "width": 1280,
+      "height": 800,
+      "windowState": "normal"
+    },
+    "doc": {
+      "enabled": true,
+      "element": "HTML",
+      "viewport": [
+        1266,
+        650
+      ],
+      "outer": [
+        1280,
+        800
+      ],
+      "monitor": [
+        1536,
+        864
+      ],
+      "label": "Quitter le plein écran"
+    }
+  },
+  "chromeHidden": false,
+  "escaped": {
+    "bounds": {
+      "left": 36,
+      "top": 36,
+      "width": 1280,
+      "height": 800,
+      "windowState": "normal"
+    },
+    "doc": {
+      "enabled": true,
+      "element": null,
+      "viewport": [
+        1266,
+        650
+      ],
+      "outer": [
+        1280,
+        800
+      ],
+      "monitor": [
+        1536,
+        864
+      ],
+      "label": "Plein écran"
+    }
+  },
+  "samples": [
+    {
+      "quality": "Équilibrée",
+      "elapsedMs": 4348,
+      "frames": 174,
+      "fps": 40,
+      "drawCalls": 14,
+      "triangles": 89346,
+      "dpr": 1.25,
+      "buffer": [
+        1583,
+        890
+      ],
+      "lens": [
+        1266,
+        712
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "quality": "Haute",
+      "elapsedMs": 4273,
+      "frames": 267,
+      "fps": 62.5,
+      "drawCalls": 14,
+      "triangles": 89346,
+      "dpr": 1.25,
+      "buffer": [
+        1583,
+        890
+      ],
+      "lens": [
+        1266,
+        712
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "quality": "Légère",
+      "elapsedMs": 4315,
+      "frames": 96,
+      "fps": 22.3,
+      "drawCalls": 14,
+      "triangles": 89346,
+      "dpr": 0.85,
+      "buffer": [
+        1076,
+        605
+      ],
+      "lens": [
+        1266,
+        712
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "errors": [],
+  "net": []
+}

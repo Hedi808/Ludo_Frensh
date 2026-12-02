@@ -9,6 +9,7 @@ import type {
   Ticket,
 } from '../../shared/protocol';
 import type { Command } from '../../shared/lesson';
+import { anchorClock } from './studioClock';
 
 export const socket: Socket<ServerEvents, ClientEvents> = io({
   autoConnect: false,
@@ -79,6 +80,7 @@ export function useRoom(role: Role) {
       ticket.current = reply.ticket;
       desired.current = reply.ticket.code;
       remember(role, reply.ticket);
+      anchorClock(reply.view.serverTime);
       setView(reply.view);
       setStatus('ready');
     });
@@ -90,7 +92,10 @@ export function useRoom(role: Role) {
       setStatus('offline');
     };
     const state = (v: RoomView) => {
-      if (joined.current) setView(v);
+      if (joined.current) {
+        anchorClock(v.serverTime);
+        setView(v);
+      }
     };
     const replaced = () => {
       joined.current = false;

@@ -1,9 +1,10 @@
 import {
   ArrowRight,
-  AudioLines,
   Brush,
-  Check,
+  Ear,
+  Hand,
   Palette,
+  Play,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -13,170 +14,294 @@ import {
   chapterOf,
   colorOf,
   isColor,
+  SHAPES,
   WORDS,
   type Command,
   type Lesson,
   type Voice,
 } from '../../shared/lesson';
 import { Underline } from '../ui/Primitives';
+import { StudioSurface } from '../studio/StudioSurface';
+import type { Graphics } from '../studio/settings';
+import { PaintPalette } from './Palette';
 
-interface Props {
+type Props = {
   lesson: Lesson;
   say: Voice | null;
-  send: (c: Command) => void;
+  party: number;
   ready: boolean;
+  send: (c: Command) => void;
   restart: () => void;
-}
-export function Stage({ lesson: s, say, send, ready, restart }: Props) {
-  const phase = chapterOf(s.step);
-  const word = colorOf(s.step);
-  const picked = s.outcome === 'correct' || s.outcome === 'revealed';
-  const label =
-    phase === 0
-      ? 'L’atelier de Ludo'
-      : phase === 1
-        ? `Couleur ${s.step} sur 4`
-        : phase === 2
-          ? `Jeu ${s.step - 4} sur 4`
-          : 'L’atelier de Ludo';
-  const speech =
-    say && isColor(say)
-      ? `${capital(say)} !`
+  graphics: Graphics;
+  reduced: boolean;
+};
+export function Stage({ lesson: s, say, party, ready, send, restart, graphics, reduced }: Props) {
+  const phase = chapterOf(s.step),
+    word = colorOf(s.step),
+    demo = s.activity === 'paint',
+    review = s.activity === 'review',
+    solved = ['correct', 'revealed'].includes(s.outcome);
+  const label = demo
+    ? 'Démonstration'
+    : review
+      ? 'Révision'
       : phase === 0
-        ? 'Bonjour !'
+        ? 'L’atelier de Ludo'
         : phase === 1
+          ? `Couleur ${s.step} sur 4`
+          : phase === 2
+            ? `Jeu ${s.step - 4} sur 4`
+            : 'Tous ensemble';
+  const speech = s.paused
+    ? 'Petite pause'
+    : say && isColor(say)
+      ? `${capital(say)} !`
+      : demo
+        ? s.stroke
+          ? 'Voilà !'
+          : 'À vos pinceaux !'
+        : review
           ? 'À vous !'
+          : phase === 0
+            ? 'Bonjour !'
+            : phase === 2
+              ? s.outcome === 'retry'
+                ? 'Encore !'
+                : s.outcome === 'revealed'
+                  ? 'Voilà !'
+                  : solved
+                    ? 'Bravo !'
+                    : 'À vous !'
+              : phase === 3
+                ? 'Bravo !'
+                : 'Répétons !';
+  const desc = demo
+    ? s.stroke
+      ? 'De quelle couleur est la forme ?'
+      : s.pigment
+        ? 'Touchez la toile pour peindre.'
+        : 'Choisissez un pot de peinture.'
+    : review
+      ? 'Touchez les pots. Répétons leurs noms !'
+      : phase === 0
+        ? 'Découvrons les couleurs avec Ludo !'
+        : phase === 1
+          ? WORDS[word!].example
           : phase === 2
             ? s.outcome === 'retry'
-              ? 'Encore !'
-              : s.outcome === 'revealed'
-                ? 'Voilà !'
-                : picked
-                  ? 'Bravo !'
-                  : 'À vous !'
-            : 'Bravo !';
-  const sub =
-    phase === 0
-      ? 'Découvrons les couleurs avec Ludo !'
-      : phase === 1
-        ? WORDS[word!].example
-        : phase === 2
-          ? s.outcome === 'retry'
-            ? 'Regardons encore les pots de peinture.'
-            : picked
-              ? `C’est le pot ${word} !`
-              : 'Montrez le bon pot de peinture.'
-          : 'Quatre couleurs à peindre et à partager.';
+              ? 'Regardons encore les pots de peinture.'
+              : solved
+                ? `C’est le pot ${word} !`
+                : 'Montrez le bon pot de peinture.'
+            : 'Quatre couleurs à peindre et à partager.';
   return (
-    <section
-      className={`stage phase-${phase} ${word ? `study-${word}` : ''}`}
-      aria-label="Atelier de la classe"
+    <main
+      className="stage"
       data-testid="stage"
       data-step={s.step}
+      data-activity={s.activity}
+      aria-label="Atelier de la classe"
     >
-      <div className="stage-art">
-        <img
-          src={phase === 1 ? `/art/studio-${word}.webp` : '/art/studio.webp'}
-          alt={
-            phase === 1
-              ? `Ludo présente son tableau. ${WORDS[word!].example}`
-              : 'Ludo, le petit renard peintre, à côté de son chevalet.'
-          }
-          fetchPriority="high"
-          draggable="false"
+      <div className={`stage-world phase-${phase} ${demo ? 'painting' : ''}`}>
+        <StudioSurface
+          key={graphics.epoch}
+          s={s}
+          say={say}
+          party={party}
+          g={graphics}
+          reduced={reduced}
+          ready={ready}
+          send={send}
         />
-      </div>
-      <div className="scene-grain" aria-hidden="true" />
-      <svg className="studio-glints" aria-hidden="true" viewBox="0 0 76 74">
-        <path
-          fill="#eeb551"
-          d="M22 2c1 13 4 17 15 20-11 4-14 7-16 20-3-13-6-16-17-19C16 19 19 15 22 2Z"
-        />
-        <path
-          fill="#f6cc79"
-          d="M56 39c2 7 4 10 12 12-8 2-10 5-12 13-2-8-4-11-11-13 7-2 9-5 11-12Z"
-        />
-      </svg>
-      <div className={`speech-bubble ${say ? 'speaking' : ''}`}>
-        <span>{speech}</span>
-        <i aria-hidden="true" />
-      </div>
-      <div className="stage-copy" key={s.step}>
-        <div className="stage-label">
-          {phase === 2 ? <Brush /> : phase === 3 ? <Sparkles /> : <Palette />}
-          <span>{label}</span>
+        <div className="studio-speech" key={speech}>
+          {speech}
         </div>
-        <h1
-          aria-live="polite"
-          className={phase === 0 ? 'intro-title' : phase === 1 ? 'word-title' : 'activity-title'}
+        <div
+          key={`${s.step}/${s.activity}`}
+          className={`slate-copy ${word ? `study-${word}` : ''}`}
         >
-          {phase === 0 ? (
-            <>
-              Les
-              <br />
-              <span className="underlined">
+          <div className="slate-caption">
+            {demo ? (
+              <Brush />
+            ) : review ? (
+              <Ear />
+            ) : phase === 2 ? (
+              <Hand />
+            ) : phase === 3 ? (
+              <Sparkles />
+            ) : (
+              <Palette />
+            )}
+            {label}
+          </div>
+          <h1
+            aria-live="polite"
+            className={demo || review || phase > 1 ? 'slate-question' : 'slate-title'}
+          >
+            {demo ? (
+              <>
+                Peignons
+                <br />
+                {SHAPES[word!]} !
+              </>
+            ) : review ? (
+              <>
+                Nos quatre
+                <br />
                 couleurs
+              </>
+            ) : phase === 0 ? (
+              <>
+                Les
+                <br />
+                <span className="chalk-word">
+                  couleurs
+                  <Underline />
+                </span>
+              </>
+            ) : phase === 1 ? (
+              <span className="chalk-word">
+                {word}
                 <Underline />
               </span>
-            </>
-          ) : phase === 1 ? (
-            <span className="underlined">
-              {word}
-              <Underline />
-            </span>
-          ) : phase === 2 ? (
-            <>
-              Où est
-              <br />
-              <span>le {word} ?</span>
-            </>
-          ) : (
-            <>
-              Bravo,
-              <br />
-              les artistes !
-            </>
-          )}
-        </h1>
-        <p className="stage-description" role="status">
-          {sub}
-        </p>
-        <div className="stage-action">
-          {phase === 0 ? (
-            <button
-              className="btn primary start-btn"
-              data-remote
-              disabled={!ready}
-              onClick={() => send({ type: 'next' })}
-            >
-              Commencer <ArrowRight />
-            </button>
-          ) : phase === 3 ? (
-            <button className="btn primary" disabled={!ready} onClick={restart}>
-              <RotateCcw /> Recommencer
-            </button>
-          ) : phase === 2 && picked ? (
-            <button
-              className="btn primary"
-              disabled={!ready}
-              data-remote
-              onClick={() => send({ type: 'next' })}
-            >
-              <Check /> Continuer <ArrowRight />
-            </button>
-          ) : (
-            <button
-              className="btn primary"
-              data-remote
-              disabled={!ready || s.muted || s.volume === 0}
-              onClick={() => send({ type: 'pronounce' })}
-            >
-              {say ? <AudioLines /> : <Volume2 />}
-              {phase === 2 ? 'Écouter la question' : 'Écouter'}
-            </button>
-          )}
+            ) : phase === 2 ? (
+              <>
+                Où est
+                <br />
+                le {word} ?
+              </>
+            ) : (
+              <>
+                Bravo,
+                <br />
+                les artistes !
+              </>
+            )}
+          </h1>
+          <p className="stage-description" role="status">
+            {desc}
+          </p>
+          <div className="slate-actions">
+            {demo ? (
+              <>
+                <button
+                  data-remote
+                  className="chalk-primary"
+                  disabled={!ready || !s.pigment || s.paused}
+                  onClick={() => send({ type: 'applyPaint' })}
+                >
+                  <Brush />
+                  {s.stroke ? 'Repeindre' : 'Peindre'}
+                </button>
+                <button
+                  className="chalk-link"
+                  data-remote
+                  disabled={!ready}
+                  onClick={() => send({ type: 'backToLesson' })}
+                >
+                  Retour
+                </button>
+              </>
+            ) : review ? (
+              <button
+                data-remote
+                className="chalk-primary"
+                disabled={!ready}
+                onClick={() => send({ type: s.step === 8 ? 'next' : 'backToLesson' })}
+              >
+                Terminer <ArrowRight />
+              </button>
+            ) : phase === 0 ? (
+              <button
+                data-remote
+                className="chalk-primary"
+                disabled={!ready}
+                onClick={() => send({ type: 'next' })}
+              >
+                <Play fill="currentColor" />
+                Commencer
+              </button>
+            ) : phase === 3 ? (
+              <>
+                <button
+                  data-remote
+                  className="chalk-primary"
+                  onClick={() => send({ type: 'review' })}
+                  disabled={!ready}
+                >
+                  <Palette />
+                  Réviser
+                </button>
+                <button className="chalk-link" disabled={!ready} onClick={restart}>
+                  <RotateCcw />
+                  Recommencer
+                </button>
+              </>
+            ) : solved ? (
+              <>
+                <button
+                  data-remote
+                  className="chalk-primary"
+                  disabled={!ready}
+                  onClick={() => send({ type: 'next' })}
+                >
+                  Continuer <ArrowRight />
+                </button>
+                {s.step === 8 && (
+                  <button
+                    className="chalk-link"
+                    data-remote
+                    onClick={() => send({ type: 'review' })}
+                    disabled={!ready}
+                  >
+                    Réviser
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <button
+                  data-remote
+                  className="chalk-primary"
+                  disabled={!ready || s.muted || !s.volume}
+                  onClick={() => send({ type: 'pronounce' })}
+                >
+                  <Volume2 />
+                  {phase === 2 ? 'Écouter la question' : 'Écouter'}
+                </button>
+                {phase === 1 && (
+                  <button
+                    data-remote
+                    className="chalk-link"
+                    disabled={!ready}
+                    onClick={() => send({ type: 'demo' })}
+                  >
+                    <Brush />
+                    Peindre
+                  </button>
+                )}
+              </>
+            )}
+          </div>
         </div>
+        {demo && (
+          <button
+            data-remote
+            className="canvas-key"
+            disabled={!ready || !s.pigment || s.paused}
+            aria-label="Appliquer la peinture sur la toile"
+            onClick={() => send({ type: 'applyPaint' })}
+          >
+            <Brush /> La toile
+          </button>
+        )}
+        <PaintPalette
+          lesson={s}
+          say={say}
+          ready={ready}
+          choose={(c) => send({ type: 'swatch', color: c })}
+        />
       </div>
-    </section>
+    </main>
   );
 }

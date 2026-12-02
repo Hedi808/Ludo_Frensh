@@ -10,6 +10,7 @@ from mathutils import Vector
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+LIVE = '--live' in sys.argv
 OUT = ROOT / 'public' / 'art'
 OUT.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -229,7 +230,8 @@ ell('Thumb on handle',(-1.199,-.505,2.625),(.134,.116,.163),burnt,ludo,rot=(0,-.
 bpy.ops.object.select_all(action='DESELECT');ludo.select_set(True)
 for o in ludo.children_recursive:o.select_set(True)
 bpy.context.view_layer.objects.active=ludo
-bpy.ops.export_scene.gltf(filepath=str(ROOT/'art'/'ludo.glb'),export_format='GLB',use_selection=True,export_apply=True,export_cameras=False,export_lights=False,export_draco_mesh_compression_enable=True)
+if not LIVE:
+    bpy.ops.export_scene.gltf(filepath=str(ROOT/'art'/'ludo.glb'),export_format='GLB',use_selection=True,export_apply=True,export_cameras=False,export_lights=False,export_draco_mesh_compression_enable=True)
 ludo.location=(-1.0,-.38,.005);ludo.rotation_euler[2]=.05
 
 # The studio is one miniature set. The camera does not pan on lesson changes.
@@ -308,6 +310,7 @@ camdata=bpy.data.cameras.new('Picture book lens');cam=bpy.data.objects.new('Pict
 def camera(loc,target,width):
     cam.location=loc;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();camdata.ortho_scale=width
 def render(name,w,h,transparent=False):
+    if LIVE: return
     scene.render.resolution_x=w;scene.render.resolution_y=h;scene.render.film_transparent=transparent
     scene.render.image_settings.color_mode='RGBA' if transparent else 'RGB';scene.render.filepath=str(OUT/(name+'.webp'));bpy.ops.render.render(write_still=True)
 
@@ -354,13 +357,17 @@ for name,m in paint.items():
     render('studio-'+name,1392,832)
     for o in example.children_recursive:o.hide_render=True
 
-# Transparent, individually lit teaching props; preserve contact through CSS shadow.
-for o in list(scene.objects):
-    if o.type in ('MESH','CURVE'): o.hide_render=True
-scene.cycles.samples=32
-camera((2.1,-6.8,3.62),(0,0,.586),2.09)
-for color in paint:
-    p=pot(color,(0,0,0));p.rotation_euler[2]=.23
-    render('pot-'+color,272,250,True)
-    for o in p.children_recursive:o.hide_render=True
-print('Rendered original LudoFrench studio and four paint pots.')
+if LIVE:
+    from runpy import run_path
+    run_path(str(ROOT/'art'/'living_studio.py'),init_globals=globals())
+else:
+    # Transparent, individually lit teaching props; preserve contact through CSS shadow.
+    for o in list(scene.objects):
+        if o.type in ('MESH','CURVE'): o.hide_render=True
+    scene.cycles.samples=32
+    camera((2.1,-6.8,3.62),(0,0,.586),2.09)
+    for color in paint:
+        p=pot(color,(0,0,0));p.rotation_euler[2]=.23
+        render('pot-'+color,272,250,True)
+        for o in p.children_recursive:o.hide_render=True
+    print('Rendered original LudoFrench studio and four paint pots.')

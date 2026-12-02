@@ -544,3 +544,104 @@
     font-size: 24px;
   }
 }
+.remote-main {
+  padding-bottom: calc(105px + env(safe-area-inset-bottom));
+}
+.thumb-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  background: #fbfaf7f5;
+  border-top: 1px solid #d6d8ce;
+  backdrop-filter: blur(12px);
+  padding: 10px 0 max(12px, env(safe-area-inset-bottom));
+  box-shadow: 0 -5px 20px #2c41300b;
+}
+.thumb-dock .remote-navigation {
+  width: min(100% - 36px, 480px);
+  margin: 0 auto;
+  grid-template-columns: 1fr 1.35fr;
+}
+.thumb-dock .btn {
+  min-height: 53px;
+}
+.thumb-dock .primary,
+.painting-tools .primary {
+  background: #345f50;
+  border-color: #284a3f;
+  box-shadow: 0 3px 0 #214338;
+}
+.remote-transport,
+.paint-tools-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 10px;
+}
+.remote-transport .tool-button {
+  flex: 1;
+}
+.remote-toolbox {
+  margin-top: 19px;
+}
+.remote-page .tool-button,
+.remote-page .mode-tabs button,
+.remote-page .answer-color,
+.remote-page .remote-resets button {
+  min-height: 45px;
+}
+.remote-page .notice {
+  bottom: calc(85px + env(safe-area-inset-bottom));
+}
+.remote-page .mode-tabs button[aria-pressed='true'] {
+  background: #dce8da;
+  color: #244d3e;
+  border-color: #b7cdbd;
+}
+.remote-page .teacher-cue {
+  box-shadow: 0 3px 0 #60533715;
+}
+.start-paint,
+.back-guide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 45px;
+  border: 1px solid #c5d5c4;
+  border-radius: 13px;
+  color: #305442;
+  background: #eaf2e6;
+  font-weight: 800;
+  padding: 8px 14px;
+  margin: 11px 0 0;
+}
+.start-paint svg,
+.back-guide svg {
+  width: 17px;
+  height: 17px;
+}
+.start-paint {
+  width: 100%;
+}
+.painting-tools {
+  margin: 16px 0;
+}
+.painting-tools .paint-tools-actions {
+  display: flex;
+  align-items: center;
+}
+.painting-tools .btn {
+  flex: 1;
+  font-size: 14px;
+  min-height: 45px;
+}
+.back-guide {
+  background: none;
+  border-color: transparent;
+  font-size: 13px;
+}
+.answer-color[aria-pressed='true'] {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 1px;
+}

@@ -1,4 +1,18 @@
-# First milestone — Les couleurs
+# LudoFrench checkpoints — Les couleurs
+
+## V0.2 — Phase 2 branch checkpoint
+
+- [x] Baseline code/asset audit; capture V0.1, run its 6 unit/integration and 5 browser tests, branch locally from the published checkpoint.
+- [x] Diagnose native fullscreen separately from viewport mode. Verify actual standalone Windows Chrome window bounds, missing browser bars and OS Escape; cover forbidden embeds and rejected requests.
+- [x] Replace the website frame with a slate, live fox, easel, pigment reliefs and workbench. Check all four required projector resolutions, windowed and native.
+- [x] Create Blender runtime assets, rigid pivots, matching illustrated set, portable softbox reflections and four quality choices. Verify WebGL2 absence and context loss.
+- [x] Connect local and phone raycasts, real painting, pause/repeat/reset, revision, answer hiding and interruptible audio to the authoritative lesson state.
+- [x] Run Phase 2 integration/browser checks, compare rendered evidence, record measured GPU performance and document asset provenance.
+- [x] Verify the release files from a clean lockfile install: TypeScript and production build passed; 8/8 lesson/session tests and 12/12 Chromium scenarios passed. Review assets and run the redacted credential scan.
+- [x] Keep the V0.2 checkpoint on [`phase2/living-studio`](https://github.com/Hedi808/Ludo_Frensh/tree/phase2/living-studio), with the V0.1 commit preserved on `main`. See [test results and fullscreen evidence](TEST_REPORT.md).
+- [ ] Run the physical classroom pilot below and record the devices, software versions and findings.
+
+## V0.1 record
 
 - [x] Inspect repository, load design/game/React/testing skills, verify both browser MCPs, and actually export a scripted Blender GLB.
 - [x] Plan the studio, lesson loop, remote controls, pairing and two-client tests. Document image generation failure and Blender alternative.
@@ -8,7 +22,7 @@
 - [x] Test independent clients, rendered views, blocked audio, disconnection, and reset. Refine findings.
 - [x] Finish reproducible run instructions, architecture, and status.
 
-## Verification record
+### V0.1 verification record
 
 | Check | Result |
 | --- | --- |
@@ -23,7 +37,7 @@
 
 During development a hook-signature change left one hot-reloaded tab stale. A clean reload restored its session. Development pages now reset their component state on Fast Refresh and dispose replaced socket instances; the production build has no HMR runtime.
 
-## V0.1 checkpoint
+### V0.1 checkpoint
 
 - Verified a clean `npm ci` from the release files, followed by type checking, all 6 lesson/session tests, the production build and all 5 independent-client browser scenarios. Also paired a phone-sized Chrome client to the running development server via the advertised LAN origin.
 - Resolved the `ws` advisory [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) by pinning the affected `engine.io-client@6.6.8` dependency to the same patched `ws@8.23.1` already used by the server. The resulting lockfile passed `npm audit` with zero reported vulnerabilities. Revisit the scoped override when upgrading Engine.IO.
@@ -31,8 +45,9 @@ During development a hook-signature change left one hot-reloaded tab stale. A cl
 
 ## Next: one real classroom pilot
 
-- [ ] Scan the printed-on-screen QR with a physical iPhone and Android phone on the school Wi-Fi. Check the school firewall, device sleep/wake and actual wireless range.
+- [ ] Pair a physical iPhone (Safari) and Android phone (Chrome) by QR and by manual code on the school Wi-Fi. Check the firewall, one-handed touchpad input, sleep/wake and reconnection at classroom distance.
 - [ ] Check word size, colour discrimination and the volume of French consonants from the back row with the intended projector and speakers.
 - [ ] Have a French-speaking teacher approve the examples and pacing; replace the **temporary synthesized voice** with recorded narration before a wider release.
+- [ ] On the actual projector, enter fullscreen locally, exit with Escape, and retry a remote selection. Run a full lesson on the oldest target computer and compare Balanced, Low and Illustrated.
 
 No image-generation credential is needed to run or extend this slice. A server restart intentionally ends its in-memory sessions; no student data is collected.

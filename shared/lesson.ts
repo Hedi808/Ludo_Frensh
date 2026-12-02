@@ -29,6 +29,30 @@ export const CHAPTERS = [
   { name: 'Bravo !', start: LAST_STEP },
 ] as const;
 export type Outcome = 'waiting' | 'retry' | 'correct' | 'revealed';
+export const PAINT_MS = 1950;
+export interface Stroke {
+  color: Color;
+  elapsed: number;
+  since: number | null;
+  take: number;
+}
+export const paintFraction = (stroke: Stroke | null, now: number) =>
+  stroke
+    ? Math.max(
+        0,
+        Math.min(
+          1,
+          (stroke.elapsed + (stroke.since === null ? 0 : Math.max(0, now - stroke.since))) /
+            PAINT_MS,
+        ),
+      )
+    : 0;
+export const SHAPES: Record<Color, string> = {
+  rouge: 'la pomme',
+  bleu: 'le ciel',
+  jaune: 'le soleil',
+  vert: 'la feuille',
+};
 export interface Lesson {
   step: number;
   outcome: Outcome;
@@ -36,9 +60,14 @@ export interface Lesson {
   muted: boolean;
   volume: number;
   spotlight: boolean;
+  activity: 'guide' | 'paint' | 'review';
+  pigment: Color | null;
+  stroke: Stroke | null;
+  paused: boolean;
 }
 export type Voice = Color | `find-${Color}` | 'intro' | 'bravo' | 'again' | 'yes';
-export type Cue = { kind: 'voice'; clip: Voice } | { kind: 'celebrate' } | { kind: 'chime' };
+export type Cue =
+  { kind: 'voice'; clip: Voice } | { kind: 'celebrate' | 'chime' | 'paint' | 'stop' };
 export type Command =
   | {
       type:
@@ -50,7 +79,15 @@ export type Command =
         | 'restartActivity'
         | 'celebrate'
         | 'spotlight'
-        | 'mute';
+        | 'mute'
+        | 'demo'
+        | 'review'
+        | 'backToLesson'
+        | 'applyPaint'
+        | 'clearCanvas'
+        | 'pause'
+        | 'hideAnswer'
+        | 'stopSound';
     }
   | { type: 'jump'; step: number }
   | { type: 'volume'; value: number }
@@ -62,6 +99,10 @@ export const initialLesson = (): Lesson => ({
   muted: false,
   volume: 0.8,
   spotlight: false,
+  activity: 'guide',
+  pigment: null,
+  stroke: null,
+  paused: false,
 });
 export const isColor = (v: unknown): v is Color => COLORS.includes(v as Color);
 export const chapterOf = (step: number) =>
@@ -82,16 +123,67 @@ export const promptOf = (s: number) =>
         : WORDS[colorOf(s)!].prompt;
 
 /** The only progression rules. No renderer, socket, timers or automatic advance. */
-export function applyCommand(s: Lesson, c: Command): { state: Lesson; cues: Cue[] } {
+export function applyCommand(s: Lesson, c: Command, now = 0): { state: Lesson; cues: Cue[] } {
   let state = s;
   const cues: Cue[] = [];
   const go = (n: number, force = false) => {
     const step = Math.max(0, Math.min(LAST_STEP, n));
-    if (step === s.step && !force) return;
-    state = { ...s, step, outcome: 'waiting', choice: null, spotlight: false };
+    if (step === s.step && !force && s.activity === 'guide') return;
+    state = {
+      ...s,
+      step,
+      outcome: 'waiting',
+      choice: null,
+      spotlight: false,
+      activity: 'guide',
+      pigment: null,
+      stroke: null,
+    };
     if (step === LAST_STEP) cues.push({ kind: 'celebrate' });
   };
   switch (c.type) {
+    case 'demo':
+      if (s.step >= 1 && s.step <= 4)
+        state = { ...s, activity: 'paint', pigment: null, stroke: null };
+      break;
+    case 'review':
+      state = { ...s, activity: 'review', pigment: null, stroke: null };
+      break;
+    case 'backToLesson':
+      state = { ...s, activity: 'guide', pigment: null, stroke: null };
+      break;
+    case 'pause': {
+      const paused = !s.paused;
+      const stroke = s.stroke
+        ? {
+            ...s.stroke,
+            elapsed: paintFraction(s.stroke, now) * PAINT_MS,
+            since: paused ? null : now,
+          }
+        : null;
+      state = { ...s, paused, stroke };
+      if (paused) cues.push({ kind: 'stop' });
+      break;
+    }
+    case 'stopSound':
+      cues.push({ kind: 'stop' });
+      break;
+    case 'clearCanvas':
+      if (s.activity === 'paint') state = { ...s, stroke: null };
+      break;
+    case 'applyPaint':
+      if (s.activity === 'paint' && s.pigment && !s.paused) {
+        state = {
+          ...s,
+          stroke: { color: s.pigment, elapsed: 0, since: now, take: (s.stroke?.take ?? 0) + 1 },
+        };
+        cues.push({ kind: 'paint' });
+      }
+      break;
+    case 'hideAnswer':
+      if (isGame(s.step) && s.outcome === 'revealed')
+        state = { ...s, outcome: 'waiting', choice: null };
+      break;
     case 'next':
       go(s.step + 1);
       break;
@@ -121,17 +213,21 @@ export function applyCommand(s: Lesson, c: Command): { state: Lesson; cues: Cue[
       cues.push({ kind: 'celebrate' });
       break;
     case 'pronounce':
-      cues.push({ kind: 'voice', clip: voiceOf(s.step) });
+      cues.push({
+        kind: 'voice',
+        clip: s.activity !== 'guide' ? s.pigment || colorOf(s.step) || 'intro' : voiceOf(s.step),
+      });
       break;
     case 'reveal':
-      if (isGame(s.step) && s.outcome !== 'correct') {
+      if (s.activity === 'guide' && isGame(s.step) && s.outcome !== 'correct') {
         state = { ...s, outcome: 'revealed', choice: colorOf(s.step) };
         cues.push({ kind: 'voice', clip: colorOf(s.step)! });
       }
       break;
     case 'swatch':
       if (!isColor(c.color)) break;
-      if (!isGame(s.step)) {
+      if (!isGame(s.step) || s.activity !== 'guide') {
+        state = { ...s, pigment: c.color };
         cues.push({ kind: 'voice', clip: c.color });
         break;
       }
@@ -150,7 +246,7 @@ export function applyCommand(s: Lesson, c: Command): { state: Lesson; cues: Cue[
 
 /** Socket payloads are untrusted even on a local network. */
 export function isCommand(v: unknown): v is Command {
-  if (!v || typeof v !== 'object' || !('type' in v)) return false;
+  if (!v || typeof v !== 'object' || !('type' in v) || typeof v.type !== 'string') return false;
   if (v.type === 'swatch') return 'color' in v && isColor(v.color);
   if (v.type === 'jump')
     return (
@@ -168,5 +264,13 @@ export function isCommand(v: unknown): v is Command {
     'celebrate',
     'spotlight',
     'mute',
+    'demo',
+    'review',
+    'backToLesson',
+    'applyPaint',
+    'clearCanvas',
+    'pause',
+    'hideAnswer',
+    'stopSound',
   ].includes(String(v.type));
 }

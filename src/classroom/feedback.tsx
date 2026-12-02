@@ -12,6 +12,9 @@ export function useFeedback(lesson: Lesson, ready: boolean) {
   const pending = useRef<Voice | null>(null);
   const voiceTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const clipSeq = useRef(0);
+  useEffect(() => {
+    if (lesson.step !== 9 || lesson.paused) setParty(0);
+  }, [lesson.step, lesson.activity, lesson.paused]);
   const speak = useCallback(async (clip: Voice) => {
     const seq = ++clipSeq.current;
     clearTimeout(voiceTimer.current);
@@ -61,9 +64,18 @@ export function useFeedback(lesson: Lesson, ready: boolean) {
     setSay(null);
     setLocked(false);
     clearTimeout(voiceTimer.current);
-  }, [lesson.step, lesson.muted]);
+  }, [lesson.step, lesson.activity, lesson.muted]);
   useEffect(() => {
     const onCue = (c: Cue) => {
+      if (c.kind === 'stop') {
+        sound.stop();
+        clipSeq.current++;
+        pending.current = null;
+        clearTimeout(voiceTimer.current);
+        setSay(null);
+        setLocked(false);
+        return;
+      }
       if (c.kind === 'celebrate') setParty((p) => p + 1);
       if (lesson.muted || !lesson.volume) return;
       if (c.kind === 'voice') {
@@ -72,7 +84,8 @@ export function useFeedback(lesson: Lesson, ready: boolean) {
           setLocked(true);
           socket.emit('audio:ready', false);
         } else void speak(c.clip);
-      } else sound.bell(c.kind === 'celebrate');
+      } else if (c.kind === 'paint') sound.brush();
+      else sound.bell(c.kind === 'celebrate');
     };
     socket.on('cue', onCue);
     return () => {

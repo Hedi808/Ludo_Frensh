@@ -10,6 +10,7 @@ export default defineConfig({
   use: {
     baseURL,
     browserName: 'chromium',
+    channel: 'chromium',
     viewport: { width: 1440, height: 900 },
     locale: 'fr-FR',
     trace: 'retain-on-failure',

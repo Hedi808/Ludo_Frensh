@@ -12,6 +12,10 @@ import {
   LogOut,
   MessageCircle,
   PartyPopper,
+  Pause,
+  Play,
+  Square,
+  EyeOff,
   RotateCcw,
   SlidersHorizontal,
   Smartphone,
@@ -24,6 +28,7 @@ import {
   COLORS,
   LAST_STEP,
   WORDS,
+  SHAPES,
   capital,
   chapterOf,
   colorOf,
@@ -36,6 +41,7 @@ import { Brand, Confirm } from '../ui/Primitives';
 import { useRoom } from '../lib/room';
 import { JoinClass } from './Join';
 import { Touchpad } from './Touchpad';
+import { PaintTools } from './PaintTools';
 import './teacher.css';
 
 function LessonCue({ lesson: s }: { lesson: Lesson }) {
@@ -52,21 +58,39 @@ function LessonCue({ lesson: s }: { lesson: Lesson }) {
   return (
     <section className={`teacher-cue ${c ? `color-${c}` : ''}`}>
       <div className="cue-meta">
-        <span>{CHAPTERS[phase].name}</span>
+        <span>
+          {s.activity === 'paint'
+            ? 'Démonstration'
+            : s.activity === 'review'
+              ? 'Révision'
+              : CHAPTERS[phase].name}
+        </span>
         <span>Étape {s.step + 1} / 10</span>
       </div>
       <div className="cue-title">
-        <h2>{heading}</h2>
+        <h2>
+          {s.activity === 'paint'
+            ? `Peignons ${SHAPES[c!]} !`
+            : s.activity === 'review'
+              ? 'Nos quatre couleurs'
+              : heading}
+        </h2>
         {c ? (
           <img alt="" src={`/art/pot-${c}.webp`} />
         ) : (
           <img className="cue-flower" src="/marque.svg" alt="" />
         )}
       </div>
-      {phase === 1 && <p className="cue-example">{WORDS[c!].example}</p>}
+      {phase === 1 && s.activity === 'guide' && <p className="cue-example">{WORDS[c!].example}</p>}
       <div className="teacher-note">
         <MessageCircle />
-        <p>{promptOf(s.step)}</p>
+        <p>
+          {s.activity === 'paint'
+            ? 'Choisissez un pot avec la classe. Peignez la forme, puis demandez : « De quelle couleur est-elle ? »'
+            : s.activity === 'review'
+              ? 'Pointez un pot, attendez les propositions, puis faites entendre son nom.'
+              : promptOf(s.step)}
+        </p>
       </div>
     </section>
   );
@@ -158,25 +182,8 @@ export default function Teacher() {
           ) : (
             <>
               <LessonCue lesson={s} />
-              <div className="remote-navigation">
-                <button
-                  className="btn quiet"
-                  disabled={!live || s.step === 0}
-                  onClick={() => send({ type: 'previous' })}
-                >
-                  <ArrowLeft /> Précédent
-                </button>
-                <button
-                  className="btn primary"
-                  disabled={!live}
-                  onClick={() =>
-                    s.step === LAST_STEP ? setConfirm('restart') : send({ type: 'next' })
-                  }
-                >
-                  {s.step === LAST_STEP ? 'Recommencer' : 'Suivant'} <ArrowRight />
-                </button>
-              </div>
-              {isGame(s.step) && (
+              <PaintTools s={s} live={live} send={send} />
+              {isGame(s.step) && s.activity === 'guide' && (
                 <section className="remote-answers">
                   <h3>Réponse de la classe</h3>
                   <div>
@@ -219,14 +226,23 @@ export default function Teacher() {
                   <button
                     className="tool-button"
                     disabled={
-                      !live ||
-                      !isGame(s.step) ||
-                      s.outcome === 'correct' ||
-                      s.outcome === 'revealed'
+                      !live || !isGame(s.step) || s.activity !== 'guide' || s.outcome === 'correct'
                     }
-                    onClick={() => send({ type: 'reveal' })}
+                    onClick={() =>
+                      send({ type: s.outcome === 'revealed' ? 'hideAnswer' : 'reveal' })
+                    }
                   >
-                    <Eye /> Révéler la réponse
+                    {s.outcome === 'revealed' ? (
+                      <>
+                        <EyeOff />
+                        Masquer la réponse
+                      </>
+                    ) : (
+                      <>
+                        <Eye />
+                        Révéler la réponse
+                      </>
+                    )}
                   </button>
                   <button
                     className="tool-button"
@@ -248,6 +264,28 @@ export default function Teacher() {
                   </button>
                 </div>
               </section>
+              <div className="remote-transport">
+                <button
+                  className={`tool-button ${s.paused ? 'on' : ''}`}
+                  aria-pressed={s.paused}
+                  disabled={!live}
+                  onClick={() => send({ type: 'pause' })}
+                >
+                  {s.paused ? <Play /> : <Pause />}
+                  {s.paused ? 'Reprendre' : 'Pause des animations'}
+                </button>
+                <button
+                  className="tool-button"
+                  disabled={!live}
+                  onClick={() => {
+                    send({ type: 'stopSound' });
+                    setAck('Lecture arrêtée.');
+                  }}
+                >
+                  <Square />
+                  Arrêter le son
+                </button>
+              </div>
               <section className="remote-audio">
                 <h3>
                   <SlidersHorizontal /> Son de la classe
@@ -288,6 +326,28 @@ export default function Teacher() {
           <p className="remote-footnote">
             <Smartphone size={14} /> Télécommande de l’enseignant
           </p>
+          <div className="thumb-dock">
+            <div className="remote-navigation">
+              <button
+                className="btn quiet"
+                disabled={!live || s.step === 0}
+                onClick={() => send({ type: 'previous' })}
+              >
+                <ArrowLeft />
+                Précédent
+              </button>
+              <button
+                className="btn primary"
+                disabled={!live}
+                onClick={() =>
+                  s.step === LAST_STEP ? setConfirm('restart') : send({ type: 'next' })
+                }
+              >
+                {s.step === LAST_STEP ? 'Recommencer' : 'Suivant'}
+                <ArrowRight />
+              </button>
+            </div>
+          </div>
         </main>
       )}
       {ack && (

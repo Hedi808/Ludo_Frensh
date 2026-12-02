@@ -121,7 +121,7 @@ export function attachRealtime(http: HttpServer) {
     socket.on('command', (command) => {
       if (!bound() || !room || !isCommand(command)) return;
       if (role === 'teacher' && !room.screen) return;
-      const result = applyCommand(room.lesson, command);
+      const result = applyCommand(room.lesson, command, Date.now());
       if (result.state !== room.lesson) {
         room.lesson = result.state;
         send(room);

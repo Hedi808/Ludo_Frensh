@@ -35,6 +35,10 @@ User Data/
 *.har
 trace.zip
 *.trace.zip
+# Viewport-only diagnostics from the headed review script. Keep the reviewed
+# whole-window screenshot and its measurements in docs/review/phase2 instead.
+/docs/review/phase2/window.png
+/docs/review/phase2/native.png
 
 # Local configuration and credentials. Only sanitized templates may be shared.
 .env
