@@ -1,10 +1,10 @@
-# LudoFrench · Ludo prend la parole (Phase 3, local review)
+# LudoFrench · Ludo prend la parole (Phase 3 checkpoint)
 
 One teacher, one projected studio, one phone remote. Children aged 4–8 learn **rouge, bleu, jaune, vert** by listening, pointing and speaking together. The teacher controls the pace; children need neither accounts nor devices.
 
 ## Install and start
 
-Install **Node.js 22.12 or newer**, including npm. Use the existing **local** `phase3/character-and-sound` checkout for this review. Its parent is [the published V0.2 checkpoint](https://github.com/Hedi808/Ludo_Frensh/commit/40de7584d0c56a9ae8c739ab7ac176c8d3cc1fd5); `main` retains V0.1. Cloning the published Phase 2 branch gives the earlier version.
+Install **Node.js 22.12 or newer**, including npm. Use the published [`phase3/character-and-sound`](https://github.com/Hedi808/Ludo_Frensh/tree/phase3/character-and-sound) branch for the V0.3 candidate. Its verified checkpoint is [`819976a`](https://github.com/Hedi808/Ludo_Frensh/commit/819976a095dac0400be303bf3013520a502d74f3). [`phase2/living-studio`](https://github.com/Hedi808/Ludo_Frensh/tree/phase2/living-studio) retains V0.2 and `main` retains V0.1.
 
 ```sh
 npm ci

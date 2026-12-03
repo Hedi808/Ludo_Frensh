@@ -1,6 +1,6 @@
 # Studio assets and provenance
 
-## Phase 3 local review
+## Published Phase 3 checkpoint · [819976a](https://github.com/Hedi808/Ludo_Frensh/commit/819976a095dac0400be303bf3013520a502d74f3)
 
 | Production asset | V0.2 | Phase 3 | Reason |
 | --- | ---: | ---: | --- |

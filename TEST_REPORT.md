@@ -2,17 +2,21 @@
 
 ## Phase 3 · character and sound review
 
-Baseline: the clean local and remote Phase 2 branch both pointed to `40de7584d0c56a9ae8c739ab7ac176c8d3cc1fd5`; no Phase 3 branch existed. Work is local on `phase3/character-and-sound`. Before editing, the original 8 unit/session tests and 12 production Chromium tests passed (48.6 s for the browser suite). The baseline motion recording showed a fixed mouth through speech, a moving shoulder but no independent wrist, and a travelling dab rather than physical contact. The useful parts were the teacher’s immediate control, the original sculpt, the server-synchronized stroke and the illustrated fallback.
+**Published V0.3 candidate:** [`phase3/character-and-sound`](https://github.com/Hedi808/Ludo_Frensh/tree/phase3/character-and-sound) at [`819976a095dac0400be303bf3013520a502d74f3`](https://github.com/Hedi808/Ludo_Frensh/commit/819976a095dac0400be303bf3013520a502d74f3).
+
+Baseline: before Phase 3 began, the clean local and remote Phase 2 branch both pointed to `40de7584d0c56a9ae8c739ab7ac176c8d3cc1fd5`. The original 8 unit/session tests and 12 production Chromium tests passed (48.6 s for the browser suite). The baseline motion recording showed a fixed mouth through speech, a moving shoulder but no independent wrist, and a travelling dab rather than physical contact. The useful parts were the teacher’s immediate control, the original sculpt, the server-synchronized stroke and the illustrated fallback.
 
 **Start the review with [Ludo speaking and painting with sound (9.37 s)](docs/review/phase3/speech-and-stroke.webm).** The tab picture and classroom digital output were recorded together. Watch the chin during the pause between the two greeting phrases, then the pickup, contact and lift on the apple. This take uses the same word and shape as the V0.2 motion review.
 
-### Final regression results · 2026-12-02
+### Post-push regression results · 2026-12-02
+
+The four commands below were rerun on the published code at `819976a` using Windows, Node 24.22.1 and Playwright 1.65.2. The benchmark and recordings below are the checkpoint’s existing evidence.
 
 | Check | Phase 3 candidate `0.3.0-dev.0` |
 | --- | --- |
-| Types and build | `npm run typecheck` passed; `npm run build` also passed in the browser suite’s production pretest. All 34 `public/` files matched `dist/`. Vite’s size advisory remains on the lazy live chunk: **984.88 kB minified / 271.36 kB gzip**. No runtime dependency was added. |
-| Reducer, direction, audio envelope and sessions | **13/13 passed; zero skipped.** Covered priorities, answer-neutral gaze, speech bursts and silence, mix validation, pause/resume at the held stroke offset, real Socket.IO pairing, single-controller ownership and playback status cleared on screen detachment. |
-| Production Chromium | **17/17 passed in 1.4 min**, one worker. All 12 baseline scenarios ran alongside five character/audio scenarios. Tests exercised live output, replay, duck/recovery, all four faders, stop/mute, suspension and failed decode; changing pigment mid-stroke; pausing/skipping praise; restarting painting; consecutive sessions; reconnect without stale feedback; illustrated and OS-reduced-motion modes. |
+| Types and build | `npm run typecheck` and the standalone `npm run build` passed. The E2E pretest also rebuilt successfully. All 34 `public/` files matched `dist/`. Vite’s size advisory remains on the lazy live chunk: **984.88 kB minified / 271.36 kB gzip**. |
+| Reducer, direction, audio envelope and sessions | `npm test`: **13/13 passed; zero skipped.** Covered priorities, answer-neutral gaze, speech bursts and silence, mix validation, pause/resume at the held stroke offset, real Socket.IO pairing, single-controller ownership and playback status cleared on screen detachment. |
+| Production Chromium | `npm run test:e2e`: **17/17 passed in 1.5 min**, one worker. All 12 baseline scenarios ran alongside five character/audio scenarios. Tests exercised live output, replay, duck/recovery, all four faders, stop/mute, suspension and failed decode; changing pigment mid-stroke; pausing/skipping praise; restarting painting; consecutive sessions; reconnect without stale feedback; illustrated and OS-reduced-motion modes. |
 | Teaching and contact | A local click changed a sampled canvas pixel to the selected pigment. On each of the four reliefs, sampled bristle-to-path errors during the middle of application were below **0.11 scene units**. A new pigment changed the next take, while the preceding take retained its colour. No timed gesture advanced the step. |
 | Projection and remote | **1280×720, 1366×768, 1920×1080, 2560×1440** fit without scrolling, windowed and in native Fullscreen API state. A touch-enabled phone context paired by decoded QR or manual code and selected physical pots and canvas after fullscreen/resize. Denied fullscreen offered the escapable viewport fallback. No GLB, live renderer, classroom bundle or audio clip was fetched by the tested phone route. |
 
@@ -73,7 +77,15 @@ The first unguarded pass is preserved: [V0.2](docs/review/phase3/initial-runs/be
 
 **Interpretation.** Most idle frames gained eleven draw calls because more clay parts now move separately; visible idle geometry grew by just two triangles for the shadow quad. Painting adds the easel cup and, during contact, a small wet mark. Balanced paint kept its intended cadence with zero late intervals in both revisions. Remote cursor movement no longer redraws the studio on every event over an unchanged target, so its typical rate moved toward 40 rather than 56 submissions/s. These are workload and invalidation differences, not a GPU speedup.
 
-The averages hide real interruptions: one Phase 3 Balanced speech interval reached **429.3 ms**, and a pointer interval reached **438.0 ms**. High paint showed a **179.0 ms** gap (V0.2: **183.9 ms**). The trace does not attribute those gaps to a particular subsystem. The navigation-to-first-live-frame markers were **779 → 773 ms** Balanced, **628 → 596 ms** High and **599 → 608 ms** Low. Each is one local navigation per preset, not a startup distribution. Keep Low and Illustrated available; neither these measurements nor the four layout checks establish multi-hour or physical-projector performance.
+High paint showed a **179.0 ms** gap (V0.2: **183.9 ms**). The navigation-to-first-live-frame markers were **779 → 773 ms** Balanced, **628 → 596 ms** High and **599 → 608 ms** Low. Each is one local navigation per preset, not a startup distribution. Keep Low and Illustrated available; neither these measurements nor the four layout checks establish multi-hour or physical-projector performance.
+
+#### Review of the long Balanced intervals
+
+In the [published samples](docs/review/phase3/benchmark-after.json), speech repeat 2 had a **429.3 ms** maximum between WebGL submissions (p95 **33.3 ms**); pointer repeat 1 had a **438.0 ms** maximum (p95 **25.6 ms**). The other repeats peaked at **35.5 ms** and **34.1 ms**, respectively. Both affected windows stayed visible at 1280×720 with zero recorded visibility transitions. These gaps are not measurements of audio dropout, phone latency or how long the physical projector held a frame.
+
+Balanced requests updates on a 25 ms timer. Delayed timer/frame callbacks from browser or OS scheduling, a main-thread long task (including garbage collection or layout), or a compositor/GPU-driver wait could each delay the next submission. On the pointer path, style updates precede hit-testing; on the speech path, replay replaces the audio source but normally reuses the decoded clip and envelope. A cold decode alone is a weak explanation for a second warmed speech sample and a separate pointer-only gap. Mean pose work in those two windows was **0.047 ms/frame** for speech and **0.044 ms/frame** for the pointer. The file contains window totals, not timestamped task or GPU timings, so the cause remains open.
+
+**Follow-up if reproduced:** on the projector computer, repeat the same Balanced workloads at the same buffer size and record a Chrome Performance trace. Align the gap with timer delivery, main-thread tasks/GC/layout and compositor activity before changing renderer or audio code.
 
 ### Reproduce the Phase 3 review
 
@@ -83,15 +95,16 @@ Run `npm run typecheck`, `npm test`, then `npm run test:e2e` (production server 
 
 ### Physical review still needed
 
-- [ ] Use the intended projector and physical Escape key, check back-row readability and brush contact, and run a whole class on the oldest target GPU.
-- [ ] Test QR/manual pairing, touchpad, sleep/wake and reconnect on **physical iPhone/Safari and Android/Chrome** over school Wi-Fi. Automated phone checks use separate Chromium contexts with mobile emulation.
-- [ ] Ask a French-speaking educator to listen on the actual speakers for consonants, voice warmth, pacing, repetition and balance against effects. Digital output tests cannot establish subjective quality, acoustic delay or classroom comfort. Review system-voice distribution terms before commercial use.
+- [ ] **Classroom projector:** enter fullscreen locally, select a pot from the phone, and exit with physical Escape. Check back-row readability and brush contact. Run a full lesson on the oldest target computer and note any visible speech or pointer stalls.
+- [ ] **Physical iPhone / Safari:** on school Wi-Fi, test QR and manual pairing, one-handed touchpad selection in fullscreen, sleep/wake and reconnect.
+- [ ] **Physical Android / Chrome:** repeat the same pairing, selection and recovery checks. Record phone, OS and browser versions for both; the automated phone checks used Chromium emulation.
+- [ ] Have a **French-speaking educator** review wording, pronunciation and repetition pace, and listen on the intended speakers for voice/effects balance from the back row. Digital output measurements do not establish classroom intelligibility. Review system-voice distribution terms before commercial use.
 
 ### Checkpoint disposition
 
-**Ready for owner review as a local V0.3 candidate.** There is no known blocker in the tested Colors lesson. The illustrated renderer intentionally presents a speech indicator and synchronized painted region rather than an articulated 3D face. In live mode the mouth reflects energy rather than phonemes, and colour application is a guided relief fill rather than freehand drawing. The equipment and educator checks above remain open before wider classroom use.
+**Committed and pushed.** Before this documentation reconciliation the working tree was clean. The local branch tracked `origin/phase3/character-and-sound` with zero commits ahead or behind. `git ls-remote` independently confirmed the same `819976a` on GitHub. Its original subject is `Complete Phase 2 - 3D Interactive Classroom`; the parent is the actual V0.2 checkpoint, and the changes introduce the Phase 3 rig, speech animation and mixer. The subject is retained in Git history.
 
-The candidate consists of unstaged edits and new files on `phase3/character-and-sound`; HEAD is still the V0.2 baseline `40de758`. No Phase 3 commit, tag or push was made. `phase2/living-studio` and `main` retain their published checkpoints.
+The local and published `phase2/living-studio` and `main` refs remain at `40de7584d0c56a9ae8c739ab7ac176c8d3cc1fd5` and `321f45c7b05b4d9113754b2f93651d063a85338b`, respectively. This is a verified **candidate**; the physical classroom and educator checks above remain open.
 
 ## V0.2 checkpoint (historical)
 
