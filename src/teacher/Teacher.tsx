@@ -1,5 +1,5 @@
 // @refresh reset
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -98,6 +98,40 @@ function LessonCue({ lesson: s }: { lesson: Lesson }) {
         </p>
       </div>
     </section>
+  );
+}
+// The native thumb must retain the last local edit between socket replies.
+// Otherwise Home followed by Right can start from the old 80% and send 85%.
+// The percentage caption continues to show the actual room mix.
+function MasterFader({
+  level,
+  live,
+  send,
+}: {
+  level: number;
+  live: boolean;
+  send: (c: Command, ack: (accepted: boolean) => void) => void;
+}) {
+  const [draft, setDraft] = useState<number | null>(null);
+  const lastEdit = useRef(0);
+  return (
+    <input
+      aria-label="Volume de la classe"
+      type="range"
+      min="0"
+      max="100"
+      step="5"
+      value={draft ?? Math.round(level * 100)}
+      disabled={!live}
+      onChange={(e) => {
+        const next = Number(e.currentTarget.value),
+          edit = ++lastEdit.current;
+        setDraft(next);
+        send({ type: 'volume', value: next / 100 }, () => {
+          if (edit === lastEdit.current) setDraft(null);
+        });
+      }}
+    />
   );
 }
 export default function Teacher() {
@@ -358,15 +392,11 @@ export default function Teacher() {
               >
                 {silent ? <VolumeX /> : <Volume2 />}
               </button>
-              <input
-                aria-label="Volume de la classe"
-                type="range"
-                min="0"
-                max="100"
-                step="5"
-                value={Math.round(s.volume * 100)}
-                disabled={!live}
-                onChange={(e) => send({ type: 'volume', value: Number(e.target.value) / 100 })}
+              <MasterFader
+                key={`${view.code}/${live}`}
+                level={s.volume}
+                live={live}
+                send={room.send}
               />
               <span>{silent ? 'Muet' : `${Math.round(s.volume * 100)} %`}</span>
             </div>

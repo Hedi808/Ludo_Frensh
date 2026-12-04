@@ -1,0 +1,20 @@
+LudoFrench — French narration
+
+All educational speech in this directory is newly synthesized, not a human
+recording or an endorsement by the original speaker. Voice: ff_siwis (fr-FR),
+Kokoro-82M v1.0 by hexgrad. Model weights: Apache License 2.0.
+https://huggingface.co/hexgrad/Kokoro-82M
+https://www.apache.org/licenses/LICENSE-2.0
+
+French voice data credited by the model authors:
+Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis,
+Alexandros (2017). The SIWIS French Speech Synthesis Database, 2016.
+University of Edinburgh, School of Informatics, Centre for Speech Technology
+Research. https://doi.org/10.7488/ds/1705
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+LudoFrench generated new utterances from its French curriculum, directed
+letter names, trimmed silence, adjusted static gain and encoded local MP3s.
+No source-dataset recordings, model weights or synthesis engine are bundled.
+Authoring details and inventory: docs/review/phase7/VOICE.md in the repository.

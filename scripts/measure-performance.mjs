@@ -3,9 +3,14 @@ import { chromium } from '@playwright/test';
 import { io } from 'socket.io-client';
 import { writeFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
-const [origin, output, pointerMode] = process.argv.slice(2);
+const [origin, output, workload, onlyQuality] = process.argv.slice(2);
+const fourPots = workload === 'four-pot',
+  easel = workload === 'easel' || fourPots,
+  pointerMode = easel ? undefined : workload;
 if (pointerMode && !['pad', 'aim'].includes(pointerMode))
-  throw Error('Optional pointer workload: pad | aim');
+  throw Error('Optional workload: pad | aim | easel | four-pot');
+if (onlyQuality && (!easel || !['low', 'balanced', 'high'].includes(onlyQuality)))
+  throw Error('Optional easel follow-up preset: low | balanced | high');
 if (!origin || !output) throw Error('Usage: node scripts/measure-performance.mjs URL report.json');
 // A throttled/occluded window can submit at ~1 Hz even on a fast GPU. Run both
 // revisions under the same foreground conditions and keep the evidence for
@@ -25,6 +30,7 @@ const report = {
   warmupSeconds: 3,
   repetitions: 2,
   pointerMode,
+  ...(easel ? { workload: `${fourPots?'Four original pots':'Expanded easel'}: change well and repaint every 2.05 s` } : {}),
   conditions:
     'Headed, DOM focus emulation, screen wake lock, native occlusion disabled, DPR 1. Every sampled buffer and visibility edge checked.',
   samples: [],
@@ -36,11 +42,19 @@ try {
     ['low', 22],
   ]) {
     if (pointerMode && quality !== 'balanced') continue;
+    if (onlyQuality && quality !== onlyQuality) continue;
     const ctx = await browser.newContext({
       viewport: { width: 1280, height: 720 },
       deviceScaleFactor: 1,
     });
     const p = await ctx.newPage();
+    if (easel) await p.addInitScript(() => {
+      if (!PerformanceObserver.supportedEntryTypes.includes('longtask')) return;
+      window.easelTasks = [];
+      new PerformanceObserver(list => {
+        for (const e of list.getEntries()) window.easelTasks.push({at:e.startTime, ms:e.duration});
+      }).observe({type:'longtask'});
+    });
     await p.addInitScript((q) => {
       localStorage.setItem('lf:graphics:v2', q);
       window.hiddenEdges = 0;
@@ -102,7 +116,7 @@ try {
       Object.fromEntries(
         (await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]),
       );
-    for (const task of pointerMode
+    for (const task of easel ? ['paint'] : pointerMode
       ? ['pointer']
       : quality === 'balanced'
         ? ['idle', 'speech', 'paint', 'reward', 'pointer']
@@ -113,10 +127,21 @@ try {
         send('demo');
         send('swatch', { color: 'jaune' });
       }
+      let wells;
+      if (easel) {
+        await p.locator('.stage[data-activity="paint"]').waitFor();
+        wells = await p.locator(fourPots ? '.swatch[data-color]' : '.easel-desk [data-easel-ink]').evaluateAll((els) =>
+          els.map((el) => el.dataset.easelInk ?? el.dataset.color),
+        );
+        if (wells.length !== (fourPots ? 4 : 17)) throw Error('Unexpected paint box');
+      }
       let i = 0;
       const action = () => {
         if (task === 'speech') send('pronounce');
-        if (task === 'paint') send('applyPaint');
+        if (task === 'paint') {
+          if (wells) send('swatch', { color: wells[(i++ * 5) % wells.length] });
+          send('applyPaint');
+        }
         if (task === 'reward') send('celebrate');
         if (task === 'pointer') {
           const a = i++ * 0.11;
@@ -181,7 +206,8 @@ try {
                 fps: round((d.length * 1000) / ms),
                 p50Ms: round(d[Math.floor(d.length * 0.5)]),
                 p95Ms: round(d[Math.floor(d.length * 0.95)]),
-                maxMs: round(d.at(-1)),
+                 maxMs: round(d.at(-1)),
+                ...(window.easelTasks ? {mainThreadLongTasks:window.easelTasks.filter(t=>t.at>=a[0] && t.at<=a.at(-1)).map(t=>round(t.ms))} : {}),
                 hiddenEdges: window.hiddenEdges,
                 visible: !document.hidden && !window.displayLock.released,
                 sampledBuffers: [...new Set([...window.buffers, `${c.width}x${c.height}`])],

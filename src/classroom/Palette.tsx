@@ -1,5 +1,6 @@
 import { AudioLines, Check, Volume2 } from 'lucide-react';
-import { Fragment } from 'react';
+import { Fragment, type CSSProperties } from 'react';
+import { paintBox } from '../../shared/pigments';
 import { COLORS, colorOf, isGame, type Color, type Lesson, type Voice } from '../../shared/lesson';
 import { controlId, focusStudio, POT_X } from '../studio/input';
 import { PlateLabel } from '../studio/PlateLabel';
@@ -30,7 +31,7 @@ export function PaintPalette({
               data-remote
               data-color={c}
               data-testid={`swatch-${c}`}
-              style={{ left: `${POT_X[c]}%` }}
+              style={{ left: `${POT_X[c]}%`, '--pigment': paintBox[c].hex } as CSSProperties}
               className={`swatch color-${c} ${selected ? 'selected' : ''} ${say === c ? 'playing' : ''}`}
               aria-label={`${game || s.activity === 'paint' ? 'Choisir' : 'Écouter'} ${c}`}
               disabled={!ready || done}

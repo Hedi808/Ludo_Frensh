@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LudoFrench · Écoute de la voix française</title>
+<style>
+  body{max-width:48rem;margin:3rem auto;padding:0 1rem;color:#213e37;background:#fffbef;font:1.08rem/1.5 system-ui,sans-serif}h1,h2{line-height:1.16}section{border-top:1px solid #c9bea4;margin-top:1.4rem}button{font:inherit;color:inherit;background:#fff;border:1px solid #9f9f8a;border-radius:.45rem;padding:.36rem .7rem;margin:.15rem;cursor:pointer}button:focus-visible{outline:3px solid #9c5a26}button[aria-pressed=true]{background:#234d3f;color:white}audio{width:100%}.note{color:#455d54}#line{min-height:1.5em;font-weight:700}label,input{cursor:pointer}small{display:block;margin-top:2rem}
+</style>
+<main>
+  <h1>Écouter la voix de Ludo</h1>
+  <p>Une voix française de synthèse : Kokoro <b>ff_siwis</b>. Ce lecteur ouvre les MP3 du projet. Chaque bouton joue un seul enregistrement.</p>
+  <p id="line" role="status">Choisissez une prise.</p><audio controls preload="none"></audio>
+  <section><h2>Dans la classe</h2><div id="phrases"></div></section>
+  <section><h2>L’alphabet, une lettre à la fois</h2><div id="letters"></div>
+    <p><label>À écouter : <select id="kind"><option value="mot">le nom seul</option><option value="find">« Montre la lettre… »</option><option value="match">la question sur la minuscule</option></select></label></p>
+    <button id="blind">Écouter une lettre à l’aveugle</button><button id="answer" disabled>Afficher la réponse</button>
+  </section>
+  <p class="note">Écoutez les différences entre B / P, D / T, G / J, I / U et S / X, puis W / X / Y. Les mots restent-ils clairs à distance ? L’accueil et les encouragements vous paraissent-ils chaleureux et adaptés à la classe ?</p>
+  <small><a href="../../../public/audio/CREDITS.txt">Origine et crédits</a> · Page de révision locale, indépendante des leçons.</small>
+</main>
+<script>
+const player=document.querySelector('audio'), line=document.querySelector('#line'), kind=document.querySelector('#kind'), answer=document.querySelector('#answer');let hidden='';
+function play(file,caption,button){ document.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');line.textContent=caption;player.src='../../../public/audio/'+file+'.mp3';player.play().catch(()=>{line.textContent='Ouvrez cette page dans le dossier du projet, avec public/audio à sa place.'}); }
+function button(id,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{answer.disabled=true;action(b)};document.querySelector(id).append(b)}
+for(const [file,caption] of [['directed/intro','Bonjour les amis ! Bienvenue dans mon atelier !'],['directed/again','Regardons encore une fois.'],['directed/bravo','Très bel effort ! À bientôt, les artistes !'],['atlas/alphabet-intro','Introduction de l’alphabet'],['atlas/nombres-mot-7','huit'],['atlas/couleurs-mot-14','bleu foncé'],['atlas/animaux-mot-4','le mouton'],['atlas/formes-mot-2','le triangle'],['atlas/fruits-mot-1','la banane'],['atlas/jours-mot-3','jeudi'],['atlas/saisons-mot-0','le printemps'],['atlas/corps-mot-6','le cou']])button('#phrases',caption,b=>play(file,caption,b));
+const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';[...letters].forEach((c,i)=>button('#letters',c,b=>play('atlas/alphabet-'+kind.value+'-'+i,c,b)));
+document.querySelector('#blind').onclick=e=>{let i=Math.floor(Math.random()*26);hidden=letters[i];answer.disabled=false;play('atlas/alphabet-'+kind.value+'-'+i,'Quelle lettre entendez-vous ?',e.currentTarget)};
+answer.onclick=()=>{line.textContent='Lettre attendue : '+hidden;answer.disabled=true};
+</script></html>

@@ -1,5 +1,6 @@
 import {
   colorOf,
+  isColor,
   isGame,
   paintFraction,
   PAINT_MARK_IN,
@@ -55,7 +56,7 @@ export function direct(
   const target: Color | 'canvas' | 'audience' = active
     ? 'canvas'
     : hover ||
-      s.pigment ||
+      (s.pigment ? (isColor(s.pigment) ? s.pigment : 'canvas') : null) ||
       (s.activity === 'guide' && discovery ? colorOf(s.step) : null) ||
       'audience';
   let gesture: Gesture = 'idle',

@@ -1,5 +1,6 @@
 import { Brush, Check, Palette, RotateCcw, Undo2 } from 'lucide-react';
 import { COLORS, SHAPES, colorOf, type Command, type Lesson } from '../../shared/lesson';
+import { EaselPaints } from '../ui/EaselPaints';
 export function PaintTools({
   s,
   live,
@@ -27,19 +28,28 @@ export function PaintTools({
       aria-label={s.activity === 'paint' ? 'Démonstration' : 'Révision'}
     >
       <h3>{s.activity === 'paint' ? 'Couleur du pinceau' : 'Réécouter un mot'}</h3>
-      <div>
-        {COLORS.map((c) => (
-          <button
-            key={c}
-            className={`answer-color color-${c}`}
-            aria-pressed={s.pigment === c}
-            disabled={!live}
-            onClick={() => send({ type: 'swatch', color: c })}
-          >
-            {s.pigment === c && <Check size={14} />} {c}
-          </button>
-        ))}
-      </div>
+      {s.activity === 'paint' ? (
+        <EaselPaints
+          phone
+          current={s.pigment}
+          ready={live}
+          choose={(color) => send({ type: 'swatch', color })}
+        />
+      ) : (
+        <div>
+          {COLORS.map((c) => (
+            <button
+              key={c}
+              className={`answer-color color-${c}`}
+              aria-pressed={s.pigment === c}
+              disabled={!live}
+              onClick={() => send({ type: 'swatch', color: c })}
+            >
+              {s.pigment === c && <Check size={14} />} {c}
+            </button>
+          ))}
+        </div>
+      )}
       {s.activity === 'paint' && (
         <div className="paint-tools-actions">
           <button

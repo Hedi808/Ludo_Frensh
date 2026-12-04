@@ -1,5 +1,11 @@
 # Studio assets and provenance
 
+## Phase 7 · local French voice and easel
+
+`public/audio/` now contains **329 newly synthesized MP3s** by Kokoro-82M v1.0 / `ff_siwis`, one French adult voice. The 314 atlas files retain their 368 replay keys; the studio retains all 12 primaries and three backup files. See [voice identity, licences and regeneration](docs/review/phase7/VOICE.md), [per-file old/new inventory](docs/review/phase7/voice-inventory.json) and [redistributed credit](public/audio/CREDITS.txt). The Hortense notes and PowerShell renderers below describe historical assets; do not use them to refresh this set. Foley, music, GLB and illustrated plates have no replacements in this phase.
+
+The easel's wells and names are built from `shared/pigments.ts`. The same registry supplies the phone swatches, live materials and illustrated sheet fill. The extra colours add no models or textures.
+
 ## Phase 6 additions
 
 - `public/atlas/pigments.svg`: **17 original paper-cut specimens, 10,323 bytes**. `node --import tsx art/pigment-plates.ts` draws each dominant shape with the same RGB as its teaching entry. `shared/templates.ts` contains the eight original line drawings; region geometry is shared by rendering and hit testing. The book reuses Ludo's existing poses; no new GLB, remote image or third-party art pack.
@@ -60,4 +66,4 @@ For a full rebuild: `blender -b --factory-startup --python-exit-code 1 -P art/st
 
 ## Licensing notes
 
-The fox, reliefs, set dressing and brush sounds are project-authored. No third-party character or stock-image licence is being asserted. The repository does not currently grant a general open-source licence for the project artwork. Review the temporary system-voice distribution terms before a commercial release, or supply approved recordings. Third-party software retains its upstream licence: Three.js, React, React Three Fiber and meshoptimizer are MIT; Lucide uses its upstream ISC/MIT notices; Fredoka and Nunito Sans are bundled through Fontsource under the SIL Open Font License. Their notices are supplied by their npm packages. The procedurally generated lighting environment uses Three's `RoomEnvironment`; no downloaded HDRI is used.
+The fox, reliefs, set dressing and brush sounds are project-authored. No third-party character or stock-image licence is being asserted. The repository does not currently grant a general open-source licence for the project artwork. The system-voice distribution caveat applies to the historical Hortense clips; see the Phase 7 credits above for the current MP3s. Third-party software retains its upstream licence: Three.js, React, React Three Fiber and meshoptimizer are MIT; Lucide uses its upstream ISC/MIT notices; Fredoka and Nunito Sans are bundled through Fontsource under the SIL Open Font License. Their notices are supplied by their npm packages. The procedurally generated lighting environment uses Three's `RoomEnvironment`; no downloaded HDRI is used.

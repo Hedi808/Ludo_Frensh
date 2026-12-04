@@ -1,5 +1,9 @@
 # LudoFrench verification — Le monde de Ludo
 
+## Phase 7 · neural narration and the original easel
+
+See the [Phase 7 review](docs/review/phase7/README.md) for the current run, per-file voice inventory, listening review, measured paint workload and matched Cahier images. Earlier phase reports below describe their respective checkpoints.
+
 ## Six-phase classroom pilot release audit — 2026-12-04
 
 | Release check | Result |

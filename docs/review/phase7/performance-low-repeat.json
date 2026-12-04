@@ -1,0 +1,76 @@
+{
+  "browser": "158.0.8127.37",
+  "viewport": [
+    1280,
+    720
+  ],
+  "seconds": 12,
+  "warmupSeconds": 3,
+  "repetitions": 2,
+  "workload": "Expanded easel: change well and repaint every 2.05 s",
+  "conditions": "Headed, DOM focus emulation, screen wake lock, native occlusion disabled, DPR 1. Every sampled buffer and visibility edge checked.",
+  "samples": [
+    {
+      "quality": "low",
+      "task": "paint",
+      "comparable": true,
+      "liveLoadMs": 2387,
+      "rep": 1,
+      "frames": 248,
+      "elapsedMs": 11993,
+      "fps": 20.6,
+      "p50Ms": 44.8,
+      "p95Ms": 57.4,
+      "maxMs": 497.7,
+      "mainThreadLongTasks": [],
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1088x612"
+      ],
+      "lateIntervals": 3,
+      "missedSlots": 28,
+      "buffer": [
+        1088,
+        612
+      ],
+      "calls": 27,
+      "triangles": 100262,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": 0.09,
+      "mainTaskMs": 384,
+      "scriptMs": 206
+    },
+    {
+      "quality": "low",
+      "task": "paint",
+      "comparable": true,
+      "liveLoadMs": 2387,
+      "rep": 2,
+      "frames": 271,
+      "elapsedMs": 11947.2,
+      "fps": 22.6,
+      "p50Ms": 45.1,
+      "p95Ms": 55.5,
+      "maxMs": 455,
+      "mainThreadLongTasks": [],
+      "hiddenEdges": 0,
+      "visible": true,
+      "sampledBuffers": [
+        "1088x612"
+      ],
+      "lateIntervals": 1,
+      "missedSlots": 9,
+      "buffer": [
+        1088,
+        612
+      ],
+      "calls": 26,
+      "triangles": 95818,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "poseMeanMs": 0.0876,
+      "mainTaskMs": 498,
+      "scriptMs": 258
+    }
+  ]
+}

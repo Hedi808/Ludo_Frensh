@@ -32,6 +32,8 @@ The head has independently hinged brows, ears, mouth and jaw. Each glossy bead e
 
 ## Voice and sound
 
+The current 329 local takes use Kokoro `ff_siwis` (fr-FR); see the [authoring and licence notes](docs/review/phase7/VOICE.md). The teaching timeline and mixer use the same semantic cues as before. In paint mode the brush and single sample cup take any of the 17 registry inks. The relief uses the colour captured at **Peindre**, independently of a later palette choice.
+
 The [catalogue](src/lib/narration.json) points only to local files. An unresolved decode has a generation number: mute, stop, navigation or a later play invalidates it. Source start and `onended` edges drive speech indicators. Trimming and bounded gain happen before envelope extraction. The engine measures RMS in ~15 ms PCM windows, smooths attack/release, interpolates levels using `AudioContext.currentTime` relative to the source’s start, and damps the visual jaw. Silent gaps close the mouth. This approximates mouth **opening**, not French visemes, phoneme alignment or hardware output latency. A suspended context stops playback; a local gesture can resume it.
 
 ```text
