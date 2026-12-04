@@ -2,8 +2,12 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { initialLesson } from '../shared/lesson.ts';
 import type { Lesson } from '../shared/lesson.ts';
 import type { Point, RoomView, Role } from '../shared/protocol.ts';
+import type { Paper } from '../shared/paper.ts';
+import type { TemplateId } from '../shared/templates.ts';
 
 export interface Room {
+  papers: Partial<Record<TemplateId, Paper>>;
+  motionReview: boolean;
   code: string;
   origin: string;
   lesson: Lesson;
@@ -18,12 +22,14 @@ export interface Room {
 }
 const secret = () => randomBytes(24).toString('base64url');
 export const IDLE_TTL = 90 * 60 * 1000;
-export function createRoom(rooms: Map<string, Room>, origin: string): Room {
+export function createRoom(rooms: Map<string, Room>, origin: string, motionReview = false): Room {
   let code: string;
   do {
     code = String(randomInt(100000, 1000000));
   } while (rooms.has(code));
   const room = {
+    papers: {},
+    motionReview,
     code,
     origin,
     lesson: initialLesson(),
@@ -42,6 +48,7 @@ export function createRoom(rooms: Map<string, Room>, origin: string): Room {
 export const newTeacherToken = secret;
 export function viewOf(room: Room): RoomView {
   return {
+    motionReview: room.motionReview,
     serverTime: Date.now(),
     code: room.code,
     origin: room.origin,
@@ -56,6 +63,7 @@ export function viewOf(room: Room): RoomView {
 export function detach(room: Room, role: Role, id: string) {
   if (room[role] !== id) return;
   room[role] = null;
+  room.pointer = { x: 0.5, y: 0.5 };
   room.idleSince = Date.now();
   if (role === 'screen') {
     room.audioReady = false;

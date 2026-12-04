@@ -1,4 +1,38 @@
-# LudoFrench checkpoints — Les couleurs
+# LudoFrench checkpoints — Le monde de Ludo
+
+## Phase 6 · classroom colour workshop
+
+- [x] Add 12 teaching colours and five optional shades, local narration, three book exercises and distinct colour-matched specimens. Retain the four-pot easel.
+- [x] Add eight retained colouring pages with region fills, captured freehand brush/eraser, three widths, undo/redo, clear confirmation and relative-pad drawing.
+- [x] Move fullscreen ownership to the persistent classroom shell; distinguish the app root, nested elements and in-window fallback. Verify real browser entry across subjects and dialogs.
+- [x] Pass typecheck, production build, **54/54 unit/integration** and **78/78 browser** tests (7.2 min). Inspect all three projector sizes, portrait/landscape touch and the independent Windows fullscreen result. [Results](TEST_REPORT.md#phase-6-colours-colouring-and-fullscreen) · [Screenshot index](docs/review/phase6/README.md).
+- [ ] Run a full class on school Wi-Fi, physical iOS/Android, projector and speakers; review swatch discrimination, long-session ink and the new pronunciations with an educator.
+
+## Phase 5 · Le monde de Ludo, local review
+
+- [x] Introduce the nine-portal Accueil and a shared server-owned subject/lesson framework. Preserve the live/illustrated colour lesson and all existing pairing and input paths.
+- [x] Author A–Z, 1–10, animals, shapes, fruits, the week, seasons and the clothed body diagram, with replay, discovery, matching, picture questions, ordering where applicable and a teacher-controlled ending.
+- [x] Bake the existing fox into six atlas poses, draw the local scene and picture vocabulary, produce local French narration and provide a graceful missing-audio path.
+- [x] Make the HTTP Pavé tactile the primary phone input. Retain the deferred motion implementation behind an explicitly enabled review listener.
+- [x] Pass strict TypeScript, production build, **43/43 unit/integration** and **58/58 production Chromium** tests (4.9 min). Verify all body-region and callout hits, the four studio renderers, both finale captions, and subject switching without re-pairing on ordinary HTTP. [Results and file inventory](TEST_REPORT.md#phase-5-educational-universe).
+- [ ] Complete a school-LAN pilot with physical phones, back-row projector review, a French-speaking educator’s review of all vocabulary/new recordings, and a sustained lesson on Intel UHD and MSI RTX 3050 hardware. [Phase 5 verification](TEST_REPORT.md#phase-5-educational-universe).
+
+## Phase 4 · wireless motion controller, local review
+
+- [x] Add real gesture-gated orientation input, phone-local neutral pose, tuning, smoothed aim and recenter; handle rotation, silent sensors, permission loss/denial and reconnect with a usable touchpad.
+- [x] Route bounded aim and explicit, fresh presses through the paired teacher socket, classroom bounds, illustrated labels and live hit proxies. Keep movement independent of lesson commands.
+- [x] Add the French one-handed controls, projected reticle, HTTPS listener and [trusted LAN setup](README.md#trusted-https-for-a-lan-phone).
+- [x] Exercise math, permission lifecycle, real socket ownership/validation, two-client aiming and TLS upgrades. See [verification and measurements](TEST_REPORT.md#phase-4-wireless-motion-controller).
+- [x] Pass strict typecheck, production build, **29/29 unit/integration** and **39/39 production browser** tests. Verify fast-reconnect pointer origin and a finger-down pick while the wrist moves.
+- [ ] Pilot with a physical iPhone/Safari and Android/Chrome on trusted HTTPS. Check permission grant/deny, a steady hold, wrist directions in both screen orientations, drift after several minutes, sleep/wake, Wi-Fi interruption and touchpad handoff.
+- [ ] Check back-row aim visibility and thumb comfort with the actual projector; repeat a full lesson and note any frame interruptions on the MSI RTX 3050 and the classroom Intel UHD machine.
+
+## Pre-Phase 4 fix · illustrated object interaction
+
+- [x] Reproduce the missing paper hit and misaligned pot hit areas at the clean Phase 3 documentation checkpoint `33f3cdd`.
+- [x] Connect the illustrated artwork, live picks and phone taps to the same classroom controls. Keep the plate interactive through quality changes and automatic fallback.
+- [x] Verify four pigments per mode, painting across a live/illustrated handoff, phone reconnect and 32 mode/size/fullscreen combinations. Typecheck and build passed; 13/13 unit/session and 29/29 browser tests passed. [Results and screenshots](TEST_REPORT.md#illustrated-mode-and-graphics-switching).
+- [ ] Confirm finger reach and fullscreen on physical iPhone/Android, the intended projector and the MSI RTX 3050 laptop during the classroom pilot.
 
 ## V0.3 candidate · Phase 3 branch checkpoint
 

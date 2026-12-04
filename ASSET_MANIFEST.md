@@ -1,5 +1,22 @@
 # Studio assets and provenance
 
+## Phase 6 additions
+
+- `public/atlas/pigments.svg`: **17 original paper-cut specimens, 10,323 bytes**. `node --import tsx art/pigment-plates.ts` draws each dominant shape with the same RGB as its teaching entry. `shared/templates.ts` contains the eight original line drawings; region geometry is shared by rendering and hit testing. The book reuses Ludo's existing poses; no new GLB, remote image or third-party art pack.
+- `art/atlas-voice.ps1 -ColoursOnly` renders just the new French colour vocabulary and prompts with the existing local Hortense voice. **70 new replay keys / 54 distinct MP3 files / 848,520 bytes**. The atlas total is now **368 keys / 314 files / 4,815,016 bytes**. The Phase 5 counts below describe that checkpoint. Existing voice-review and distribution caveats still apply.
+
+## Phase 5 · picture atlas
+
+| Assets | Source and use |
+| --- | --- |
+| `public/atlas/pictures.svg`, `meadow.svg` | Original local vector artwork from `art/atlas-pictures.mjs`: 67 reusable symbols (vocabulary, tools, portals and four seasonal environments) and the layered Accueil landscape. Text labels, buttons and exercises remain live HTML. Regenerate with `node art/atlas-pictures.mjs`. |
+| `public/atlas/ludo-{welcome,point,think,kind,cheer,bow}.webp` | Six transparent, 540×590 poses rendered from **the existing `public/studio/atelier.glb`**, using its vertex colours and named joints. Authoring only: `node art/render-atlas.mjs` uses `art/atlas-poses.js`, Three and local Playwright Chromium. This neither edits the studio GLB nor introduces a runtime 3D dependency in the atlas. The six poses and two original SVGs total **250,355 bytes**. |
+| `public/atlas/animals/*.svg` | Ten standalone local portraits (**22,284 bytes** altogether). `node --import tsx art/export-animals.ts` takes each entry in `shared/animals.ts` and exports its identically named original symbol from `pictures.svg`, including its paints and title. No third-party animal images or sounds. |
+| `src/universe/BodyMap.tsx` | Original front/back clothed illustration of Camille, enlarged detail crops and anatomy-specific highlights. The SVG and hit positions share a coordinate system. No third-party anatomical imagery. |
+| `public/audio/atlas/*.mp3`, `src/lib/atlasNarration.json` | **298 replay keys → 260 distinct local takes, 3,966,496 bytes of MP3**. Repeated prompts share a recording. `art/atlas-lines.ts` derives the exact text from the registry/question builder; `art/atlas-voice.ps1` reads it with Microsoft Hortense Desktop and encodes 24 kHz mono MP3 with ffmpeg. Use `art/atlas-voice.ps1 -LettersOnly` to regenerate only the 26 discovery clips and their catalogue entries. `shared/alphabet.ts` supplies one French letter name per take; the printed example is not recorded with it. |
+
+The image generation service could not authenticate during the review; no generated or unlicensed stock image is being claimed. The atlas artwork and character poses were authored locally. The same **temporary synthetic-voice** distribution and French educator review caveats as Phase 3 apply. No commercial voice clearance or physical speaker review is claimed.
+
 ## Published Phase 3 checkpoint · [819976a](https://github.com/Hedi808/Ludo_Frensh/commit/819976a095dac0400be303bf3013520a502d74f3)
 
 | Production asset | V0.2 | Phase 3 | Reason |

@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+export const DialogPresentationControl = createContext<ReactNode>(null);
 
 export function Brand() {
   return (
@@ -24,6 +25,7 @@ export function Dialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
+  const presentation = useContext(DialogPresentationControl);
   useEffect(() => {
     const el = ref.current!;
     const before = document.activeElement as HTMLElement | null;
@@ -57,6 +59,7 @@ export function Dialog({
     >
       <div className="dialog-heading">
         <h2 id={id}>{title}</h2>
+        {presentation}
         <button type="button" className="icon-btn" onClick={onClose} aria-label="Fermer">
           <X />
         </button>

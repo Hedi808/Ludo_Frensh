@@ -1,4 +1,216 @@
-# Studio verification — Les couleurs
+# LudoFrench verification — Le monde de Ludo
+
+## Six-phase classroom pilot release audit — 2026-12-04
+
+| Release check | Result |
+| --- | --- |
+| `npm run typecheck` | Passed with no TypeScript errors. |
+| `npm test` | **54/54 passed** in 3.130 s; zero failed, cancelled or skipped. |
+| `npm run build` | Passed; 1,902 modules, Vite build 2.44 s. The existing lazy live-studio chunk size advisory remains (984.88 kB minified / 271.36 kB gzip). |
+| `npm run test:e2e` | **78/78 passed** in 7.2 min on one Chromium worker, without retries or skips. The console-colour warning from Node concerned test output formatting. |
+
+The production smoke check visited all nine subjects, paired a phone-sized browser by manual code on non-loopback HTTP, selected a subject with the Pavé tactile and reconnected the phone. All **329 shipped MP3s** decoded with measurable signal, and all **36 shipped SVG/WebP images** decoded. No unexpected page, console or HTTP errors were observed in those checks. The standalone Windows Chrome check again expanded a 1600×1000 window and its document to the 1920×1080 display; OS Escape restored the original bounds. The [visual review](docs/review/phase6/README.md) and earlier checkpoints below retain the detailed evidence. Physical phones, school Wi-Fi, back-row visibility, speaker pronunciation and sustained classroom hardware performance remain pilot checks.
+
+## Phase 6: colours, colouring and fullscreen
+
+**Entry and original activity.** `Accueil → Les couleurs` opens the nuancier, with two separate entrances: **Cahier de coloriage** and **Chevalet de Ludo**. The original four pots, raycasts, illustrated fallback, guided questions and timed demonstration remain at the easel. No pairing change or motion permission is required.
+
+| Command | Result |
+| --- | --- |
+| `npm run typecheck` | Passed, zero TypeScript errors. |
+| `npm test` | **54/54** unit/integration tests, 3.142 s. 46 retained + 8 added; zero failures, cancellations, skips or TODOs. |
+| `npm run build` | Passed; Vite transformed 1,902 modules in 2.51 s. The lazy drawing UI is 12.54 kB / 5.07 kB gzip. The existing size advisory applies to the separate live 3D studio chunk (984.88 kB / 271.36 kB gzip). |
+| `npm run test:e2e` | **78/78 passed in 7.2 min** on one production Chromium worker. All 66 previous scenarios and 12 Phase 6 scenarios passed, with no retries or skips. |
+
+**Regression investigated:** one intermediate 78-scenario run timed out in the retained animal speech-fallback test *before opening Animals*. Its trace captured the portal still `disabled` when `focus()` ran. By the next keyboard event the room was ready but the portal never had focus; no speech path had been exercised. The setup now asserts readiness, actual keyboard focus and arrival in Animals, then checks the same decode fallback, speech indicator, mute cancellation and next word. Three focused repetitions passed (18.4 s); no assertion was removed and no retry was enabled.
+
+**Vocabulary and games.** The tests check all 17 French entries, exact pigment values and local specimen identities, choice validity, wrong/right feedback, no automatic advancement and the complete 17-question pass for each drill. One accepted selection requests one pronunciation. The production speech fallback test forces undecodable name clips and counts the actual calls to a simulated local French voice: opening on rouge, deliberately selecting each of 17 swatches, then replaying the last one gave **19 calls**. A settings rerender, a round trip through the colouring book and a reload produced no extras. A live cue check had previously found a second *bleu* on returning from the book; restoring the unchanged word now sends no voice cue. Separately, the real **54 colour MP3s** (70 replay keys) all fetched and decoded in Chromium with measurable signal (1.33–6.52 s; minimum peak 0.377). Decode and dispatch are tested; an educator has not yet assessed pronunciation over classroom speakers.
+
+**Paper and input.** Tested all 17 colours, eight independent templates, fill boundaries and completion, brush/eraser, all widths, undo/redo, reversible clear and cancellation. Browser assertions sample the actual ink buffer and displayed pixels, including an erased section next to surviving ink, a captured stroke leaving the page, changing pigment mid-stroke and drawing again after fullscreen, resize and reload. A mobile test disabled WebGL, used touch on a DPR-2 page, then rotated and switched through all four presets. A paired HTTP pad lowered, dragged and lifted the brush, filled, undid, redid and cleared; the three colour games were also answered with the pad and touchscreen. The room tests reject non-projector edits, the wrong template and stale revisions.
+
+**Pairing and reconnect.** On the production preview (`http://localhost:5189/`) a separate phone-sized context used the advertised non-loopback HTTP `/teacher` address and manually entered the six digits. The QR image rendered, the phone reported an insecure context, the Pavé tactile was primary, and no movement control was offered. After both devices reloaded, the fish retained its fills and the reconnected pad undid the brush mark. No unexpected console or page errors in that run. [Recorded outcome](docs/review/phase6/http-smoke.json). The retained suite covers the QR-link path, token ownership and transport interruption; these are not optical QR scans or school-Wi-Fi tests.
+
+**Fullscreen diagnosis.** Standard desktop Chrome could already enter fullscreen. The earlier controller required a positive optional capability flag even when the method worked, treated *any* fullscreen element as the entire application and was not available during shell loading or inside modal dialogs. The shell now requests `#root` during local activation, checks the actual fullscreen element on standard or prefixed events and labels a denied/unsupported in-window fallback separately.
+
+| Evidence | Scope and result |
+| --- | --- |
+| Browser-native Fullscreen API, Playwright Chromium | Entered on Accueil; root stayed native through all nine subjects, exercises, nuancier, cahier, easel, settings, pairing dialog and return home at 1280×720, 1366×768 and 1920×1080 in Low/Balanced/High/Illustré. Exited by button and Escape. Entered during a deliberately delayed classroom load and remained native when all nine portals appeared. The nested-element and missing-flag cases still use Chromium’s actual fullscreen method. |
+| Independent Windows Chrome window, no CDP, kiosk or F11 | Started on Accueil at `(45,45)`, **1600×1000**. An OS mouse click on the local button expanded both window and document to **1920×1080 at (0,0)**. OS Escape restored the original position, size and enter label. [Image](docs/review/phase6/windows-fullscreen.png) · [geometry](docs/review/phase6/windows-native.json). Chrome’s accessibility tree reported the address bar visible; the window capture shows no tabs or address bar and the measured document fills the monitor. |
+| Restricted and simulated paths | Tested a policy-restricted iframe, an injected rejected request, and a simulated prefixed-only API including its asynchronous error event. The fallback does not claim native fullscreen. The prefixed simulation is not a physical Safari test. |
+
+The Windows checker waits for real Accueil portals and re-resolves the button so it cannot click the obsolete loading position. Some diagnostic launches could not see the page controls in Windows UI Automation and correctly sent **no input**. The saved geometry and capture are from an actual completed run of the checker on the final production preview.
+
+**Manual browser check for the classroom pilot.** Start in an ordinary, non-maximized window with the projector desktop selected. On Accueil click **Plein écran** on the computer. Verify the page fills that display, the tab strip is gone and the button reads **Quitter le plein écran**. Open Les couleurs, fill a house window, open and close Réglages, then return to Accueil. The page should remain fullscreen throughout. Press physical **Échap**: the tab strip, original window bounds and **Plein écran** label should return. Reopen the house and verify the same window is still coloured. If the app reports *mode immersif dans la fenêtre*, record that as a fallback, not a native pass. Use this same checklist with the actual school browser and projector; the recorded native run above used OS-level input on the review computer.
+
+**Visual review and fixes.** Inspected the [66 full-size desktop captures and narrow layouts](docs/review/phase6/README.md), including four coloured sheets and all three tool selections in both Balanced and Illustré. Reviewed [all 17 illustrations with their swatches](docs/review/phase6/colour-plates.webp), the [template gallery](docs/review/phase6/gallery.webp) and [actual freehand drawing](docs/review/phase6/freehand-fish.webp). The exercise example stays above its choices. A first narrow capture exposed the *turquoise* label extending past its tile; the final mobile palette has room for the whole word and the tests check its bounds. Two input issues found during verification were also corrected: the first toolbar tap after a touch stroke could disappear into a compatibility gesture, and a rapid fill could pick the previous pigment before the room echo. Cancellation is scoped to the paper; desk selections take effect immediately and are reconciled with the server acknowledgement.
+
+**Measured ink workload.** Headed Windows Chrome 158.0.8127.37, Intel UHD / ANGLE D3D11, 1280×720 viewport, DPR 2. Each sample moved a captured pointer through 240 points on one brush stroke. These are browser animation-frame intervals, not phone latency or a sustained FPS guarantee.
+
+| Preset | Duration | Ink buffer | p95 / maximum frame interval | DOM mutations / ink packets during moves | Ink packets after lift |
+| --- | ---: | --- | --- | --- | ---: |
+| Low | 2.161 s | 652×428 | 16.5 / 16.7 ms | 0 / 0 | 1 |
+| Balanced | 2.035 s | 1303×855 | 8.5 / 16.7 ms | 0 / 0 | 1 |
+
+Neither run requested the studio GLB or reported a ≥50 ms main-thread task. [Raw measurements](docs/review/phase6/paper-performance.json). Reproduce with `node scripts/measure-paper.mjs http://localhost:5189/ <output.json>` against a running production server.
+
+**Phase 6 file inventory** (in addition to the preserved, uncommitted earlier phases):
+
+| Files | Purpose |
+| --- | --- |
+| `shared/{pigments,subjects,book,lesson,cueSheet}.ts` | Curriculum, three exercise forms, teacher progression, desk commands, one-shot voice and reaction routing. |
+| `shared/{templates,paper,protocol}.ts`, `server/{sessions,realtime}.ts`, `src/lib/room.ts` | Eight original SVG geometries, action journal, revision checks, screen ownership, separate page reads/writes and desk acknowledgements. |
+| `src/coloring/{ColoringStudio,PaperSurface,Swatches}.tsx`, `usePaper.ts`, `coloring.css` | Studio UI, specimen art, captured strokes, pixel scaling, protected outlines, optimistic edits and responsive controls. |
+| `src/universe/BookStage.tsx`, `src/classroom/{Classroom,Pointer,StudioSettings,feedback}.tsx`, `src/teacher/{BookGuide,Teacher,Touchpad}.tsx` | Lesson entrances, classroom hit routing, private guide, pad gestures and Ludo feedback. |
+| `src/main.tsx`, `src/classroom/{ClassroomShell.tsx,usePresentation.ts,classroom.css}`, `src/ui/{Primitives.tsx,base.css}` | Persistent presentation state, reusable button, modal/loading access and root sizing. |
+| `art/{pigment-plates.ts,atlas-lines.ts,atlas-voice.ps1}`, `public/atlas/pigments.svg`, `public/audio/atlas/`, `src/lib/atlasNarration.json` | Reproducible colour-matched specimens and local French recordings. |
+| `tests/phase6.test.ts`, `tests/e2e/phase6.spec.ts`; existing lesson, direction, session, atlas, classroom and studio-device fixtures | New assertions and authentic entry into the preserved easel in older tests. |
+| `scripts/{measure-paper.mjs,check-native-window.ps1}`, existing performance/character/studio/AV review scripts, `docs/review/phase6/` | Headed drawing measurements, native-window proof, adapted review entry paths and screenshots. |
+| `README.md`, `ARCHITECTURE.md`, `ASSET_MANIFEST.md`, `TASKS.md`, `TEST_REPORT.md` | Teacher instructions, technical contracts, provenance, results and remaining pilot work. |
+
+**Limits and classroom acceptance.** Drawings belong to the in-memory room; restarting the server or expiring the room ends them. Each sheet allows 192 actions plus an undoable clear at capacity; strokes store at most 512 coordinate pairs. Test a full lesson on the actual projector and Wi-Fi with physical iOS Safari and Android Chrome, a back-row visibility check, and speaker/colour-vocabulary review with a French-speaking teacher. Test sustained drawing on the classroom Intel/RTX machines. Browser capture sizes and a short local GPU workload do not substitute for those checks.
+
+## Post-Phase 5 · alphabet voice and guessing games
+
+| Final command | Result |
+| --- | --- |
+| `npm run typecheck` | Passed strict TypeScript checking. |
+| `npm test` | **46/46 passed** (43 previous + 3 new); no failures, cancellations or skips; 2.878 s. |
+| `npm run build` | Passed. Vite's existing lazy live-studio chunk size advisory remains. |
+| `npm run test:e2e` | **66/66 passed in 5.7 min**, one Chromium worker, no retries or skips. All 58 previous scenarios and all 8 new scenarios passed. |
+
+**Alphabet.** The previous discovery script contained two mentions, e.g. `A. A comme un avion.` The same text drove both the MP3 and synthesis fallback. The registry now separates the printed pair and example from `spokenText`. Only the 26 letter takes were regenerated. All 26 decoded with measurable signal. The authoring voice’s phoneme events for each input were compared with French letter spelling (Hortense Desktop, `fr-FR`): all matched, allowing the optional unstressed schwa in *double vé*. This check caught *ix* being pronounced as the Roman numeral nine; the speech input is now *ixe*.
+
+The production browser test counts both voice cues and actual calls to a mocked French `speechSynthesis.speak`: **30 letter actions → 30 utterances**, covering A–Z, previous/next and two deliberate replays. Settings changes, mute/unmute and reload add none. A separate development-browser probe wrapped the real classroom in React Strict Mode and mocked `sound.say` itself. Two effect setups and one cleanup yielded one introduction, one A, one B, one previous A and one explicitly replayed A. Rerendering added no call. A real MP3 replay also produced measurable output and the **Ludo parle** indicator.
+
+**Layout and pictures.** Before the fix, at 1280×720 the sample slot was 213 px high but its SVG took its width-derived 474 px height; the answer tiles painted over the drawing. The quiz page now reserves distinct grid tracks with bounded inner rows for both samples and choices. At ten exercise configurations the browser checks image bounds, visible hit areas, undistorted scale, choice sizes and overflow at **1280×720, 1366×768 and 1920×1080**, windowed and native fullscreen, under **Low, Balanced, High and Illustré** (240 configurations). No 3D renderer is needed in the book.
+
+The animal clue game previously produced no sample. Its current question, answer and local SVG portrait come from the same typed animal entry. Both animal games cycle through all ten. Each portrait’s actual screenshot pixels are compared with its decoded local artwork; the exported artwork is also checked against the original named atlas symbol. Missing portraits leave text and selectable answers; an obsolete failed audio request cannot speak after the class has moved on.
+
+**Reviewed browser captures:** [A a](docs/review/lesson-fixes/alphabet-A.webp), [W w during pronunciation](docs/review/lesson-fixes/alphabet-W-speaking.webp), [season question and choices](docs/review/lesson-fixes/question-saison.webp), [chat](docs/review/lesson-fixes/animal-chat.webp), [lion](docs/review/lesson-fixes/animal-lion.webp), [éléphant](docs/review/lesson-fixes/animal-elephant.webp), [poisson](docs/review/lesson-fixes/animal-poisson.webp). All ten animal clue screens were visually inspected. Running `npm run test:e2e -- tests/e2e/lesson-fixes.spec.ts` writes a fresh set under the OS temp directory `opencode/lf-lesson-fixes/`. Physical classroom speakers, projector and native educator review remain manual checks.
+
+**Files in this fix:** `shared/{alphabet,animals,subjects,book}.ts`; `src/universe/{Art,BookStage}.tsx`, `src/universe/atlas.css`; `art/export-animals.ts`, `art/atlas-voice.ps1`; `public/atlas/animals/*.svg` (10), `public/audio/atlas/alphabet-mot-{0..25}.mp3`, `src/lib/atlasNarration.json`; `tests/lesson-fixes.test.ts`, `tests/e2e/lesson-fixes.spec.ts`; the seven review WebPs, `ASSET_MANIFEST.md`, `README.md` and this report. No runtime dependency, pairing protocol or rendering preset was changed.
+
+## Phase 5 educational universe
+
+### Final verification
+
+| Command | Result |
+| --- | --- |
+| `npm run typecheck` | Passed strict TypeScript checking with no errors. |
+| `npm test` | **43/43 passed**: 29 retained and 14 Phase 5 checks. Zero failed, cancelled or skipped; final run **2.558 s**. |
+| `npm run build` | Passed TypeScript and Vite production bundling (1,891 modules). Vite still reports its size advisory for the lazy live-studio chunk, **984.80 kB minified / 271.33 kB gzip**. |
+| `npm run test:e2e` | **58/58 passed in 4.9 min**, one Chromium worker, no retries or skips. **19 Phase 5** and all **39 prior scenarios**; 48 on the normal classroom listener and 10 on the explicitly enabled motion-pilot listener. |
+
+The incoming local review build had **29 unit/integration** and **39 Chromium** scenarios, including the illustrated fix and the motion pilot. Phase 5 uses a real Accueil selection to enter the existing studio. The old studio scenarios now take that extra setup step, and open **Leçon** where a test needs private tools. The ten retained motion scenarios run on a separate opt-in server; no sensor permission is requested by the normal phone UI.
+
+**Curriculum and interaction.** Verified the registry and articles, A–Z and number boundaries, all 88 discovery entries, every target in each book’s find/match pass, and both complete order sequences. Checked *après mardi* and *avant vendredi*, the four seasons, all seventeen body regions, delayed/stale choices, switching, preserving the mix, ending and restarting. Answers and audio never advance a page. Revisited the existing four-colour studio, including actual raycasts and the illustrated paper.
+
+**Visual and device coverage.** Production Playwright Chromium with independently paired projector and phone contexts. The classroom is checked at 1280×720, 1366×768 and 1920×1080 in native fullscreen and windowed under each of the four quality preferences (24 portal/layout combinations), plus narrow 393×852 touch. The prior studio tests also cover 2560×1440. A first visual pass exposed a grid-track minimum that clipped the bottom shelf; the corrected layout fits all nine portals. Browser checks exercised a labelled body region with a touchpad drag and tap, interrupted the phone WebSocket, continued in the same book and returned to Accueil. A no-WebGL browser can use the atlas and still enter the illustrated colour studio. The full-body « les mains » callout played measurable local audio. With an undecodable clip and **no** French system voice, the word, replay and navigation remained available and the next clip played. A separate simulated local French voice covered the synthesis path and cancellation on mute.
+
+**Production preview on 5187.** Both `/` and `/teacher` returned HTTP 200. A fresh classroom showed nine portals; a phone-sized browser followed the advertised non-loopback HTTP link (`isSecureContext === false`), joined on **Pavé tactile** and showed no **Mouvement** button. It opened **Les saisons** and advanced to **le printemps**. The projector then rendered « Bravo à toute la classe ! » at the atlas finale and « Bravo les artistes ! » at the studio finale. **Retour à l’accueil** brought both views back to the same paired room. No page or console errors during that run. These are browser contexts on the review computer, not physical phone or school-network evidence.
+
+**Body-map regression and fix.** A 57-scenario run passed, but a subsequent shuffled face question exposed a decorative SVG line intercepting a click on another part (56 passed, one timeout). The trace identified the intercepting stroke. Only the native answer buttons now take pointer hits, and numbered labels are placed on the feature’s side in anatomical order. Block layout also keeps the complete label inside its SVG box. The added browser scenario visits **all 17** point-and-find questions, hit-tests the upper, centre and lower area of every offered button, submits a wrong choice, then alternates between the pictured part and its numbered callout for the correct choice. The four focused scenarios passed in **21.6 s**, including real local audio and both finale captions.
+
+The review images (`accueil.webp`, `corps.webp`, `camille-question.webp`, `pad.webp` and four season views) are reproducible via `npm run test:e2e -- tests/e2e/atlas.spec.ts` in the OS temp directory under `opencode/lf5-review/`. Pairing codes are masked. The home design uses the existing rounded typography, original fox, three shelves, nine named portals and an original local landscape; the unavailable image service supplied no reference or final assets.
+
+### Phase 5 performance
+
+Headed Windows Chrome 158.0.8127.37, 1280×720, DPR 1, visible window with focus emulation, wake lock and native occlusion disabled. The book benchmark measures browser `requestAnimationFrame` intervals, not GPU submissions or end-to-end phone latency. The relative-motion workload uses the same paired Socket.IO path as the pad.
+
+| Atlas workload, 8 s per sample | p95 interval | Maximum interval | Main-thread task time |
+| --- | --- | --- | --- |
+| Accueil, initial / follow-up | 10.2 / 10.3 ms | 14.2 / 14.8 ms | 159 / 185 ms |
+| Camille, idle control | 10.2 ms | 12.0 ms | 119 ms |
+| Camille with pad movement, initial / follow-up | 10.3 / 10.3 ms | **493.9 / 14.9 ms** | 282 / 342 ms |
+
+The first moving-pointer sample had a substantial interruption. The follow-up added an idle body-page control and measured delivered pointer updates: **171 updates in 8.0 s**, longest update gap **48.5 ms**. All windows stayed visible, fetched no studio GLB and contained zero WebGL canvases; the long-task observer reported no ≥50 ms main-thread tasks. The original 493.9 ms interval was not reproduced; its cause is **unconfirmed**, not attributed to JS, the GPU or Wi-Fi. Include this case in the projector pilot.
+
+In the separate **Balanced colour studio**, actual framebuffer submissions with pad movement held **39.98 / 40.01 fps** over two 12 s windows on Intel UHD. p95 was **30.1 / 30.2 ms**, maximum **31.0 / 30.9 ms**, at the original 25 draw calls / 89,348 triangles. These short captures are not sustained RTX or physical-projector results. Reproduce with `node scripts/measure-atlas.mjs <origin> <report.json>` and `node scripts/measure-performance.mjs <origin> <report.json> pad`.
+
+### Phase 5 file inventory
+
+| Area | Created or changed |
+| --- | --- |
+| Curriculum and rooms | New `shared/subjects.ts`, `shared/book.ts`; extended `shared/lesson.ts`, `shared/cueSheet.ts`, `shared/protocol.ts`, `server/{index,pointer,realtime,sessions}.ts`. |
+| Classroom and phone | New `src/universe/{Accueil,Art,BodyMap,BookStage}.tsx`, `src/universe/atlas.css`, `src/teacher/BookGuide.tsx`; updated `index.html`, `src/classroom/{Classroom,StudioSettings,feedback}.tsx`, `src/studio/settings.ts`, `src/teacher/Teacher.tsx`, `src/lib/sound.ts`. |
+| Art and speech | `art/{atlas-pictures.mjs,atlas-poses.js,render-atlas.mjs,atlas-lines.ts,atlas-voice.ps1}`, `public/atlas/`, `public/audio/atlas/`, `src/lib/atlasNarration.json`. No source studio plate, sculpt or original recording replaced. |
+| Verification | New `tests/atlas.test.ts`, `tests/atlas-room.test.ts`, `tests/e2e/atlas.spec.ts`, `scripts/measure-atlas.mjs`; updated `tests/{lesson,direction,sessions,pointer}.test.ts`, `tests/e2e/{classroom,studio,direction,quality,motion}.spec.ts`, `tests/e2e/studioDevices.ts`, `playwright.config.ts`, `scripts/{measure-performance,review-studio,review-character,record-av,check-controller-tls}.mjs`. |
+| Documentation | `README.md`, `ARCHITECTURE.md`, `ASSET_MANIFEST.md`, `TASKS.md`, `TEST_REPORT.md`. |
+
+**Working tree at handoff:** `fix/illustrated-quality-mode` at `33f3cdd6a2358e354ff76158efcc5582d8bd00a7`. The listed Phase 5 changes, the earlier Illustré fix and the deferred Phase 4 work are local, with modified and untracked files and nothing staged. No branch or history changes were made.
+
+**Still needed:** a native French educator’s pronunciation/word-picture review, back-row legibility and pacing with a real class, physical phone sleep/wake and touch on school Wi-Fi, and a sustained run on the actual projector, Intel UHD and MSI RTX 3050 computer. The illustrated atlas uses baked Ludo poses and playback indication; the live articulated painting performance belongs to the colour studio. The application remains a single-process, in-memory classroom service.
+
+## Phase 4 wireless motion controller
+
+Review build on top of the uncommitted illustrated fix. The incoming baseline was **13/13 unit/session and 29/29 production Chromium**. Production code listens to the phone’s actual `deviceorientation` event. Only the automated tests supply synthetic poses. No physical phone, school access point or projector was available for this review.
+
+### Controller checks
+
+| Layer | Result and evidence |
+| --- | --- |
+| Pure rules and geometry | **18/18**: six lesson, five direction/audio, one room lifetime/privacy, six calibrated mapping tests. Mapping covers arbitrary neutral heading/pitch, both directions across 0°, sensitivity, dead zone, damping at different intervals, both inversions, saturation, recenter, both landscapes and invalid input. |
+| Sensor lifecycle | **6/6** with a deterministic event/clock/permission host. Explicit/implicit permission, denial/exception, late grant after exit, duplicate enable, no valid measurements, loss of data, retry, screen rotation and hiding the page. Verified listener/timer release, aim-only output and stationary heartbeat. |
+| Real Socket.IO | **5/5**, including four new pointer integrations: teacher ownership and finite unit ranges; an outbound rate-limited burst with its trailing point; point-at-press, expiry, duplicate suppression and pad handoff; a new screen/teacher transport rejecting the previous press. `npm test`: **29 passed, zero skipped** across these three layers. |
+| Production browser suite | **39/39 passed in 4.4 min**, one Chromium worker, no retries or skips. All 29 earlier scenarios plus ten motion scenarios. A paired phone selected and painted in Low, Balanced, High and Illustrée, including an inset/resized classroom, fullscreen, an artificially delayed GLB and forced context loss. A touch that started over blue and ended with the wrist aimed at green selected **blue once**. Denial, missing API, HTTP, silence, mode exit, rotation and Wi-Fi rejoin exercised the fallback without re-pairing. |
+| TypeScript and packaging | `npm run typecheck` and `npm run build` passed. The teacher JS chunk is **30.38 kB minified / 10.73 kB gzip**. No classroom renderer or GLB was fetched on the motion route. Vite’s existing size advisory is for the classroom-only live chunk. |
+| HTTPS transport | Tested development **and** production with a certificate whose SAN included this machine’s LAN address, an ephemeral issuer trusted explicitly by the Node test client, and default hostname/certificate verification. Both served `/` and `/teacher`, advertised HTTPS, paired two clients over HTTPS polling, upgraded both to WSS and delivered a known absolute aim point. No CA was installed system-wide or on a phone. Reproduce with [the LAN guide](README.md#trusted-https-for-a-lan-phone) and `scripts/check-controller-tls.mjs`. |
+| Actual HTTP LAN origin | A separate Chromium phone-sized context opened the advertised, non-loopback HTTP QR URL. `isSecureContext` was false; the paired controller displayed **Connexion HTTPS requise** and offered the pad. Loopback HTTP in the automated test runner is *not* evidence of secure LAN access. |
+
+**How to reproduce:** `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`. The production browser suite owns port 4179. The motion-only scenarios can be selected with `npm run test:e2e -- tests/e2e/motion.spec.ts`. They use the real classroom, teacher route, Socket.IO transport and renderer hit paths. The mocked permission function checks user activation and argument count. A separate Chromium DevTools orientation override supplies browser-delivered events without a page-level sensor shim. Both methods simulate hardware.
+
+**UI evidence:** the motion tests write `phone-ready.png`, `illustrated-aim.png` and `need-https.png` to the OS temp directory under `opencode/lf4-review/`. The room code is masked. The 393×852 ready view shows the live aim guide, recenter, spotlight, master volume/mute and a bottom thumb button. Narrow portrait (320×568) and landscape (844×390, after recalibration) retained an on-screen trigger without horizontal scrolling. A fresh production join page rendered its French heading without a framework overlay or console issues. The previously open preview tab logged transient polling failures while the in-memory server was deliberately restarted.
+
+**Failures found during regression.** The first full run passed 35/39. A fast reconnect could reset the server to centre while the screen still held the previous touchpad position. Detachment now sends an explicit idle **with the new origin**; an ordinary mode switch hides the pointer **without** resetting touchpad position. Three other failures were observation races/assumptions: the old pause test captured the percentage before the projector had drawn its paused frame; a landscape layout check expected a ready trigger after rotation and stopping its own sensor; a virtual-device test required more angular precision than Chromium delivered. The checks now wait for the actual paused frame before comparing the *same* frozen percentage, recalibrate after rotation, and assert the highlighted pictured pot and the exact selected colour. All four scenarios passed twice consecutively (8/8) after the corrections. No original scenario or equality check was removed.
+
+### Motion pointer performance
+
+Matched **1280×720**, DPR 1, Balanced, Intel UHD/ANGLE D3D11, headed Chrome 158.0.8127.37. The pre-Phase-4 illustrated-fix build received relative deltas; the final build received absolute positions following the same path, submitted every 34 ms from a paired socket. Two 12-second samples per build after 3 seconds of warm-up, with focus, wake lock, unchanged drawing buffer and no hidden edges. Intervals measure actual default-framebuffer submissions, **not** sensor-to-photon latency.
+
+| Build / input | FPS (runs 1 / 2) | p95 interval | Longest interval | Main-thread task time per 12 s |
+| --- | --- | --- | --- | --- |
+| Before / relative | 40.00 / 40.03 | 31.6 / 33.1 ms | 35.7 / 34.7 ms | 869 / 793 ms |
+| After / absolute | 39.99 / 40.02 | 33.3 / 25.6 ms | 34.2 / 26.4 ms | 1229 / 1185 ms |
+
+Both draws remained at **25 calls / 89,348 triangles**. Main-thread time was higher in the final samples; the short runs do not establish its cause or a sustained classroom frame rate. No final sample exceeded 1.5× Balanced’s 25 ms target. An intermediate build had one **38.5 ms** interval. The historical Phase 3 **429.3 ms speech / 438.0 ms pointer** outliers below are from a different run; this review neither reproduced nor explains them. To repeat the focused workload against a running build, use `node scripts/measure-performance.mjs <origin> <output.json> pad` or `aim`. The phone reads sensors locally; there is no 3D object, mixer or second connection on the controller.
+
+The separate two-browser throughput check generated **389 synthetic readings in 3,111 ms**. It saw **92 outgoing aim packets (29.6/s)** and **77 projected updates (24.8/s)** after coalescing/volatile delivery. Each aim payload contained only bounded `x,y`; movement produced no lesson progression. This measures software under local test conditions, not physical Wi-Fi jitter or wrist-to-screen latency.
+
+**Remaining physical checks:** On a trusted school LAN, pair a real iPhone/Safari and Android/Chrome, verify browser permission and certificate trust, aim at all four pots with a comfortable grip, hold still, rotate, sleep/wake and recover from Wi-Fi loss. Assess drift, smoothing and button reach with a teacher; check back-row visibility, projector scaling and frame gaps on the MSI RTX 3050 and on Intel UHD. Relative orientation is not optical tracking: a change of grip, seat or sensor drift can require **Recentrer**. A browser that omits yaw or stops delivering valid events cannot continue wrist pointing; the touchpad remains available.
+
+### Phase 4 file inventory
+
+| Area | Added or modified |
+| --- | --- |
+| Teacher | New `src/teacher/motion/mapping.ts`, `src/teacher/motion/sensor.ts`, `src/teacher/MotionPanel.tsx`; updated `Teacher.tsx`, `Touchpad.tsx`, `teacher.css` in `src/teacher/`. |
+| Projector | `src/classroom/Pointer.tsx`, `src/classroom/classroom.css`. The existing live/illustrated target implementations and lesson reducer are used as-is. |
+| Transport and startup | `shared/protocol.ts`, new `server/pointer.ts`, `server/realtime.ts`, `server/sessions.ts`, `server/index.ts`. |
+| Verification | New `tests/mapping.test.ts`, `tests/sensor.test.ts`, `tests/pointer.test.ts`, `tests/e2e/motionDevice.ts`, `tests/e2e/motion.spec.ts`, `scripts/check-controller-tls.mjs`; updated `tests/e2e/direction.spec.ts`, `scripts/measure-performance.mjs`, `playwright.config.ts`, `package.json`. The loopback test server has its own environment, independent of the LAN TLS setup. No dependency added. |
+| Guides | `README.md`, `ARCHITECTURE.md`, `TASKS.md`, `TEST_REPORT.md`. |
+
+## Illustrated mode and graphics switching
+
+**Bug-fix baseline:** `fix/illustrated-quality-mode` was created from the clean published Phase 3 documentation checkpoint [`33f3cdd`](https://github.com/Hedi808/Ludo_Frensh/commit/33f3cdd6a2358e354ff76158efcc5582d8bd00a7). Before source edits, typecheck and production build passed, as did **13/13 unit/session tests and 17/17 browser tests** (1.5 min). The existing illustrated test used the keyboard pot button and the **La toile** caption; it did not click the pictured paper.
+
+**Reproduction.** At 1280×720, start discovery, open the painting demonstration, select **Illustrée**, and click the blue pot. Clicking the centre of the illustrated paper left its accessible description at `Toile : à peindre`; clicking **La toile** immediately changed it to `Toile : bleu`. Playwright input and Chrome DevTools hit inspection showed the paper resolved to the noninteractive `.stage-world`. There was no hidden WebGL canvas. The pot body resolved to the nameplate’s rectangular `::before` extension: it missed part of the lid and also selected blue in empty space beside it. The phone had the same gap: it could activate a `data-remote` button or raycast a real canvas, but neither existed at the paper coordinates.
+
+**Fix.** The pictured pots and paper now have shaped native labels associated with the existing classroom buttons. Their SVG paths follow the 1920×1080 plate in the same transformed lens; only their painted silhouettes accept input. Mouse, touch and remote picks use the same button, disabled state and lesson command as keyboard activation. Low, Balanced and High already picked the physical objects via Three.js; those raycasts now activate the same controls. No change was required to the reducer, server, pairing protocol, audio or animation clock.
+
+The selector previously remounted the whole surface even when reselecting the current preset, and marked a requested 3D quality active before the first frame. Now only the live layer is replaced when necessary. The illustrated layer remains usable until the room image and live cast are ready; obsolete readiness/failure callbacks cannot select a different renderer. Settings distinguish the requested preset, the active mode and a fallback diagnostic. The existing live cadences (Low 22, Balanced 40, High 60 Hz), adaptive DPR and illustrated speech/paint presentation are preserved.
+
+### Regression results
+
+| Check | Result |
+| --- | --- |
+| Commands | `npm run typecheck`, `npm test` (**13/13**), `npm run build` and `npm run test:e2e` (**29/29**, one worker, 3.5 min) passed. All 17 original E2E scenarios ran. Vite retains its size advisory for the lazy live chunk. |
+| Low, Balanced, High, Illustrée | **Each passed:** rouge, bleu, jaune and vert selected from the artwork; highlighted nameplate, phone and server agreed. Direct or remote application produced the expected pigment in an actual sampled canvas pixel. Each pick emitted one command; changing pigment left the preceding take intact. Pause/resume, speech, mute/stop, skip, navigation and restart passed in all four. |
+| Active switching | Started from High **and** Illustrated, began switching during partial application, and held the stroke from the phone. Low → Balanced → High → Illustrated → Low preserved pigment, take number, elapsed time and step. Resume, repaint and reselecting the current quality passed without a reload, replacement controller or duplicate apply. |
+| Phone and layout | Four modes × **1280×720, 1366×768, 1920×1080, 2560×1440** × windowed/native Fullscreen API = **32** checks of zero scroll, exposed controls, object selection and a remote sheet tap. Illustrated retry/correct answers worked after a dropped controller WebSocket; the phone could not click through a setup dialog. Existing QR, manual pairing, ownership and fullscreen denial tests also passed. |
+| Loading, failure and diagnostics | Held the GLB request open, painted using the visible illustration, changed the requested preset, then released the load. Also deliberately lost a live WebGL context and painted a different colour in automatic fallback. DevTools found no warnings/errors on the ordinary illustrated path; the plate and local voice loaded without a renderer chunk or GLB on illustrated startup. During the intentional context-loss test only, Three’s teardown can warn that `WEBGL_lose_context` is unavailable on the already-lost context. |
+
+**Visual evidence:** [High: blue take paused at 62% of its clock](docs/review/illustrated-fix/high-held.webp) → [Illustrée: same held take](docs/review/illustrated-fix/illustrated-held.webp). [Direct green repaint on paper](docs/review/illustrated-fix/illustrated-repaint.webp) · [Green result retained in Low](docs/review/illustrated-fix/low-restored.webp) · [Active quality selector](docs/review/illustrated-fix/quality-selection.webp).
+
+These are Chromium browser and touch-emulation results on the Windows Intel UHD system. Physical Safari/iPhone, Android/Chrome, classroom projector/speakers, school Wi-Fi and the MSI RTX 3050 laptop remain manual checks. This pass did not benchmark frame rate or change the published Phase 3 checkpoint below.
 
 ## Phase 3 · character and sound review
 

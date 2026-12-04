@@ -27,6 +27,8 @@ try {
     };
   });
   await p.goto(origin);
+  await p.getByRole('button',{name:'Les couleurs',exact:true}).click();
+  await p.getByRole('button',{name:'Chevalet de Ludo',exact:true}).click();
   await p.locator('canvas[data-studio=live]').waitFor();
   await p.bringToFront();
   await p.evaluate((name) => {

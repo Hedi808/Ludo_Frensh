@@ -4,18 +4,12 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
 } from 'react';
-import {
-  colorOf,
-  paintFraction,
-  type Color,
-  type Command,
-  type Lesson,
-  type Voice,
-} from '../../shared/lesson';
+import { colorOf, paintFraction, type Color, type Lesson, type Voice } from '../../shared/lesson';
 import { studioTime } from '../lib/studioClock';
 import type { Graphics } from './settings';
 import type { Beat } from '../../shared/studioMix';
@@ -36,9 +30,9 @@ class RenderBoundary extends Component<
     return this.state.failed ? null : this.props.children;
   }
 }
-let capable: boolean | undefined;
+let capable = false;
 function supports3D() {
-  if (capable !== undefined) return capable;
+  if (capable) return true;
   try {
     const ctx = document.createElement('canvas').getContext('webgl2');
     capable = !!ctx;
@@ -91,16 +85,7 @@ function IllustratedPaint({ s, reduced }: { s: Lesson; reduced: boolean }) {
     </svg>
   );
 }
-export function StudioSurface({
-  s,
-  say,
-  party,
-  beat,
-  g,
-  reduced,
-  ready,
-  send,
-}: {
+type SurfaceProps = {
   s: Lesson;
   say: Voice | null;
   party: number;
@@ -108,80 +93,92 @@ export function StudioSurface({
   g: Graphics;
   reduced: boolean;
   ready: boolean;
-  send: (c: Command) => void;
-}) {
-  const [loaded, setLoaded] = useState(false);
-  const [can] = useState(() => (g.quality === 'illustrated' ? false : supports3D()));
+};
+
+// Only the GPU layer is replaced on a preset change. The illustrated image,
+// controls, lesson, audio and room stay mounted underneath until the new frame.
+function LiveLayer({ s, say, party, beat, g, reduced, ready }: SurfaceProps) {
+  const [can] = useState(supports3D);
+  const [roomLoaded, setRoomLoaded] = useState(false),
+    [castLoaded, setCastLoaded] = useState(false);
+  const onReady = useCallback(() => setCastLoaded(true), []);
+  const { liveReady, setFailure } = g;
   const host = useRef<HTMLDivElement>(null);
-  const { setFailure } = g;
   const failed = useCallback(
     () => setFailure('La 3D est indisponible. L’atelier continue en mode illustré.'),
     [setFailure],
   );
-  const onReady = useCallback(() => setLoaded(true), []);
-  useEffect(() => {
-    if (!can && g.quality !== 'illustrated') failed();
-  }, [can, g.quality, failed]);
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!can) {
+      failed();
+      return;
+    }
     const el = host.current;
-    const lost = (e: Event) => {
-      e.preventDefault();
+    const lost = (event: Event) => {
+      event.preventDefault();
       failed();
     };
     el?.addEventListener('webglcontextlost', lost, true);
     return () => el?.removeEventListener('webglcontextlost', lost, true);
-  }, [failed]);
-  const live = can && g.effective !== 'illustrated';
-  const actual = live && loaded;
+  }, [can, failed]);
+  useLayoutEffect(() => {
+    if (roomLoaded && castLoaded) liveReady();
+  }, [roomLoaded, castLoaded, liveReady]);
+  if (!can || g.quality === 'illustrated') return null;
+  return (
+    <div className="live-glass" ref={host}>
+      <img
+        className="live-room"
+        src="/studio/room.webp"
+        alt=""
+        onLoad={() => setRoomLoaded(true)}
+        onError={failed}
+      />
+      <RenderBoundary fail={failed}>
+        <Suspense fallback={null}>
+          <Live
+            lesson={s}
+            say={say}
+            party={party}
+            beat={beat}
+            quality={g.quality}
+            reduced={reduced}
+            ready={ready}
+            onReady={onReady}
+          />
+        </Suspense>
+      </RenderBoundary>
+    </div>
+  );
+}
+
+export function StudioSurface(props: SurfaceProps) {
+  const { s, beat, g, reduced } = props;
+  const actual = g.active !== 'illustrated';
   const word = s.activity === 'guide' && s.step >= 1 && s.step <= 4 ? colorOf(s.step) : null;
   const plate =
     s.activity === 'paint' ? 'illustrated-empty' : word ? `illustrated-${word}` : 'illustrated';
   return (
     <div
       className="studio-lens"
-      ref={host}
-      data-renderer={actual ? 'live' : live ? 'loading' : 'illustrated'}
+      data-renderer={actual ? 'live' : g.loading ? 'loading' : 'illustrated'}
       data-beat={beat?.name || 'rest'}
     >
       <div className="stage-art">
         <img
-          src={actual ? '/studio/room.webp' : `/studio/${plate}.webp`}
-          alt={
-            actual
-              ? 'Le décor de l’atelier de Ludo.'
-              : 'Ludo, son chevalet et les quatre pots dans son atelier.'
-          }
+          src={`/studio/${plate}.webp`}
+          alt="Ludo, son chevalet et les quatre pots dans son atelier."
           fetchPriority="high"
           draggable="false"
           onError={(e) => {
             const im = e.currentTarget;
             if (!im.src.includes('/art/')) {
               im.src = `/art/studio${word ? '-' + word : ''}.webp`;
-              if (actual) failed();
             }
           }}
         />
       </div>
-      {live && g.effective !== 'illustrated' && (
-        <div className="live-glass">
-          <RenderBoundary fail={failed}>
-            <Suspense fallback={null}>
-              <Live
-                lesson={s}
-                say={say}
-                party={party}
-                beat={beat}
-                quality={g.effective}
-                reduced={reduced}
-                ready={ready}
-                send={send}
-                onReady={onReady}
-                onFailure={setFailure}
-              />
-            </Suspense>
-          </RenderBoundary>
-        </div>
-      )}
+      {g.effective !== 'illustrated' && <LiveLayer key={g.epoch} {...props} />}
       {!actual && s.activity === 'paint' && <IllustratedPaint s={s} reduced={reduced} />}
     </div>
   );

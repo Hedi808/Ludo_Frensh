@@ -1,0 +1,1474 @@
+{
+    "atlas/accueil":  {
+                          "text":  "Bienvenue dans le monde de Ludo ! Choisis ce que tu veux apprendre aujourd’hui !",
+                          "path":  "/audio/atlas/accueil.mp3"
+                      },
+    "atlas/alphabet-intro":  {
+                                 "text":  "L’alphabet. De A à Z, chaque lettre ouvre une petite histoire.",
+                                 "path":  "/audio/atlas/alphabet-intro.mp3"
+                             },
+    "atlas/alphabet-mot-0":  {
+                                 "text":  "a",
+                                 "path":  "/audio/atlas/alphabet-mot-0.mp3"
+                             },
+    "atlas/alphabet-mot-1":  {
+                                 "text":  "bé",
+                                 "path":  "/audio/atlas/alphabet-mot-1.mp3"
+                             },
+    "atlas/alphabet-mot-2":  {
+                                 "text":  "C",
+                                 "path":  "/audio/atlas/alphabet-mot-2.mp3"
+                             },
+    "atlas/alphabet-mot-3":  {
+                                 "text":  "dé",
+                                 "path":  "/audio/atlas/alphabet-mot-3.mp3"
+                             },
+    "atlas/alphabet-mot-4":  {
+                                 "text":  "e",
+                                 "path":  "/audio/atlas/alphabet-mot-4.mp3"
+                             },
+    "atlas/alphabet-mot-5":  {
+                                 "text":  "F",
+                                 "path":  "/audio/atlas/alphabet-mot-5.mp3"
+                             },
+    "atlas/alphabet-mot-6":  {
+                                 "text":  "gé",
+                                 "path":  "/audio/atlas/alphabet-mot-6.mp3"
+                             },
+    "atlas/alphabet-mot-7":  {
+                                 "text":  "hache",
+                                 "path":  "/audio/atlas/alphabet-mot-7.mp3"
+                             },
+    "atlas/alphabet-mot-8":  {
+                                 "text":  "i",
+                                 "path":  "/audio/atlas/alphabet-mot-8.mp3"
+                             },
+    "atlas/alphabet-mot-9":  {
+                                 "text":  "ji",
+                                 "path":  "/audio/atlas/alphabet-mot-9.mp3"
+                             },
+    "atlas/alphabet-mot-10":  {
+                                  "text":  "K",
+                                  "path":  "/audio/atlas/alphabet-mot-10.mp3"
+                              },
+    "atlas/alphabet-mot-11":  {
+                                  "text":  "elle",
+                                  "path":  "/audio/atlas/alphabet-mot-11.mp3"
+                              },
+    "atlas/alphabet-mot-12":  {
+                                  "text":  "emme",
+                                  "path":  "/audio/atlas/alphabet-mot-12.mp3"
+                              },
+    "atlas/alphabet-mot-13":  {
+                                  "text":  "N",
+                                  "path":  "/audio/atlas/alphabet-mot-13.mp3"
+                              },
+    "atlas/alphabet-mot-14":  {
+                                  "text":  "o",
+                                  "path":  "/audio/atlas/alphabet-mot-14.mp3"
+                              },
+    "atlas/alphabet-mot-15":  {
+                                  "text":  "pé",
+                                  "path":  "/audio/atlas/alphabet-mot-15.mp3"
+                              },
+    "atlas/alphabet-mot-16":  {
+                                  "text":  "Q",
+                                  "path":  "/audio/atlas/alphabet-mot-16.mp3"
+                              },
+    "atlas/alphabet-mot-17":  {
+                                  "text":  "erre",
+                                  "path":  "/audio/atlas/alphabet-mot-17.mp3"
+                              },
+    "atlas/alphabet-mot-18":  {
+                                  "text":  "esse",
+                                  "path":  "/audio/atlas/alphabet-mot-18.mp3"
+                              },
+    "atlas/alphabet-mot-19":  {
+                                  "text":  "té",
+                                  "path":  "/audio/atlas/alphabet-mot-19.mp3"
+                              },
+    "atlas/alphabet-mot-20":  {
+                                  "text":  "u",
+                                  "path":  "/audio/atlas/alphabet-mot-20.mp3"
+                              },
+    "atlas/alphabet-mot-21":  {
+                                  "text":  "vé",
+                                  "path":  "/audio/atlas/alphabet-mot-21.mp3"
+                              },
+    "atlas/alphabet-mot-22":  {
+                                  "text":  "double vé",
+                                  "path":  "/audio/atlas/alphabet-mot-22.mp3"
+                              },
+    "atlas/alphabet-mot-23":  {
+                                  "text":  "ixe",
+                                  "path":  "/audio/atlas/alphabet-mot-23.mp3"
+                              },
+    "atlas/alphabet-mot-24":  {
+                                  "text":  "i grec",
+                                  "path":  "/audio/atlas/alphabet-mot-24.mp3"
+                              },
+    "atlas/alphabet-mot-25":  {
+                                  "text":  "zède",
+                                  "path":  "/audio/atlas/alphabet-mot-25.mp3"
+                              },
+    "atlas/alphabet-find-0":  {
+                                  "text":  "Montre la lettre A.",
+                                  "path":  "/audio/atlas/alphabet-find-0.mp3"
+                              },
+    "atlas/alphabet-find-1":  {
+                                  "text":  "Montre la lettre B.",
+                                  "path":  "/audio/atlas/alphabet-find-1.mp3"
+                              },
+    "atlas/alphabet-find-2":  {
+                                  "text":  "Montre la lettre C.",
+                                  "path":  "/audio/atlas/alphabet-find-2.mp3"
+                              },
+    "atlas/alphabet-find-3":  {
+                                  "text":  "Montre la lettre D.",
+                                  "path":  "/audio/atlas/alphabet-find-3.mp3"
+                              },
+    "atlas/alphabet-find-4":  {
+                                  "text":  "Montre la lettre E.",
+                                  "path":  "/audio/atlas/alphabet-find-4.mp3"
+                              },
+    "atlas/alphabet-find-5":  {
+                                  "text":  "Montre la lettre F.",
+                                  "path":  "/audio/atlas/alphabet-find-5.mp3"
+                              },
+    "atlas/alphabet-find-6":  {
+                                  "text":  "Montre la lettre G.",
+                                  "path":  "/audio/atlas/alphabet-find-6.mp3"
+                              },
+    "atlas/alphabet-find-7":  {
+                                  "text":  "Montre la lettre H.",
+                                  "path":  "/audio/atlas/alphabet-find-7.mp3"
+                              },
+    "atlas/alphabet-find-8":  {
+                                  "text":  "Montre la lettre I.",
+                                  "path":  "/audio/atlas/alphabet-find-8.mp3"
+                              },
+    "atlas/alphabet-find-9":  {
+                                  "text":  "Montre la lettre J.",
+                                  "path":  "/audio/atlas/alphabet-find-9.mp3"
+                              },
+    "atlas/alphabet-find-10":  {
+                                   "text":  "Montre la lettre K.",
+                                   "path":  "/audio/atlas/alphabet-find-10.mp3"
+                               },
+    "atlas/alphabet-find-11":  {
+                                   "text":  "Montre la lettre L.",
+                                   "path":  "/audio/atlas/alphabet-find-11.mp3"
+                               },
+    "atlas/alphabet-find-12":  {
+                                   "text":  "Montre la lettre M.",
+                                   "path":  "/audio/atlas/alphabet-find-12.mp3"
+                               },
+    "atlas/alphabet-find-13":  {
+                                   "text":  "Montre la lettre N.",
+                                   "path":  "/audio/atlas/alphabet-find-13.mp3"
+                               },
+    "atlas/alphabet-find-14":  {
+                                   "text":  "Montre la lettre O.",
+                                   "path":  "/audio/atlas/alphabet-find-14.mp3"
+                               },
+    "atlas/alphabet-find-15":  {
+                                   "text":  "Montre la lettre P.",
+                                   "path":  "/audio/atlas/alphabet-find-15.mp3"
+                               },
+    "atlas/alphabet-find-16":  {
+                                   "text":  "Montre la lettre Q.",
+                                   "path":  "/audio/atlas/alphabet-find-16.mp3"
+                               },
+    "atlas/alphabet-find-17":  {
+                                   "text":  "Montre la lettre R.",
+                                   "path":  "/audio/atlas/alphabet-find-17.mp3"
+                               },
+    "atlas/alphabet-find-18":  {
+                                   "text":  "Montre la lettre S.",
+                                   "path":  "/audio/atlas/alphabet-find-18.mp3"
+                               },
+    "atlas/alphabet-find-19":  {
+                                   "text":  "Montre la lettre T.",
+                                   "path":  "/audio/atlas/alphabet-find-19.mp3"
+                               },
+    "atlas/alphabet-find-20":  {
+                                   "text":  "Montre la lettre U.",
+                                   "path":  "/audio/atlas/alphabet-find-20.mp3"
+                               },
+    "atlas/alphabet-find-21":  {
+                                   "text":  "Montre la lettre V.",
+                                   "path":  "/audio/atlas/alphabet-find-21.mp3"
+                               },
+    "atlas/alphabet-find-22":  {
+                                   "text":  "Montre la lettre W.",
+                                   "path":  "/audio/atlas/alphabet-find-22.mp3"
+                               },
+    "atlas/alphabet-find-23":  {
+                                   "text":  "Montre la lettre X.",
+                                   "path":  "/audio/atlas/alphabet-find-23.mp3"
+                               },
+    "atlas/alphabet-find-24":  {
+                                   "text":  "Montre la lettre Y.",
+                                   "path":  "/audio/atlas/alphabet-find-24.mp3"
+                               },
+    "atlas/alphabet-find-25":  {
+                                   "text":  "Montre la lettre Z.",
+                                   "path":  "/audio/atlas/alphabet-find-25.mp3"
+                               },
+    "atlas/alphabet-match-0":  {
+                                   "text":  "Quelle minuscule correspond à A ?",
+                                   "path":  "/audio/atlas/alphabet-match-0.mp3"
+                               },
+    "atlas/alphabet-match-1":  {
+                                   "text":  "Quelle minuscule correspond à B ?",
+                                   "path":  "/audio/atlas/alphabet-match-1.mp3"
+                               },
+    "atlas/alphabet-match-2":  {
+                                   "text":  "Quelle minuscule correspond à C ?",
+                                   "path":  "/audio/atlas/alphabet-match-2.mp3"
+                               },
+    "atlas/alphabet-match-3":  {
+                                   "text":  "Quelle minuscule correspond à D ?",
+                                   "path":  "/audio/atlas/alphabet-match-3.mp3"
+                               },
+    "atlas/alphabet-match-4":  {
+                                   "text":  "Quelle minuscule correspond à E ?",
+                                   "path":  "/audio/atlas/alphabet-match-4.mp3"
+                               },
+    "atlas/alphabet-match-5":  {
+                                   "text":  "Quelle minuscule correspond à F ?",
+                                   "path":  "/audio/atlas/alphabet-match-5.mp3"
+                               },
+    "atlas/alphabet-match-6":  {
+                                   "text":  "Quelle minuscule correspond à G ?",
+                                   "path":  "/audio/atlas/alphabet-match-6.mp3"
+                               },
+    "atlas/alphabet-match-7":  {
+                                   "text":  "Quelle minuscule correspond à H ?",
+                                   "path":  "/audio/atlas/alphabet-match-7.mp3"
+                               },
+    "atlas/alphabet-match-8":  {
+                                   "text":  "Quelle minuscule correspond à I ?",
+                                   "path":  "/audio/atlas/alphabet-match-8.mp3"
+                               },
+    "atlas/alphabet-match-9":  {
+                                   "text":  "Quelle minuscule correspond à J ?",
+                                   "path":  "/audio/atlas/alphabet-match-9.mp3"
+                               },
+    "atlas/alphabet-match-10":  {
+                                    "text":  "Quelle minuscule correspond à K ?",
+                                    "path":  "/audio/atlas/alphabet-match-10.mp3"
+                                },
+    "atlas/alphabet-match-11":  {
+                                    "text":  "Quelle minuscule correspond à L ?",
+                                    "path":  "/audio/atlas/alphabet-match-11.mp3"
+                                },
+    "atlas/alphabet-match-12":  {
+                                    "text":  "Quelle minuscule correspond à M ?",
+                                    "path":  "/audio/atlas/alphabet-match-12.mp3"
+                                },
+    "atlas/alphabet-match-13":  {
+                                    "text":  "Quelle minuscule correspond à N ?",
+                                    "path":  "/audio/atlas/alphabet-match-13.mp3"
+                                },
+    "atlas/alphabet-match-14":  {
+                                    "text":  "Quelle minuscule correspond à O ?",
+                                    "path":  "/audio/atlas/alphabet-match-14.mp3"
+                                },
+    "atlas/alphabet-match-15":  {
+                                    "text":  "Quelle minuscule correspond à P ?",
+                                    "path":  "/audio/atlas/alphabet-match-15.mp3"
+                                },
+    "atlas/alphabet-match-16":  {
+                                    "text":  "Quelle minuscule correspond à Q ?",
+                                    "path":  "/audio/atlas/alphabet-match-16.mp3"
+                                },
+    "atlas/alphabet-match-17":  {
+                                    "text":  "Quelle minuscule correspond à R ?",
+                                    "path":  "/audio/atlas/alphabet-match-17.mp3"
+                                },
+    "atlas/alphabet-match-18":  {
+                                    "text":  "Quelle minuscule correspond à S ?",
+                                    "path":  "/audio/atlas/alphabet-match-18.mp3"
+                                },
+    "atlas/alphabet-match-19":  {
+                                    "text":  "Quelle minuscule correspond à T ?",
+                                    "path":  "/audio/atlas/alphabet-match-19.mp3"
+                                },
+    "atlas/alphabet-match-20":  {
+                                    "text":  "Quelle minuscule correspond à U ?",
+                                    "path":  "/audio/atlas/alphabet-match-20.mp3"
+                                },
+    "atlas/alphabet-match-21":  {
+                                    "text":  "Quelle minuscule correspond à V ?",
+                                    "path":  "/audio/atlas/alphabet-match-21.mp3"
+                                },
+    "atlas/alphabet-match-22":  {
+                                    "text":  "Quelle minuscule correspond à W ?",
+                                    "path":  "/audio/atlas/alphabet-match-22.mp3"
+                                },
+    "atlas/alphabet-match-23":  {
+                                    "text":  "Quelle minuscule correspond à X ?",
+                                    "path":  "/audio/atlas/alphabet-match-23.mp3"
+                                },
+    "atlas/alphabet-match-24":  {
+                                    "text":  "Quelle minuscule correspond à Y ?",
+                                    "path":  "/audio/atlas/alphabet-match-24.mp3"
+                                },
+    "atlas/alphabet-match-25":  {
+                                    "text":  "Quelle minuscule correspond à Z ?",
+                                    "path":  "/audio/atlas/alphabet-match-25.mp3"
+                                },
+    "atlas/alphabet-fin":  {
+                               "text":  "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+                               "path":  "/audio/atlas/alphabet-fin.mp3"
+                           },
+    "atlas/nombres-intro":  {
+                                "text":  "Les nombres. Comptons ensemble, une pomme après l’autre, de un à dix.",
+                                "path":  "/audio/atlas/nombres-intro.mp3"
+                            },
+    "atlas/nombres-mot-0":  {
+                                "text":  "un",
+                                "path":  "/audio/atlas/nombres-mot-0.mp3"
+                            },
+    "atlas/nombres-mot-1":  {
+                                "text":  "deux",
+                                "path":  "/audio/atlas/nombres-mot-1.mp3"
+                            },
+    "atlas/nombres-mot-2":  {
+                                "text":  "trois",
+                                "path":  "/audio/atlas/nombres-mot-2.mp3"
+                            },
+    "atlas/nombres-mot-3":  {
+                                "text":  "quatre",
+                                "path":  "/audio/atlas/nombres-mot-3.mp3"
+                            },
+    "atlas/nombres-mot-4":  {
+                                "text":  "cinq",
+                                "path":  "/audio/atlas/nombres-mot-4.mp3"
+                            },
+    "atlas/nombres-mot-5":  {
+                                "text":  "six",
+                                "path":  "/audio/atlas/nombres-mot-5.mp3"
+                            },
+    "atlas/nombres-mot-6":  {
+                                "text":  "sept",
+                                "path":  "/audio/atlas/nombres-mot-6.mp3"
+                            },
+    "atlas/nombres-mot-7":  {
+                                "text":  "huit",
+                                "path":  "/audio/atlas/nombres-mot-7.mp3"
+                            },
+    "atlas/nombres-mot-8":  {
+                                "text":  "neuf",
+                                "path":  "/audio/atlas/nombres-mot-8.mp3"
+                            },
+    "atlas/nombres-mot-9":  {
+                                "text":  "dix",
+                                "path":  "/audio/atlas/nombres-mot-9.mp3"
+                            },
+    "atlas/nombres-find-0":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-find-1":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-find-2":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-find-3":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-find-4":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-find-5":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-find-6":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-find-7":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-find-8":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-find-9":  {
+                                 "text":  "Combien y a-t-il de pommes ?",
+                                 "path":  "/audio/atlas/nombres-find-0.mp3"
+                             },
+    "atlas/nombres-match-0":  {
+                                  "text":  "Où vois-tu une pomme ?",
+                                  "path":  "/audio/atlas/nombres-match-0.mp3"
+                              },
+    "atlas/nombres-match-1":  {
+                                  "text":  "Où vois-tu deux pommes ?",
+                                  "path":  "/audio/atlas/nombres-match-1.mp3"
+                              },
+    "atlas/nombres-match-2":  {
+                                  "text":  "Où vois-tu trois pommes ?",
+                                  "path":  "/audio/atlas/nombres-match-2.mp3"
+                              },
+    "atlas/nombres-match-3":  {
+                                  "text":  "Où vois-tu quatre pommes ?",
+                                  "path":  "/audio/atlas/nombres-match-3.mp3"
+                              },
+    "atlas/nombres-match-4":  {
+                                  "text":  "Où vois-tu cinq pommes ?",
+                                  "path":  "/audio/atlas/nombres-match-4.mp3"
+                              },
+    "atlas/nombres-match-5":  {
+                                  "text":  "Où vois-tu six pommes ?",
+                                  "path":  "/audio/atlas/nombres-match-5.mp3"
+                              },
+    "atlas/nombres-match-6":  {
+                                  "text":  "Où vois-tu sept pommes ?",
+                                  "path":  "/audio/atlas/nombres-match-6.mp3"
+                              },
+    "atlas/nombres-match-7":  {
+                                  "text":  "Où vois-tu huit pommes ?",
+                                  "path":  "/audio/atlas/nombres-match-7.mp3"
+                              },
+    "atlas/nombres-match-8":  {
+                                  "text":  "Où vois-tu neuf pommes ?",
+                                  "path":  "/audio/atlas/nombres-match-8.mp3"
+                              },
+    "atlas/nombres-match-9":  {
+                                  "text":  "Où vois-tu dix pommes ?",
+                                  "path":  "/audio/atlas/nombres-match-9.mp3"
+                              },
+    "atlas/nombres-order-0":  {
+                                  "text":  "Quel nombre vient en premier ?",
+                                  "path":  "/audio/atlas/nombres-order-0.mp3"
+                              },
+    "atlas/nombres-order-1":  {
+                                  "text":  "Quel nombre vient après un ?",
+                                  "path":  "/audio/atlas/nombres-order-1.mp3"
+                              },
+    "atlas/nombres-order-2":  {
+                                  "text":  "Quel nombre vient après deux ?",
+                                  "path":  "/audio/atlas/nombres-order-2.mp3"
+                              },
+    "atlas/nombres-order-3":  {
+                                  "text":  "Quel nombre vient après trois ?",
+                                  "path":  "/audio/atlas/nombres-order-3.mp3"
+                              },
+    "atlas/nombres-order-4":  {
+                                  "text":  "Quel nombre vient après quatre ?",
+                                  "path":  "/audio/atlas/nombres-order-4.mp3"
+                              },
+    "atlas/nombres-order-5":  {
+                                  "text":  "Quel nombre vient après cinq ?",
+                                  "path":  "/audio/atlas/nombres-order-5.mp3"
+                              },
+    "atlas/nombres-order-6":  {
+                                  "text":  "Quel nombre vient après six ?",
+                                  "path":  "/audio/atlas/nombres-order-6.mp3"
+                              },
+    "atlas/nombres-order-7":  {
+                                  "text":  "Quel nombre vient après sept ?",
+                                  "path":  "/audio/atlas/nombres-order-7.mp3"
+                              },
+    "atlas/nombres-order-8":  {
+                                  "text":  "Quel nombre vient après huit ?",
+                                  "path":  "/audio/atlas/nombres-order-8.mp3"
+                              },
+    "atlas/nombres-order-9":  {
+                                  "text":  "Quel nombre vient après neuf ?",
+                                  "path":  "/audio/atlas/nombres-order-9.mp3"
+                              },
+    "atlas/nombres-fin":  {
+                              "text":  "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+                              "path":  "/audio/atlas/alphabet-fin.mp3"
+                          },
+    "atlas/animaux-intro":  {
+                                "text":  "Les animaux. Écoute les indices et retrouve les animaux de notre imagier.",
+                                "path":  "/audio/atlas/animaux-intro.mp3"
+                            },
+    "atlas/animaux-mot-0":  {
+                                "text":  "le chat",
+                                "path":  "/audio/atlas/animaux-mot-0.mp3"
+                            },
+    "atlas/animaux-mot-1":  {
+                                "text":  "le chien",
+                                "path":  "/audio/atlas/animaux-mot-1.mp3"
+                            },
+    "atlas/animaux-mot-2":  {
+                                "text":  "la vache",
+                                "path":  "/audio/atlas/animaux-mot-2.mp3"
+                            },
+    "atlas/animaux-mot-3":  {
+                                "text":  "le cheval",
+                                "path":  "/audio/atlas/animaux-mot-3.mp3"
+                            },
+    "atlas/animaux-mot-4":  {
+                                "text":  "le mouton",
+                                "path":  "/audio/atlas/animaux-mot-4.mp3"
+                            },
+    "atlas/animaux-mot-5":  {
+                                "text":  "le lion",
+                                "path":  "/audio/atlas/animaux-mot-5.mp3"
+                            },
+    "atlas/animaux-mot-6":  {
+                                "text":  "l’éléphant",
+                                "path":  "/audio/atlas/animaux-mot-6.mp3"
+                            },
+    "atlas/animaux-mot-7":  {
+                                "text":  "le lapin",
+                                "path":  "/audio/atlas/animaux-mot-7.mp3"
+                            },
+    "atlas/animaux-mot-8":  {
+                                "text":  "l’oiseau",
+                                "path":  "/audio/atlas/animaux-mot-8.mp3"
+                            },
+    "atlas/animaux-mot-9":  {
+                                "text":  "le poisson",
+                                "path":  "/audio/atlas/animaux-mot-9.mp3"
+                            },
+    "atlas/animaux-find-0":  {
+                                 "text":  "Où est le chat ?",
+                                 "path":  "/audio/atlas/animaux-find-0.mp3"
+                             },
+    "atlas/animaux-find-1":  {
+                                 "text":  "Où est le chien ?",
+                                 "path":  "/audio/atlas/animaux-find-1.mp3"
+                             },
+    "atlas/animaux-find-2":  {
+                                 "text":  "Où est la vache ?",
+                                 "path":  "/audio/atlas/animaux-find-2.mp3"
+                             },
+    "atlas/animaux-find-3":  {
+                                 "text":  "Où est le cheval ?",
+                                 "path":  "/audio/atlas/animaux-find-3.mp3"
+                             },
+    "atlas/animaux-find-4":  {
+                                 "text":  "Où est le mouton ?",
+                                 "path":  "/audio/atlas/animaux-find-4.mp3"
+                             },
+    "atlas/animaux-find-5":  {
+                                 "text":  "Où est le lion ?",
+                                 "path":  "/audio/atlas/animaux-find-5.mp3"
+                             },
+    "atlas/animaux-find-6":  {
+                                 "text":  "Où est l’éléphant ?",
+                                 "path":  "/audio/atlas/animaux-find-6.mp3"
+                             },
+    "atlas/animaux-find-7":  {
+                                 "text":  "Où est le lapin ?",
+                                 "path":  "/audio/atlas/animaux-find-7.mp3"
+                             },
+    "atlas/animaux-find-8":  {
+                                 "text":  "Où est l’oiseau ?",
+                                 "path":  "/audio/atlas/animaux-find-8.mp3"
+                             },
+    "atlas/animaux-find-9":  {
+                                 "text":  "Où est le poisson ?",
+                                 "path":  "/audio/atlas/animaux-find-9.mp3"
+                             },
+    "atlas/animaux-match-0":  {
+                                  "text":  "Je miaule et je ronronne. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-0.mp3"
+                              },
+    "atlas/animaux-match-1":  {
+                                  "text":  "J’aboie pour me faire entendre. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-1.mp3"
+                              },
+    "atlas/animaux-match-2":  {
+                                  "text":  "Je meugle dans le pré. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-2.mp3"
+                              },
+    "atlas/animaux-match-3":  {
+                                  "text":  "J’ai une crinière et des sabots. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-3.mp3"
+                              },
+    "atlas/animaux-match-4":  {
+                                  "text":  "Ma toison est faite de laine. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-4.mp3"
+                              },
+    "atlas/animaux-match-5":  {
+                                  "text":  "Je rugis et je porte une crinière. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-5.mp3"
+                              },
+    "atlas/animaux-match-6":  {
+                                  "text":  "Je bois avec ma longue trompe. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-6.mp3"
+                              },
+    "atlas/animaux-match-7":  {
+                                  "text":  "J’ai de longues oreilles et je bondis. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-7.mp3"
+                              },
+    "atlas/animaux-match-8":  {
+                                  "text":  "J’ai des plumes et un bec. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-8.mp3"
+                              },
+    "atlas/animaux-match-9":  {
+                                  "text":  "Je vis dans l’eau et j’ai des nageoires. Qui suis-je ?",
+                                  "path":  "/audio/atlas/animaux-match-9.mp3"
+                              },
+    "atlas/animaux-fin":  {
+                              "text":  "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+                              "path":  "/audio/atlas/alphabet-fin.mp3"
+                          },
+    "atlas/formes-intro":  {
+                               "text":  "Les formes. Cherchons les formes cachées dans les objets de la classe.",
+                               "path":  "/audio/atlas/formes-intro.mp3"
+                           },
+    "atlas/formes-mot-0":  {
+                               "text":  "le cercle",
+                               "path":  "/audio/atlas/formes-mot-0.mp3"
+                           },
+    "atlas/formes-mot-1":  {
+                               "text":  "le carré",
+                               "path":  "/audio/atlas/formes-mot-1.mp3"
+                           },
+    "atlas/formes-mot-2":  {
+                               "text":  "le triangle",
+                               "path":  "/audio/atlas/formes-mot-2.mp3"
+                           },
+    "atlas/formes-mot-3":  {
+                               "text":  "le rectangle",
+                               "path":  "/audio/atlas/formes-mot-3.mp3"
+                           },
+    "atlas/formes-mot-4":  {
+                               "text":  "l’étoile",
+                               "path":  "/audio/atlas/formes-mot-4.mp3"
+                           },
+    "atlas/formes-mot-5":  {
+                               "text":  "le cœur",
+                               "path":  "/audio/atlas/formes-mot-5.mp3"
+                           },
+    "atlas/formes-find-0":  {
+                                "text":  "Où est le cercle ?",
+                                "path":  "/audio/atlas/formes-find-0.mp3"
+                            },
+    "atlas/formes-find-1":  {
+                                "text":  "Où est le carré ?",
+                                "path":  "/audio/atlas/formes-find-1.mp3"
+                            },
+    "atlas/formes-find-2":  {
+                                "text":  "Où est le triangle ?",
+                                "path":  "/audio/atlas/formes-find-2.mp3"
+                            },
+    "atlas/formes-find-3":  {
+                                "text":  "Où est le rectangle ?",
+                                "path":  "/audio/atlas/formes-find-3.mp3"
+                            },
+    "atlas/formes-find-4":  {
+                                "text":  "Où est l’étoile ?",
+                                "path":  "/audio/atlas/formes-find-4.mp3"
+                            },
+    "atlas/formes-find-5":  {
+                                "text":  "Où est le cœur ?",
+                                "path":  "/audio/atlas/formes-find-5.mp3"
+                            },
+    "atlas/formes-match-0":  {
+                                 "text":  "Quelle forme dessine le contour de cette horloge ?",
+                                 "path":  "/audio/atlas/formes-match-0.mp3"
+                             },
+    "atlas/formes-match-1":  {
+                                 "text":  "Quelle est la forme de ce carreau ?",
+                                 "path":  "/audio/atlas/formes-match-1.mp3"
+                             },
+    "atlas/formes-match-2":  {
+                                 "text":  "Quelle est la forme de ce fanion ?",
+                                 "path":  "/audio/atlas/formes-match-2.mp3"
+                             },
+    "atlas/formes-match-3":  {
+                                 "text":  "Quelle est la forme de cette porte ?",
+                                 "path":  "/audio/atlas/formes-match-3.mp3"
+                             },
+    "atlas/formes-match-4":  {
+                                 "text":  "Quelle forme décore la baguette ?",
+                                 "path":  "/audio/atlas/formes-match-4.mp3"
+                             },
+    "atlas/formes-match-5":  {
+                                 "text":  "Quelle forme a ce médaillon ?",
+                                 "path":  "/audio/atlas/formes-match-5.mp3"
+                             },
+    "atlas/formes-fin":  {
+                             "text":  "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+                             "path":  "/audio/atlas/alphabet-fin.mp3"
+                         },
+    "atlas/fruits-intro":  {
+                               "text":  "Les fruits. Ouvrons notre panier de fruits. Quelles couleurs vois-tu ?",
+                               "path":  "/audio/atlas/fruits-intro.mp3"
+                           },
+    "atlas/fruits-mot-0":  {
+                               "text":  "la pomme",
+                               "path":  "/audio/atlas/fruits-mot-0.mp3"
+                           },
+    "atlas/fruits-mot-1":  {
+                               "text":  "la banane",
+                               "path":  "/audio/atlas/fruits-mot-1.mp3"
+                           },
+    "atlas/fruits-mot-2":  {
+                               "text":  "l’orange",
+                               "path":  "/audio/atlas/fruits-mot-2.mp3"
+                           },
+    "atlas/fruits-mot-3":  {
+                               "text":  "la fraise",
+                               "path":  "/audio/atlas/fruits-mot-3.mp3"
+                           },
+    "atlas/fruits-mot-4":  {
+                               "text":  "le raisin",
+                               "path":  "/audio/atlas/fruits-mot-4.mp3"
+                           },
+    "atlas/fruits-mot-5":  {
+                               "text":  "la poire",
+                               "path":  "/audio/atlas/fruits-mot-5.mp3"
+                           },
+    "atlas/fruits-mot-6":  {
+                               "text":  "le citron",
+                               "path":  "/audio/atlas/fruits-mot-6.mp3"
+                           },
+    "atlas/fruits-mot-7":  {
+                               "text":  "la pastèque",
+                               "path":  "/audio/atlas/fruits-mot-7.mp3"
+                           },
+    "atlas/fruits-find-0":  {
+                                "text":  "Où est la pomme ?",
+                                "path":  "/audio/atlas/fruits-find-0.mp3"
+                            },
+    "atlas/fruits-find-1":  {
+                                "text":  "Où est la banane ?",
+                                "path":  "/audio/atlas/fruits-find-1.mp3"
+                            },
+    "atlas/fruits-find-2":  {
+                                "text":  "Où est l’orange ?",
+                                "path":  "/audio/atlas/fruits-find-2.mp3"
+                            },
+    "atlas/fruits-find-3":  {
+                                "text":  "Où est la fraise ?",
+                                "path":  "/audio/atlas/fruits-find-3.mp3"
+                            },
+    "atlas/fruits-find-4":  {
+                                "text":  "Où est le raisin ?",
+                                "path":  "/audio/atlas/fruits-find-4.mp3"
+                            },
+    "atlas/fruits-find-5":  {
+                                "text":  "Où est la poire ?",
+                                "path":  "/audio/atlas/fruits-find-5.mp3"
+                            },
+    "atlas/fruits-find-6":  {
+                                "text":  "Où est le citron ?",
+                                "path":  "/audio/atlas/fruits-find-6.mp3"
+                            },
+    "atlas/fruits-find-7":  {
+                                "text":  "Où est la pastèque ?",
+                                "path":  "/audio/atlas/fruits-find-7.mp3"
+                            },
+    "atlas/fruits-match-0":  {
+                                 "text":  "Sur nos images, quel fruit rouge a une queue et une feuille ?",
+                                 "path":  "/audio/atlas/fruits-match-0.mp3"
+                             },
+    "atlas/fruits-match-1":  {
+                                 "text":  "Quel fruit jaune est long et courbé ?",
+                                 "path":  "/audio/atlas/fruits-match-1.mp3"
+                             },
+    "atlas/fruits-match-2":  {
+                                 "text":  "Quel fruit rond a une écorce orange ?",
+                                 "path":  "/audio/atlas/fruits-match-2.mp3"
+                             },
+    "atlas/fruits-match-3":  {
+                                 "text":  "Quel fruit rouge porte de tout petits grains ?",
+                                 "path":  "/audio/atlas/fruits-match-3.mp3"
+                             },
+    "atlas/fruits-match-4":  {
+                                 "text":  "Quel fruit violet forme une grappe ?",
+                                 "path":  "/audio/atlas/fruits-match-4.mp3"
+                             },
+    "atlas/fruits-match-5":  {
+                                 "text":  "Quel fruit vert est plus large en bas ?",
+                                 "path":  "/audio/atlas/fruits-match-5.mp3"
+                             },
+    "atlas/fruits-match-6":  {
+                                 "text":  "Quel fruit jaune a deux petits bouts pointus ?",
+                                 "path":  "/audio/atlas/fruits-match-6.mp3"
+                             },
+    "atlas/fruits-match-7":  {
+                                 "text":  "Quel fruit a une peau verte et une chair rouge à pépins ?",
+                                 "path":  "/audio/atlas/fruits-match-7.mp3"
+                             },
+    "atlas/fruits-fin":  {
+                             "text":  "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+                             "path":  "/audio/atlas/alphabet-fin.mp3"
+                         },
+    "atlas/jours-intro":  {
+                              "text":  "Les jours de la semaine. Sept jours se suivent et la semaine recommence.",
+                              "path":  "/audio/atlas/jours-intro.mp3"
+                          },
+    "atlas/jours-mot-0":  {
+                              "text":  "lundi",
+                              "path":  "/audio/atlas/jours-mot-0.mp3"
+                          },
+    "atlas/jours-mot-1":  {
+                              "text":  "mardi",
+                              "path":  "/audio/atlas/jours-mot-1.mp3"
+                          },
+    "atlas/jours-mot-2":  {
+                              "text":  "mercredi",
+                              "path":  "/audio/atlas/jours-mot-2.mp3"
+                          },
+    "atlas/jours-mot-3":  {
+                              "text":  "jeudi",
+                              "path":  "/audio/atlas/jours-mot-3.mp3"
+                          },
+    "atlas/jours-mot-4":  {
+                              "text":  "vendredi",
+                              "path":  "/audio/atlas/jours-mot-4.mp3"
+                          },
+    "atlas/jours-mot-5":  {
+                              "text":  "samedi",
+                              "path":  "/audio/atlas/jours-mot-5.mp3"
+                          },
+    "atlas/jours-mot-6":  {
+                              "text":  "dimanche",
+                              "path":  "/audio/atlas/jours-mot-6.mp3"
+                          },
+    "atlas/jours-find-0":  {
+                               "text":  "Quel jour vient après dimanche ?",
+                               "path":  "/audio/atlas/jours-find-0.mp3"
+                           },
+    "atlas/jours-find-1":  {
+                               "text":  "Quel jour vient avant mercredi ?",
+                               "path":  "/audio/atlas/jours-find-1.mp3"
+                           },
+    "atlas/jours-find-2":  {
+                               "text":  "Quel jour vient après mardi ?",
+                               "path":  "/audio/atlas/jours-find-2.mp3"
+                           },
+    "atlas/jours-find-3":  {
+                               "text":  "Quel jour vient avant vendredi ?",
+                               "path":  "/audio/atlas/jours-find-3.mp3"
+                           },
+    "atlas/jours-find-4":  {
+                               "text":  "Quel jour vient après jeudi ?",
+                               "path":  "/audio/atlas/jours-find-4.mp3"
+                           },
+    "atlas/jours-find-5":  {
+                               "text":  "Quel jour vient avant dimanche ?",
+                               "path":  "/audio/atlas/jours-find-5.mp3"
+                           },
+    "atlas/jours-find-6":  {
+                               "text":  "Quel jour vient après samedi ?",
+                               "path":  "/audio/atlas/jours-find-6.mp3"
+                           },
+    "atlas/jours-match-0":  {
+                                "text":  "Quel est le premier jour de notre semaine ?",
+                                "path":  "/audio/atlas/jours-match-0.mp3"
+                            },
+    "atlas/jours-match-1":  {
+                                "text":  "Quel est le deuxième jour de notre semaine ?",
+                                "path":  "/audio/atlas/jours-match-1.mp3"
+                            },
+    "atlas/jours-match-2":  {
+                                "text":  "Quel est le troisième jour de notre semaine ?",
+                                "path":  "/audio/atlas/jours-match-2.mp3"
+                            },
+    "atlas/jours-match-3":  {
+                                "text":  "Quel est le quatrième jour de notre semaine ?",
+                                "path":  "/audio/atlas/jours-match-3.mp3"
+                            },
+    "atlas/jours-match-4":  {
+                                "text":  "Quel est le cinquième jour de notre semaine ?",
+                                "path":  "/audio/atlas/jours-match-4.mp3"
+                            },
+    "atlas/jours-match-5":  {
+                                "text":  "Quel est le sixième jour de notre semaine ?",
+                                "path":  "/audio/atlas/jours-match-5.mp3"
+                            },
+    "atlas/jours-match-6":  {
+                                "text":  "Quel est le septième jour de notre semaine ?",
+                                "path":  "/audio/atlas/jours-match-6.mp3"
+                            },
+    "atlas/jours-order-0":  {
+                                "text":  "Quel jour commence notre semaine ?",
+                                "path":  "/audio/atlas/jours-order-0.mp3"
+                            },
+    "atlas/jours-order-1":  {
+                                "text":  "Quel jour vient après lundi ?",
+                                "path":  "/audio/atlas/jours-order-1.mp3"
+                            },
+    "atlas/jours-order-2":  {
+                                "text":  "Quel jour vient après mardi ?",
+                                "path":  "/audio/atlas/jours-find-2.mp3"
+                            },
+    "atlas/jours-order-3":  {
+                                "text":  "Quel jour vient après mercredi ?",
+                                "path":  "/audio/atlas/jours-order-3.mp3"
+                            },
+    "atlas/jours-order-4":  {
+                                "text":  "Quel jour vient après jeudi ?",
+                                "path":  "/audio/atlas/jours-find-4.mp3"
+                            },
+    "atlas/jours-order-5":  {
+                                "text":  "Quel jour vient après vendredi ?",
+                                "path":  "/audio/atlas/jours-order-5.mp3"
+                            },
+    "atlas/jours-order-6":  {
+                                "text":  "Quel jour vient après samedi ?",
+                                "path":  "/audio/atlas/jours-find-6.mp3"
+                            },
+    "atlas/jours-fin":  {
+                            "text":  "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+                            "path":  "/audio/atlas/alphabet-fin.mp3"
+                        },
+    "atlas/saisons-intro":  {
+                                "text":  "Les saisons. Visitons quatre paysages. Les saisons ne se ressemblent pas partout dans le monde.",
+                                "path":  "/audio/atlas/saisons-intro.mp3"
+                            },
+    "atlas/saisons-mot-0":  {
+                                "text":  "le printemps",
+                                "path":  "/audio/atlas/saisons-mot-0.mp3"
+                            },
+    "atlas/saisons-mot-1":  {
+                                "text":  "l’été",
+                                "path":  "/audio/atlas/saisons-mot-1.mp3"
+                            },
+    "atlas/saisons-mot-2":  {
+                                "text":  "l’automne",
+                                "path":  "/audio/atlas/saisons-mot-2.mp3"
+                            },
+    "atlas/saisons-mot-3":  {
+                                "text":  "l’hiver",
+                                "path":  "/audio/atlas/saisons-mot-3.mp3"
+                            },
+    "atlas/saisons-find-0":  {
+                                 "text":  "Quelle est cette saison ?",
+                                 "path":  "/audio/atlas/saisons-find-0.mp3"
+                             },
+    "atlas/saisons-find-1":  {
+                                 "text":  "Quelle est cette saison ?",
+                                 "path":  "/audio/atlas/saisons-find-0.mp3"
+                             },
+    "atlas/saisons-find-2":  {
+                                 "text":  "Quelle est cette saison ?",
+                                 "path":  "/audio/atlas/saisons-find-0.mp3"
+                             },
+    "atlas/saisons-find-3":  {
+                                 "text":  "Quelle est cette saison ?",
+                                 "path":  "/audio/atlas/saisons-find-0.mp3"
+                             },
+    "atlas/saisons-match-0":  {
+                                  "text":  "Dans notre imagier, quand le papillon visite-t-il les fleurs ?",
+                                  "path":  "/audio/atlas/saisons-match-0.mp3"
+                              },
+    "atlas/saisons-match-1":  {
+                                  "text":  "Dans notre imagier, en quelle saison emporte-t-on ce parasol ?",
+                                  "path":  "/audio/atlas/saisons-match-1.mp3"
+                              },
+    "atlas/saisons-match-2":  {
+                                  "text":  "Dans notre imagier, quand le vent emporte-t-il les feuilles rousses ?",
+                                  "path":  "/audio/atlas/saisons-match-2.mp3"
+                              },
+    "atlas/saisons-match-3":  {
+                                  "text":  "Dans notre imagier, en quelle saison porte-t-on cette écharpe ?",
+                                  "path":  "/audio/atlas/saisons-match-3.mp3"
+                              },
+    "atlas/saisons-fin":  {
+                              "text":  "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+                              "path":  "/audio/atlas/alphabet-fin.mp3"
+                          },
+    "atlas/corps-intro":  {
+                              "text":  "Le corps humain. Fais connaissance avec Camille. Montre les parties de son corps.",
+                              "path":  "/audio/atlas/corps-intro.mp3"
+                          },
+    "atlas/corps-mot-0":  {
+                              "text":  "la tête",
+                              "path":  "/audio/atlas/corps-mot-0.mp3"
+                          },
+    "atlas/corps-mot-1":  {
+                              "text":  "les cheveux",
+                              "path":  "/audio/atlas/corps-mot-1.mp3"
+                          },
+    "atlas/corps-mot-2":  {
+                              "text":  "les yeux",
+                              "path":  "/audio/atlas/corps-mot-2.mp3"
+                          },
+    "atlas/corps-mot-3":  {
+                              "text":  "le nez",
+                              "path":  "/audio/atlas/corps-mot-3.mp3"
+                          },
+    "atlas/corps-mot-4":  {
+                              "text":  "la bouche",
+                              "path":  "/audio/atlas/corps-mot-4.mp3"
+                          },
+    "atlas/corps-mot-5":  {
+                              "text":  "les oreilles",
+                              "path":  "/audio/atlas/corps-mot-5.mp3"
+                          },
+    "atlas/corps-mot-6":  {
+                              "text":  "le cou",
+                              "path":  "/audio/atlas/corps-mot-6.mp3"
+                          },
+    "atlas/corps-mot-7":  {
+                              "text":  "les épaules",
+                              "path":  "/audio/atlas/corps-mot-7.mp3"
+                          },
+    "atlas/corps-mot-8":  {
+                              "text":  "les bras",
+                              "path":  "/audio/atlas/corps-mot-8.mp3"
+                          },
+    "atlas/corps-mot-9":  {
+                              "text":  "les mains",
+                              "path":  "/audio/atlas/corps-mot-9.mp3"
+                          },
+    "atlas/corps-mot-10":  {
+                               "text":  "les doigts",
+                               "path":  "/audio/atlas/corps-mot-10.mp3"
+                           },
+    "atlas/corps-mot-11":  {
+                               "text":  "le ventre",
+                               "path":  "/audio/atlas/corps-mot-11.mp3"
+                           },
+    "atlas/corps-mot-12":  {
+                               "text":  "le dos",
+                               "path":  "/audio/atlas/corps-mot-12.mp3"
+                           },
+    "atlas/corps-mot-13":  {
+                               "text":  "les jambes",
+                               "path":  "/audio/atlas/corps-mot-13.mp3"
+                           },
+    "atlas/corps-mot-14":  {
+                               "text":  "les genoux",
+                               "path":  "/audio/atlas/corps-mot-14.mp3"
+                           },
+    "atlas/corps-mot-15":  {
+                               "text":  "les pieds",
+                               "path":  "/audio/atlas/corps-mot-15.mp3"
+                           },
+    "atlas/corps-mot-16":  {
+                               "text":  "les orteils",
+                               "path":  "/audio/atlas/corps-mot-16.mp3"
+                           },
+    "atlas/corps-find-0":  {
+                               "text":  "Montre-moi la tête.",
+                               "path":  "/audio/atlas/corps-find-0.mp3"
+                           },
+    "atlas/corps-find-1":  {
+                               "text":  "Montre-moi les cheveux.",
+                               "path":  "/audio/atlas/corps-find-1.mp3"
+                           },
+    "atlas/corps-find-2":  {
+                               "text":  "Montre-moi les yeux.",
+                               "path":  "/audio/atlas/corps-find-2.mp3"
+                           },
+    "atlas/corps-find-3":  {
+                               "text":  "Montre-moi le nez.",
+                               "path":  "/audio/atlas/corps-find-3.mp3"
+                           },
+    "atlas/corps-find-4":  {
+                               "text":  "Montre-moi la bouche.",
+                               "path":  "/audio/atlas/corps-find-4.mp3"
+                           },
+    "atlas/corps-find-5":  {
+                               "text":  "Montre-moi les oreilles.",
+                               "path":  "/audio/atlas/corps-find-5.mp3"
+                           },
+    "atlas/corps-find-6":  {
+                               "text":  "Montre-moi le cou.",
+                               "path":  "/audio/atlas/corps-find-6.mp3"
+                           },
+    "atlas/corps-find-7":  {
+                               "text":  "Montre-moi les épaules.",
+                               "path":  "/audio/atlas/corps-find-7.mp3"
+                           },
+    "atlas/corps-find-8":  {
+                               "text":  "Montre-moi les bras.",
+                               "path":  "/audio/atlas/corps-find-8.mp3"
+                           },
+    "atlas/corps-find-9":  {
+                               "text":  "Montre-moi les mains.",
+                               "path":  "/audio/atlas/corps-find-9.mp3"
+                           },
+    "atlas/corps-find-10":  {
+                                "text":  "Montre-moi les doigts.",
+                                "path":  "/audio/atlas/corps-find-10.mp3"
+                            },
+    "atlas/corps-find-11":  {
+                                "text":  "Montre-moi le ventre.",
+                                "path":  "/audio/atlas/corps-find-11.mp3"
+                            },
+    "atlas/corps-find-12":  {
+                                "text":  "Montre-moi le dos.",
+                                "path":  "/audio/atlas/corps-find-12.mp3"
+                            },
+    "atlas/corps-find-13":  {
+                                "text":  "Montre-moi les jambes.",
+                                "path":  "/audio/atlas/corps-find-13.mp3"
+                            },
+    "atlas/corps-find-14":  {
+                                "text":  "Montre-moi les genoux.",
+                                "path":  "/audio/atlas/corps-find-14.mp3"
+                            },
+    "atlas/corps-find-15":  {
+                                "text":  "Montre-moi les pieds.",
+                                "path":  "/audio/atlas/corps-find-15.mp3"
+                            },
+    "atlas/corps-find-16":  {
+                                "text":  "Montre-moi les orteils.",
+                                "path":  "/audio/atlas/corps-find-16.mp3"
+                            },
+    "atlas/corps-match-0":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-1":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-2":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-3":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-4":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-5":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-6":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-7":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-8":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-9":  {
+                                "text":  "Quel mot correspond à la partie indiquée ?",
+                                "path":  "/audio/atlas/corps-match-0.mp3"
+                            },
+    "atlas/corps-match-10":  {
+                                 "text":  "Quel mot correspond à la partie indiquée ?",
+                                 "path":  "/audio/atlas/corps-match-0.mp3"
+                             },
+    "atlas/corps-match-11":  {
+                                 "text":  "Quel mot correspond à la partie indiquée ?",
+                                 "path":  "/audio/atlas/corps-match-0.mp3"
+                             },
+    "atlas/corps-match-12":  {
+                                 "text":  "Quel mot correspond à la partie indiquée ?",
+                                 "path":  "/audio/atlas/corps-match-0.mp3"
+                             },
+    "atlas/corps-match-13":  {
+                                 "text":  "Quel mot correspond à la partie indiquée ?",
+                                 "path":  "/audio/atlas/corps-match-0.mp3"
+                             },
+    "atlas/corps-match-14":  {
+                                 "text":  "Quel mot correspond à la partie indiquée ?",
+                                 "path":  "/audio/atlas/corps-match-0.mp3"
+                             },
+    "atlas/corps-match-15":  {
+                                 "text":  "Quel mot correspond à la partie indiquée ?",
+                                 "path":  "/audio/atlas/corps-match-0.mp3"
+                             },
+    "atlas/corps-match-16":  {
+                                 "text":  "Quel mot correspond à la partie indiquée ?",
+                                 "path":  "/audio/atlas/corps-match-0.mp3"
+                             },
+    "atlas/corps-fin":  {
+                            "text":  "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+                            "path":  "/audio/atlas/alphabet-fin.mp3"
+                        },
+    "atlas/couleurs-intro":  {
+                                 "text":  "Les couleurs. Ouvrons le nuancier. Quelle couleur vois-tu ?",
+                                 "path":  "/audio/atlas/couleurs-intro.mp3"
+                             },
+    "atlas/couleurs-mot-0":  {
+                                 "text":  "rouge",
+                                 "path":  "/audio/atlas/couleurs-mot-0.mp3"
+                             },
+    "atlas/couleurs-mot-1":  {
+                                 "text":  "bleu",
+                                 "path":  "/audio/atlas/couleurs-mot-1.mp3"
+                             },
+    "atlas/couleurs-mot-2":  {
+                                 "text":  "jaune",
+                                 "path":  "/audio/atlas/couleurs-mot-2.mp3"
+                             },
+    "atlas/couleurs-mot-3":  {
+                                 "text":  "vert",
+                                 "path":  "/audio/atlas/couleurs-mot-3.mp3"
+                             },
+    "atlas/couleurs-mot-4":  {
+                                 "text":  "orange",
+                                 "path":  "/audio/atlas/couleurs-mot-4.mp3"
+                             },
+    "atlas/couleurs-mot-5":  {
+                                 "text":  "violet",
+                                 "path":  "/audio/atlas/couleurs-mot-5.mp3"
+                             },
+    "atlas/couleurs-mot-6":  {
+                                 "text":  "rose",
+                                 "path":  "/audio/atlas/couleurs-mot-6.mp3"
+                             },
+    "atlas/couleurs-mot-7":  {
+                                 "text":  "marron",
+                                 "path":  "/audio/atlas/couleurs-mot-7.mp3"
+                             },
+    "atlas/couleurs-mot-8":  {
+                                 "text":  "noir",
+                                 "path":  "/audio/atlas/couleurs-mot-8.mp3"
+                             },
+    "atlas/couleurs-mot-9":  {
+                                 "text":  "blanc",
+                                 "path":  "/audio/atlas/couleurs-mot-9.mp3"
+                             },
+    "atlas/couleurs-mot-10":  {
+                                  "text":  "gris",
+                                  "path":  "/audio/atlas/couleurs-mot-10.mp3"
+                              },
+    "atlas/couleurs-mot-11":  {
+                                  "text":  "turquoise",
+                                  "path":  "/audio/atlas/couleurs-mot-11.mp3"
+                              },
+    "atlas/couleurs-mot-12":  {
+                                  "text":  "beige",
+                                  "path":  "/audio/atlas/couleurs-mot-12.mp3"
+                              },
+    "atlas/couleurs-mot-13":  {
+                                  "text":  "bleu clair",
+                                  "path":  "/audio/atlas/couleurs-mot-13.mp3"
+                              },
+    "atlas/couleurs-mot-14":  {
+                                  "text":  "bleu foncé",
+                                  "path":  "/audio/atlas/couleurs-mot-14.mp3"
+                              },
+    "atlas/couleurs-mot-15":  {
+                                  "text":  "vert clair",
+                                  "path":  "/audio/atlas/couleurs-mot-15.mp3"
+                              },
+    "atlas/couleurs-mot-16":  {
+                                  "text":  "vert foncé",
+                                  "path":  "/audio/atlas/couleurs-mot-16.mp3"
+                              },
+    "atlas/couleurs-find-0":  {
+                                  "text":  "Trouve la couleur : rouge.",
+                                  "path":  "/audio/atlas/couleurs-find-0.mp3"
+                              },
+    "atlas/couleurs-find-1":  {
+                                  "text":  "Trouve la couleur : bleu.",
+                                  "path":  "/audio/atlas/couleurs-find-1.mp3"
+                              },
+    "atlas/couleurs-find-2":  {
+                                  "text":  "Trouve la couleur : jaune.",
+                                  "path":  "/audio/atlas/couleurs-find-2.mp3"
+                              },
+    "atlas/couleurs-find-3":  {
+                                  "text":  "Trouve la couleur : vert.",
+                                  "path":  "/audio/atlas/couleurs-find-3.mp3"
+                              },
+    "atlas/couleurs-find-4":  {
+                                  "text":  "Trouve la couleur : orange.",
+                                  "path":  "/audio/atlas/couleurs-find-4.mp3"
+                              },
+    "atlas/couleurs-find-5":  {
+                                  "text":  "Trouve la couleur : violet.",
+                                  "path":  "/audio/atlas/couleurs-find-5.mp3"
+                              },
+    "atlas/couleurs-find-6":  {
+                                  "text":  "Trouve la couleur : rose.",
+                                  "path":  "/audio/atlas/couleurs-find-6.mp3"
+                              },
+    "atlas/couleurs-find-7":  {
+                                  "text":  "Trouve la couleur : marron.",
+                                  "path":  "/audio/atlas/couleurs-find-7.mp3"
+                              },
+    "atlas/couleurs-find-8":  {
+                                  "text":  "Trouve la couleur : noir.",
+                                  "path":  "/audio/atlas/couleurs-find-8.mp3"
+                              },
+    "atlas/couleurs-find-9":  {
+                                  "text":  "Trouve la couleur : blanc.",
+                                  "path":  "/audio/atlas/couleurs-find-9.mp3"
+                              },
+    "atlas/couleurs-find-10":  {
+                                   "text":  "Trouve la couleur : gris.",
+                                   "path":  "/audio/atlas/couleurs-find-10.mp3"
+                               },
+    "atlas/couleurs-find-11":  {
+                                   "text":  "Trouve la couleur : turquoise.",
+                                   "path":  "/audio/atlas/couleurs-find-11.mp3"
+                               },
+    "atlas/couleurs-find-12":  {
+                                   "text":  "Trouve la couleur : beige.",
+                                   "path":  "/audio/atlas/couleurs-find-12.mp3"
+                               },
+    "atlas/couleurs-find-13":  {
+                                   "text":  "Trouve la couleur : bleu clair.",
+                                   "path":  "/audio/atlas/couleurs-find-13.mp3"
+                               },
+    "atlas/couleurs-find-14":  {
+                                   "text":  "Trouve la couleur : bleu foncé.",
+                                   "path":  "/audio/atlas/couleurs-find-14.mp3"
+                               },
+    "atlas/couleurs-find-15":  {
+                                   "text":  "Trouve la couleur : vert clair.",
+                                   "path":  "/audio/atlas/couleurs-find-15.mp3"
+                               },
+    "atlas/couleurs-find-16":  {
+                                   "text":  "Trouve la couleur : vert foncé.",
+                                   "path":  "/audio/atlas/couleurs-find-16.mp3"
+                               },
+    "atlas/couleurs-identify-0":  {
+                                      "text":  "De quelle couleur est la pomme ?",
+                                      "path":  "/audio/atlas/couleurs-identify-0.mp3"
+                                  },
+    "atlas/couleurs-identify-1":  {
+                                      "text":  "De quelle couleur est le bateau ?",
+                                      "path":  "/audio/atlas/couleurs-identify-1.mp3"
+                                  },
+    "atlas/couleurs-identify-2":  {
+                                      "text":  "De quelle couleur est le soleil ?",
+                                      "path":  "/audio/atlas/couleurs-identify-2.mp3"
+                                  },
+    "atlas/couleurs-identify-3":  {
+                                      "text":  "De quelle couleur est la feuille ?",
+                                      "path":  "/audio/atlas/couleurs-identify-3.mp3"
+                                  },
+    "atlas/couleurs-identify-4":  {
+                                      "text":  "De quelle couleur est l’orange ?",
+                                      "path":  "/audio/atlas/couleurs-identify-4.mp3"
+                                  },
+    "atlas/couleurs-identify-5":  {
+                                      "text":  "De quelle couleur est le raisin ?",
+                                      "path":  "/audio/atlas/couleurs-identify-5.mp3"
+                                  },
+    "atlas/couleurs-identify-6":  {
+                                      "text":  "De quelle couleur est la tulipe ?",
+                                      "path":  "/audio/atlas/couleurs-identify-6.mp3"
+                                  },
+    "atlas/couleurs-identify-7":  {
+                                      "text":  "De quelle couleur est l’ours ?",
+                                      "path":  "/audio/atlas/couleurs-identify-7.mp3"
+                                  },
+    "atlas/couleurs-identify-8":  {
+                                      "text":  "De quelle couleur est le chapeau ?",
+                                      "path":  "/audio/atlas/couleurs-identify-8.mp3"
+                                  },
+    "atlas/couleurs-identify-9":  {
+                                      "text":  "De quelle couleur est le nuage ?",
+                                      "path":  "/audio/atlas/couleurs-identify-9.mp3"
+                                  },
+    "atlas/couleurs-identify-10":  {
+                                       "text":  "De quelle couleur est le galet ?",
+                                       "path":  "/audio/atlas/couleurs-identify-10.mp3"
+                                   },
+    "atlas/couleurs-identify-11":  {
+                                       "text":  "De quelle couleur est le poisson ?",
+                                       "path":  "/audio/atlas/couleurs-identify-11.mp3"
+                                   },
+    "atlas/couleurs-identify-12":  {
+                                       "text":  "De quelle couleur est le coquillage ?",
+                                       "path":  "/audio/atlas/couleurs-identify-12.mp3"
+                                   },
+    "atlas/couleurs-identify-13":  {
+                                       "text":  "De quelle couleur est la plume ?",
+                                       "path":  "/audio/atlas/couleurs-identify-13.mp3"
+                                   },
+    "atlas/couleurs-identify-14":  {
+                                       "text":  "De quelle couleur est le cartable ?",
+                                       "path":  "/audio/atlas/couleurs-identify-14.mp3"
+                                   },
+    "atlas/couleurs-identify-15":  {
+                                       "text":  "De quelle couleur est le petit pois ?",
+                                       "path":  "/audio/atlas/couleurs-identify-15.mp3"
+                                   },
+    "atlas/couleurs-identify-16":  {
+                                       "text":  "De quelle couleur est le sapin ?",
+                                       "path":  "/audio/atlas/couleurs-identify-16.mp3"
+                                   },
+    "atlas/couleurs-match-0":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-1":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-2":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-3":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-4":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-5":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-6":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-7":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-8":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-9":  {
+                                   "text":  "Quel objet a cette couleur ?",
+                                   "path":  "/audio/atlas/couleurs-match-0.mp3"
+                               },
+    "atlas/couleurs-match-10":  {
+                                    "text":  "Quel objet a cette couleur ?",
+                                    "path":  "/audio/atlas/couleurs-match-0.mp3"
+                                },
+    "atlas/couleurs-match-11":  {
+                                    "text":  "Quel objet a cette couleur ?",
+                                    "path":  "/audio/atlas/couleurs-match-0.mp3"
+                                },
+    "atlas/couleurs-match-12":  {
+                                    "text":  "Quel objet a cette couleur ?",
+                                    "path":  "/audio/atlas/couleurs-match-0.mp3"
+                                },
+    "atlas/couleurs-match-13":  {
+                                    "text":  "Quel objet a cette couleur ?",
+                                    "path":  "/audio/atlas/couleurs-match-0.mp3"
+                                },
+    "atlas/couleurs-match-14":  {
+                                    "text":  "Quel objet a cette couleur ?",
+                                    "path":  "/audio/atlas/couleurs-match-0.mp3"
+                                },
+    "atlas/couleurs-match-15":  {
+                                    "text":  "Quel objet a cette couleur ?",
+                                    "path":  "/audio/atlas/couleurs-match-0.mp3"
+                                },
+    "atlas/couleurs-match-16":  {
+                                    "text":  "Quel objet a cette couleur ?",
+                                    "path":  "/audio/atlas/couleurs-match-0.mp3"
+                                },
+    "atlas/couleurs-fin":  {
+                               "text":  "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+                               "path":  "/audio/atlas/couleurs-fin.mp3"
+                           }
+}

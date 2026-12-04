@@ -5,12 +5,13 @@ import {
   COLORS,
   ROUNDS,
   colorOf,
-  initialLesson,
+  initialLesson as start,
   isCommand,
   LAST_STEP,
   paintFraction,
   type Command,
 } from '../shared/lesson.ts';
+const initialLesson = () => ({...start('couleurs'),colorPage:'chevalet' as const}) as ReturnType<typeof start>;
 
 test('the teacher visits all four words, all four questions, and a bounded ending', () => {
   let s = initialLesson();

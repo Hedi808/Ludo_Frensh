@@ -1,5 +1,6 @@
 import { test, expect, type Browser, type Page } from '@playwright/test';
 import { meter } from './audioProbe';
+import {openColors} from './studioDevices';
 const b = (p: Page, n: string) => p.getByRole('button', { name: n, exact: true });
 const cast = (p: Page) => p.locator('canvas[data-studio=live]');
 async function remote(page: Page, browser: Browser) {
@@ -14,6 +15,7 @@ async function remote(page: Page, browser: Browser) {
   await phone.goto(href!);
   await expect(phone.getByText('Connecté', { exact: true })).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
+  await b(phone,'Leçon').click();
   return { ctx, phone };
 }
 async function slider(p: Page, label: string, value: number) {
@@ -30,7 +32,7 @@ test('audio output, jaw, true end, replay, music ducking controls, pause, stop a
   browser,
 }) => {
   await meter(page);
-  await page.goto('/');
+  await openColors(page);
   await expect(cast(page)).toBeVisible();
   const { ctx, phone } = await remote(page, browser);
   try {
@@ -85,7 +87,7 @@ test('a paused reward stays dismissed; changing pigment during a stroke affects 
   page,
   browser,
 }) => {
-  await page.goto('/');
+  await openColors(page);
   await expect(cast(page)).toBeVisible();
   const { ctx, phone } = await remote(page, browser);
   try {
@@ -121,7 +123,7 @@ test('each brush reaches its own relief; restart and pause interrupt the take wi
   page,
   browser,
 }) => {
-  await page.goto('/');
+  await openColors(page);
   await expect(cast(page)).toBeVisible();
   const { ctx, phone } = await remote(page, browser);
   try {
@@ -154,6 +156,10 @@ test('each brush reaches its own relief; restart and pause interrupt the take wi
     }
     await b(page, 'Repeindre').click();
     await b(phone, 'Pause des animations').click();
+    // The phone click returns before the server round trip and the next GPU
+    // frame. Capture the held percentage only once the projected take is paused.
+    await expect(b(page, 'Repeindre')).toBeDisabled();
+    await expect(cast(page)).toHaveAttribute('data-mood', 'idle');
     const frozen = await cast(page).getAttribute('data-paint');
     await phone.reload();
     await expect(b(phone, 'Reprendre')).toBeVisible();
@@ -172,7 +178,7 @@ test('skip, rapid navigation, connection recovery and successive classrooms do n
   page,
   browser,
 }) => {
-  await page.goto('/');
+  await openColors(page);
   const { ctx, phone } = await remote(page, browser);
   try {
     await b(phone, 'Prononcer').click();
@@ -198,7 +204,7 @@ test('skip, rapid navigation, connection recovery and successive classrooms do n
     await expect(page.locator('.classroom')).toHaveAttribute('data-speaking', '');
     const second = await browser.newPage();
     try {
-      await second.goto('/');
+      await openColors(second);
       await expect(second.getByTestId('stage')).toHaveAttribute('data-step', '0');
       await expect(second.locator('.classroom')).toHaveAttribute('data-speaking', '');
     } finally {
@@ -213,7 +219,7 @@ test('illustrated speech follows output, a failed decode stays silent, calm and 
   browser,
 }) => {
   await page.addInitScript(() => localStorage.setItem('lf:graphics:v2', 'illustrated'));
-  await page.goto('/');
+  await openColors(page);
   const { ctx, phone } = await remote(page, browser);
   try {
     await page.route('**/audio/directed/intro.mp3', (r) => r.abort());

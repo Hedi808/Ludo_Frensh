@@ -1,11 +1,15 @@
 import { Server } from 'socket.io';
 import type { Server as HttpServer } from 'node:http';
+import type { Server as HttpsServer } from 'node:https';
 import { networkInterfaces } from 'node:os';
 import { applyCommand, isCommand } from '../shared/lesson.ts';
 import { beatFor } from '../shared/cueSheet.ts';
 import type { ClientEvents, Role, ServerEvents } from '../shared/protocol.ts';
 import { createRoom, detach, newTeacherToken, sweepRooms, viewOf } from './sessions.ts';
 import type { Room } from './sessions.ts';
+import { bindPointer } from './pointer.ts';
+import { blankPaper, editPaper, fillsOf, validEdit } from '../shared/paper.ts';
+import { isTemplate, templates, type TemplateId } from '../shared/templates.ts';
 
 export function phoneOrigin(origin: string) {
   if (process.env.PUBLIC_ORIGIN) return new URL(process.env.PUBLIC_ORIGIN).origin;
@@ -24,7 +28,7 @@ export function phoneOrigin(origin: string) {
   return url.origin;
 }
 
-export function attachRealtime(http: HttpServer) {
+export function attachRealtime(http: HttpServer | HttpsServer, motionReview = false) {
   const rooms = new Map<string, Room>();
   const attempts = new Map<string, { count: number; until: number }>();
   const io = new Server<ClientEvents, ServerEvents>(http, {
@@ -68,12 +72,13 @@ export function attachRealtime(http: HttpServer) {
           let origin: string;
           try {
             origin = phoneOrigin(
-              socket.handshake.headers.origin || `http://${socket.handshake.headers.host}`,
+              socket.handshake.headers.origin ||
+                `${socket.handshake.secure ? 'https' : 'http'}://${socket.handshake.headers.host}`,
             );
           } catch {
             return fail('Adresse de classe invalide. Vérifiez PUBLIC_ORIGIN.');
           }
-          room = createRoom(rooms, origin);
+          room = createRoom(rooms, origin, motionReview);
         }
         role = 'screen';
       } else if (request.role === 'teacher') {
@@ -119,9 +124,11 @@ export function attachRealtime(http: HttpServer) {
       });
       send(room);
     });
-    socket.on('command', (command) => {
-      if (!bound() || !room || !isCommand(command)) return;
-      if (role === 'teacher' && !room.screen) return;
+    socket.on('command', (command, ack) => {
+      if (!bound() || !room || !isCommand(command) || (role === 'teacher' && !room.screen)) {
+        if (typeof ack === 'function') ack(false);
+        return;
+      }
       const now = Date.now(),
         before = room.lesson;
       const result = applyCommand(before, command, now);
@@ -132,25 +139,46 @@ export function attachRealtime(http: HttpServer) {
       const name = beatFor(before, command, result.state);
       if (name) io.to(room.code).emit('cue', { kind: 'beat', beat: { name, at: now } });
       for (const cue of result.cues) io.to(room.code).emit('cue', cue);
+      if (typeof ack === 'function') ack(before !== result.state || result.cues.length > 0);
     });
-    socket.on('pointer:move', (delta) => {
+    const restPointer = bindPointer(io, socket, () =>
+      bound() && role === 'teacher' && room?.screen ? room : undefined,
+    );
+    // The paired pad already drives the projector's paper input. Only that
+    // bound screen owns ink; neither pointer motion nor mixer updates ship pages.
+    const paperRoom = (id: TemplateId) =>
+      bound() &&
+      role === 'screen' &&
+      room?.lesson.subject === 'couleurs' &&
+      room.lesson.colorPage === 'cahier' &&
+      isTemplate(id) &&
+      room.lesson.desk.template === id
+        ? room
+        : null;
+    socket.on('paper:read', (id, ack) => {
+      if (typeof ack !== 'function') return;
+      const r = paperRoom(id);
+      ack(r ? (r.papers[id] ?? blankPaper()) : null);
+    });
+    socket.on('paper:edit', (msg, ack) => {
+      if (typeof ack !== 'function') return;
+      const r = msg && paperRoom(msg.id);
+      if (!r || !validEdit(msg.edit, msg.id)) return ack(null);
+      const before = r.papers[msg.id] ?? blankPaper();
+      if (before.rev !== msg.rev) return ack(null);
+      const next = editPaper(before, msg.id, msg.edit);
+      r.papers[msg.id] = next;
+      ack(next.rev);
       if (
-        !bound() ||
-        !room ||
-        role !== 'teacher' ||
-        !room.screen ||
-        !delta ||
-        !Number.isFinite(delta.x) ||
-        !Number.isFinite(delta.y)
-      )
-        return;
-      const clamp = (a: number) => Math.min(0.99, Math.max(0.01, a));
-      room.pointer = { x: clamp(room.pointer.x + delta.x), y: clamp(room.pointer.y + delta.y) };
-      io.to(room.screen).volatile.emit('pointer', room.pointer);
-    });
-    socket.on('pointer:tap', () => {
-      if (bound() && room?.screen && role === 'teacher')
-        io.to(room.screen).emit('tap', room.pointer);
+        next !== before &&
+        msg.edit.kind === 'fill' &&
+        Object.keys(fillsOf(next)).length === templates[msg.id].regions.length &&
+        Object.keys(fillsOf(before)).length < templates[msg.id].regions.length &&
+        !r.lesson.paused
+      ) {
+        io.to(r.code).emit('cue', { kind: 'beat', beat: { name: 'effort', at: Date.now() } });
+        io.to(r.code).emit('cue', { kind: 'celebrate' });
+      }
     });
     socket.on('audio:ready', (ready) => {
       if (
@@ -176,21 +204,24 @@ export function attachRealtime(http: HttpServer) {
       room.speaking = playing;
       send(room);
     });
+    const retire = () => {
+      restPointer();
+      if (!bound() || !room || !role) return;
+      detach(room, role, socket.id);
+      // Presence snapshots can be batched by React on a very fast rejoin.
+      // Synchronize the relative pad's origin explicitly, even in that case.
+      if (role === 'teacher' && room.screen) io.to(room.screen).emit('pointer:idle', room.pointer);
+      send(room);
+    };
     socket.on('room:leave', () => {
       if (!bound() || !room || !role) return;
       if (role === 'teacher') room.teacherToken = null;
       socket.leave(room.code);
-      detach(room, role, socket.id);
-      send(room);
+      retire();
       room = undefined;
       role = undefined;
     });
-    socket.on('disconnect', () => {
-      if (room && role) {
-        detach(room, role, socket.id);
-        send(room);
-      }
-    });
+    socket.on('disconnect', retire);
   });
   return io;
 }

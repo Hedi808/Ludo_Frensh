@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { initialLesson, applyCommand, isCommand, ROUNDS } from '../shared/lesson.ts';
+import { initialLesson as start, applyCommand, isCommand, ROUNDS } from '../shared/lesson.ts';
+const initialLesson = () => ({...start('couleurs'),colorPage:'chevalet' as const}) as ReturnType<typeof start>;
 import { direct, painted } from '../src/studio/direction.ts';
 import { beatFor } from '../shared/cueSheet.ts';
 import { envelopeOf, mouthAt } from '../src/lib/voiceEnvelope.ts';

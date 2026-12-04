@@ -6,10 +6,12 @@ export function Touchpad({
   enabled,
   spotlight,
   toggle,
+  drawing,
 }: {
   enabled: boolean;
   spotlight: boolean;
   toggle: () => void;
+  drawing?: 'brush' | 'eraser' | 'fill';
 }) {
   const drag = useRef<{ id: number; x: number; y: number; distance: number } | null>(null);
   const delta = useRef({ x: 0, y: 0 });
@@ -23,6 +25,7 @@ export function Touchpad({
   useEffect(
     () => () => {
       cancelAnimationFrame(frame.current);
+      frame.current = 0;
       drag.current = null;
       delta.current = { x: 0, y: 0 };
     },
@@ -76,7 +79,11 @@ export function Touchpad({
     <section className="touchpad-mode">
       <h2>Pavé tactile</h2>
       <p>
-        Glissez pour déplacer le pointeur sur l’écran de classe. Touchez une fois pour sélectionner.
+        {drawing === 'brush' || drawing === 'eraser'
+          ? 'Sur la feuille : touchez pour poser l’outil, glissez pour tracer, puis touchez pour le lever.'
+          : drawing === 'fill'
+            ? 'Visez une zone fermée, puis touchez le pavé pour la remplir.'
+            : 'Glissez pour déplacer le pointeur sur l’écran de classe. Touchez une fois pour sélectionner.'}
       </p>
       <div
         className="touchpad"
@@ -103,7 +110,7 @@ export function Touchpad({
             socket.emit('pointer:move', { x: d[0], y: d[1] });
           } else if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            socket.emit('pointer:tap');
+            if (!e.repeat) socket.emit('pointer:tap');
           }
         }}
       >

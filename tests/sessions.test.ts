@@ -62,6 +62,9 @@ test(
     const remote = await peer();
     const attached = await join(remote, { role: 'teacher', code: screen.ticket.code });
     assert.ok(attached.ok);
+    const opened=wait(display,v=>v.lesson.subject==='couleurs');
+    remote.emit('command',{type:'openSubject',subject:'couleurs'});await opened;
+    remote.emit('command',{type:'colorPage',page:'chevalet'});
     // A controller command can request speech; only the screen can report that
     // a source actually started. A same-socket join ack is an ordered barrier.
     remote.emit('audio:speaking', true);
@@ -79,6 +82,8 @@ test(
     const own = await join(second, { role: 'screen' });
     assert.ok(own.ok);
     const isolated = wait(second, (v) => v.lesson.step === 3);
+    second.emit('command',{type:'openSubject',subject:'couleurs'});
+    second.emit('command',{type:'colorPage',page:'chevalet'});
     second.emit('command', { type: 'jump', step: 3 });
     await isolated;
     const firstState = await join(display, { role: 'screen', ...screen.ticket });

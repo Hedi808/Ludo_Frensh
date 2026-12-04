@@ -1,6 +1,7 @@
-import { initialLesson, type Lesson, type Voice } from '../../shared/lesson';
+import { initialLesson, type Lesson, type Voice, type StudioVoice } from '../../shared/lesson';
 import { BUSES, type Bus } from '../../shared/studioMix';
 import catalog from './narration.json';
+import atlasCatalog from './atlasNarration.json';
 import { makeFoley, type Effect } from './foley';
 import { envelopeOf, mouthAt, WINDOW_S } from './voiceEnvelope';
 
@@ -30,6 +31,12 @@ class AtelierSound {
   private beds = new Map<'air' | 'melody', Playing>();
   private effects = new Set<Playing>();
   private active: ({ clip: Voice; take: Take; start: number } & Playing) | null = null;
+  private spoken: {
+    clip: Voice;
+    line: SpeechSynthesisUtterance;
+    started: boolean;
+    dispose: () => void;
+  } | null = null;
   private seq = 0;
   private listeners = new Set<() => void>();
   subscribe = (fn: () => void) => {
@@ -44,7 +51,8 @@ class AtelierSound {
   get ready() {
     return this.ctx?.state === 'running';
   }
-  voice = () => (this.ready && this.active ? this.active.clip : null);
+  voice = () =>
+    this.ready ? (this.active?.clip ?? (this.spoken?.started ? this.spoken.clip : null)) : null;
   envelope() {
     const a = this.active;
     return a && this.ready
@@ -87,6 +95,8 @@ class AtelierSound {
       old.paused !== next.paused ||
       old.calm !== next.calm;
     this.lesson = next;
+    if (this.spoken && (old.volume !== next.volume || old.mix.narration !== next.mix.narration))
+      this.stopVoice();
     this.quiet = quiet;
     if (changed) this.parked = false;
     if (!this.ctx) return;
@@ -191,6 +201,14 @@ class AtelierSound {
   }
   private stopVoice() {
     this.seq++;
+    if (this.spoken) {
+      const old = this.spoken;
+      this.spoken = null;
+      old.dispose();
+      window.speechSynthesis.cancel();
+      fade(this.duck.gain, 1, this.ctx!.currentTime, 0.1);
+      this.notify();
+    }
     if (!this.active) return;
     const a = this.active;
     this.active = null;
@@ -209,7 +227,10 @@ class AtelierSound {
     this.syncBeds();
   }
   private async read(voice: Voice): Promise<Take> {
-    const spec = catalog[voice];
+    const spec: { path: string; fallback?: { path: string } | null } = voice.startsWith('atlas/')
+      ? atlasCatalog[voice as keyof typeof atlasCatalog]
+      : catalog[voice as StudioVoice];
+    if (!spec) throw Error('Unknown local voice');
     let buffer: AudioBuffer | undefined;
     for (const path of [
       ...new Set([spec.path, spec.fallback?.path].filter((v): v is string => !!v)),
@@ -260,6 +281,7 @@ class AtelierSound {
       return;
     let promise = this.cache.get(voice);
     if (!promise) {
+      if (this.cache.size >= 24) this.cache.delete(this.cache.keys().next().value!);
       promise = this.read(voice);
       this.cache.set(voice, promise);
       promise.catch(() => this.cache.delete(voice));
@@ -268,7 +290,56 @@ class AtelierSound {
     try {
       take = await promise;
     } catch (e) {
-      if (ticket === this.seq) throw e;
+      if (ticket === this.seq) {
+        const spec = atlasCatalog[voice as keyof typeof atlasCatalog];
+        if (!spec || !this.ready || !('speechSynthesis' in window)) throw e;
+        const french = window.speechSynthesis
+          .getVoices()
+          .find((v) => v.localService && /^fr(?:-|$)/i.test(v.lang));
+        if (!french) throw e;
+        await new Promise<void>((done, fail) => {
+          const line = new SpeechSynthesisUtterance(spec.text);
+          line.lang = french.lang;
+          line.voice = french;
+          line.rate = 0.92;
+          line.volume = this.lesson.volume * this.lesson.mix.narration;
+          const finish = (bad: boolean) => {
+            if (this.spoken?.line !== line) return;
+            this.spoken = null;
+            clean();
+            fade(this.duck.gain, 1, this.ctx!.currentTime, 0.1);
+            this.notify();
+            bad ? fail(e) : done();
+          };
+          const timer = window.setTimeout(() => {
+            finish(true);
+            window.speechSynthesis.cancel();
+          }, 15000);
+          const clean = () => {
+            clearTimeout(timer);
+            line.onend = line.onstart = line.onerror = null;
+          };
+          this.spoken = {
+            clip: voice,
+            line,
+            started: false,
+            dispose: () => {
+              clean();
+              done();
+            },
+          };
+          line.onstart = () => {
+            if (this.spoken?.line === line) {
+              this.spoken.started = true;
+              fade(this.duck.gain, 0.32, this.ctx!.currentTime, 0.025);
+              this.notify();
+            }
+          };
+          line.onend = () => finish(false);
+          line.onerror = () => finish(true);
+          window.speechSynthesis.speak(line);
+        });
+      }
       return;
     }
     if (ticket !== this.seq || !this.ready) return;

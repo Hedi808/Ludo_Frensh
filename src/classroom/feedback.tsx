@@ -123,6 +123,9 @@ export function useFeedback(
       state.current = s;
       if (
         s.step !== old.step ||
+        s.subject !== old.subject ||
+        s.colorPage !== old.colorPage ||
+        s.book.turn !== old.book.turn ||
         s.activity !== old.activity ||
         s.muted !== old.muted ||
         !s.volume ||
@@ -148,7 +151,10 @@ export function useFeedback(
         if (
           n === 'effort' &&
           (s.paused ||
-            (s.activity === 'paint' && s.stroke && paintFraction(s.stroke, studioTime()) < 1))
+            (s.colorPage === 'chevalet' &&
+              s.activity === 'paint' &&
+              s.stroke &&
+              paintFraction(s.stroke, studioTime()) < 1))
         )
           return;
         if (arrivals.has(n) || n === 'paint') {
@@ -169,7 +175,10 @@ export function useFeedback(
       if (c.kind === 'celebrate') {
         if (
           s.paused ||
-          (s.activity === 'paint' && s.stroke && paintFraction(s.stroke, studioTime()) < 1)
+          (s.colorPage === 'chevalet' &&
+            s.activity === 'paint' &&
+            s.stroke &&
+            paintFraction(s.stroke, studioTime()) < 1)
         )
           return;
         setParty(studioTime());
@@ -241,14 +250,22 @@ const pieces = Array.from(
       '--paper': ['#ef6c59', '#f3bb3e', '#5bae85', '#689ac5'][i % 4],
     }) as CSSProperties,
 );
-export function Celebration({ name, quiet }: { name: BeatName | undefined; quiet: boolean }) {
+export function Celebration({
+  name,
+  quiet,
+  studio,
+}: {
+  name: BeatName | undefined;
+  quiet: boolean;
+  studio: boolean;
+}) {
   const correct = name === 'correct';
   return (
     <div className={`celebration ${correct ? 'little-reward' : ''}`} data-testid="celebration">
       <div className="bravo-ribbon" role="status">
         {correct
           ? 'Bien trouvé !'
-          : name === 'finale'
+          : name === 'finale' && studio
             ? 'Bravo les artistes !'
             : 'Bravo à toute la classe !'}
       </div>

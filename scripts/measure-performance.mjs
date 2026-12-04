@@ -3,7 +3,9 @@ import { chromium } from '@playwright/test';
 import { io } from 'socket.io-client';
 import { writeFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
-const [origin, output] = process.argv.slice(2);
+const [origin, output, pointerMode] = process.argv.slice(2);
+if (pointerMode && !['pad', 'aim'].includes(pointerMode))
+  throw Error('Optional pointer workload: pad | aim');
 if (!origin || !output) throw Error('Usage: node scripts/measure-performance.mjs URL report.json');
 // A throttled/occluded window can submit at ~1 Hz even on a fast GPU. Run both
 // revisions under the same foreground conditions and keep the evidence for
@@ -22,6 +24,7 @@ const report = {
   seconds: 12,
   warmupSeconds: 3,
   repetitions: 2,
+  pointerMode,
   conditions:
     'Headed, DOM focus emulation, screen wake lock, native occlusion disabled, DPR 1. Every sampled buffer and visibility edge checked.',
   samples: [],
@@ -32,6 +35,7 @@ try {
     ['high', 60],
     ['low', 22],
   ]) {
+    if (pointerMode && quality !== 'balanced') continue;
     const ctx = await browser.newContext({
       viewport: { width: 1280, height: 720 },
       deviceScaleFactor: 1,
@@ -72,6 +76,8 @@ try {
       };
     }, quality);
     await p.goto(origin + '/?motionProfile=1');
+    await p.getByRole('button',{name:'Les couleurs',exact:true}).click();
+    await p.getByRole('button',{name:'Chevalet de Ludo',exact:true}).click();
     await p.locator('canvas[data-studio=live]').waitFor();
     await p.bringToFront();
     const load = await p.evaluate(
@@ -96,9 +102,11 @@ try {
       Object.fromEntries(
         (await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]),
       );
-    for (const task of quality === 'balanced'
-      ? ['idle', 'speech', 'paint', 'reward', 'pointer']
-      : ['idle', 'paint']) {
+    for (const task of pointerMode
+      ? ['pointer']
+      : quality === 'balanced'
+        ? ['idle', 'speech', 'paint', 'reward', 'pointer']
+        : ['idle', 'paint']) {
       await p.bringToFront();
       send('jump', { step: task === 'paint' || task === 'speech' ? 3 : 0 });
       if (task === 'paint') {
@@ -112,6 +120,17 @@ try {
         if (task === 'reward') send('celebrate');
         if (task === 'pointer') {
           const a = i++ * 0.11;
+          if (pointerMode) {
+            const point = (t) => ({
+              x: 0.5 + 0.31 * Math.sin(t),
+              y: 0.5 + 0.2 * Math.sin(t * 0.65),
+            });
+            const from = point(a),
+              to = point(a + 0.11);
+            if (pointerMode === 'aim') phone.volatile.emit('pointer:aim', to);
+            else phone.volatile.emit('pointer:move', { x: to.x - from.x, y: to.y - from.y });
+            return;
+          }
           phone.volatile.emit('pointer:move', {
             x: 0.31 * (Math.sin(a + 0.11) - Math.sin(a)),
             y: 0.003 * Math.cos(a),
@@ -121,7 +140,9 @@ try {
       action();
       const id = setInterval(
         action,
-        { idle: 5000, speech: 900, paint: 2050, reward: 1800, pointer: 40 }[task],
+        { idle: 5000, speech: 900, paint: 2050, reward: 1800, pointer: pointerMode ? 34 : 40 }[
+          task
+        ],
       );
       try {
         await wait(3000);

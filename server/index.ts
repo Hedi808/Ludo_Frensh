@@ -1,6 +1,7 @@
 import express from 'express';
 import { createServer } from 'node:http';
-import { existsSync } from 'node:fs';
+import { createServer as createSecureServer } from 'node:https';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { attachRealtime, phoneOrigin } from './realtime.ts';
 
@@ -10,8 +11,17 @@ const port = Number(portIndex >= 0 ? args[portIndex + 1] : process.env.PORT || 5
 const dev = args.includes('--dev');
 const app = express();
 app.disable('x-powered-by');
-const http = createServer(app);
-attachRealtime(http);
+const { LF_TLS_CERT: cert, LF_TLS_KEY: key } = process.env;
+if (Boolean(cert) !== Boolean(key))
+  throw new Error('Set both LF_TLS_CERT and LF_TLS_KEY for HTTPS.');
+if (cert && process.env.PUBLIC_ORIGIN && new URL(process.env.PUBLIC_ORIGIN).protocol !== 'https:')
+  throw new Error('Use an https:// PUBLIC_ORIGIN for the TLS listener.');
+const http =
+  cert && key
+    ? createSecureServer({ cert: readFileSync(cert), key: readFileSync(key) }, app)
+    : createServer(app);
+const localOrigin = `${cert ? 'https' : 'http'}://localhost:${port}`;
+attachRealtime(http, process.env.LF_MOTION_REVIEW === '1');
 app.get('/healthz', (_req, res) => res.json({ ok: true }));
 if (dev) {
   const { createServer: createVite } = await import('vite');
@@ -27,6 +37,6 @@ if (dev) {
 }
 http.listen(port, '0.0.0.0', () => {
   console.log(
-    `LudoFrench classroom: http://localhost:${port}/\nPhone on the same Wi-Fi: ${phoneOrigin(`http://localhost:${port}`)}/teacher`,
+    `LudoFrench classroom: ${localOrigin}/\nPhone on the same Wi-Fi: ${phoneOrigin(localOrigin)}/teacher`,
   );
 });

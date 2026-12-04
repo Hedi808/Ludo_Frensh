@@ -152,8 +152,13 @@ export function useRoom(role: Role) {
     setStatus('idle');
     history.replaceState(null, '', '/teacher');
   }, [role]);
-  const send = useCallback((command: Command) => {
-    if (socket.connected && joined.current) socket.emit('command', command);
+  const send = useCallback((command: Command, ack?: (accepted: boolean) => void) => {
+    if (!socket.connected || !joined.current) {
+      ack?.(false);
+      return;
+    }
+    if (ack) socket.emit('command', command, ack);
+    else socket.emit('command', command);
   }, []);
   return { view, status, error, join, leave, send, ready: status === 'ready' };
 }

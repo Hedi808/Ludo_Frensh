@@ -1,0 +1,41 @@
+{
+  "chrome": "158.0.8127.37",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7088)",
+  "viewport": "1280x720, deviceScaleFactor 2",
+  "samples": [
+    {
+      "mode": "low",
+      "elapsedMs": 2161,
+      "frames": 246,
+      "p95FrameIntervalMs": 16.5,
+      "maxFrameIntervalMs": 16.700000000000273,
+      "longTasks": [],
+      "domMutationsDuringMoves": 0,
+      "inkBuffer": [
+        652,
+        428
+      ],
+      "studioModelRequested": false,
+      "moves": 240,
+      "inkPacketsDuringMoves": 0,
+      "inkPacketsAfterLift": 1
+    },
+    {
+      "mode": "balanced",
+      "elapsedMs": 2035,
+      "frames": 241,
+      "p95FrameIntervalMs": 8.5,
+      "maxFrameIntervalMs": 16.700000000000273,
+      "longTasks": [],
+      "domMutationsDuringMoves": 0,
+      "inkBuffer": [
+        1303,
+        855
+      ],
+      "studioModelRequested": false,
+      "moves": 240,
+      "inkPacketsDuringMoves": 0,
+      "inkPacketsAfterLift": 1
+    }
+  ]
+}

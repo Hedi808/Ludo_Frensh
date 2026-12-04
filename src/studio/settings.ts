@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 export const QUALITIES = ['high', 'balanced', 'low', 'illustrated'] as const;
 export type Quality = (typeof QUALITIES)[number];
 export const QUALITY_NAMES: Record<Quality, string> = {
@@ -7,33 +7,53 @@ export const QUALITY_NAMES: Record<Quality, string> = {
   low: 'Légère',
   illustrated: 'Illustrée',
 };
-export function useGraphics() {
-  const [quality, setQ] = useState<Quality>(() => {
+export function useGraphics(studio = true) {
+  const [state, set] = useState(() => {
+    let quality: Quality = 'balanced';
     try {
       const q = localStorage.getItem('lf:graphics:v2');
-      if (QUALITIES.includes(q as Quality)) return q as Quality;
+      if (QUALITIES.includes(q as Quality)) quality = q as Quality;
     } catch {
       /* private browser */
     }
-    return 'balanced';
+    return { quality, epoch: 0, running: false, failure: '' };
   });
-  const [failure, setFailure] = useState('');
-  const [epoch, setEpoch] = useState(0);
+  const { quality, epoch, running, failure } = state;
+  useLayoutEffect(() => {
+    if (!studio) set((s) => ({ ...s, epoch: s.epoch + 1, running: false, failure: '' }));
+  }, [studio]);
   const select = (q: Quality) => {
-    setFailure('');
-    setQ(q);
-    setEpoch((e) => e + 1);
+    set((s) =>
+      s.quality === q && !s.failure
+        ? s
+        : { quality: q, epoch: s.epoch + 1, running: false, failure: '' },
+    );
     try {
       localStorage.setItem('lf:graphics:v2', q);
     } catch {
       /* optional persistence */
     }
   };
+  // A retiring canvas must not mark a newer selection ready (or failed).
+  const liveReady = useCallback(
+    () => set((s) => (s.epoch === epoch && !s.failure && !s.running ? { ...s, running: true } : s)),
+    [epoch],
+  );
+  const setFailure = useCallback(
+    (message: string) =>
+      set((s) =>
+        s.epoch === epoch && !s.failure ? { ...s, running: false, failure: message } : s,
+      ),
+    [epoch],
+  );
   return {
     quality,
     select,
     failure,
     setFailure,
+    liveReady,
+    active: running ? quality : ('illustrated' as const),
+    loading: quality !== 'illustrated' && !running && !failure,
     epoch,
     effective: failure ? ('illustrated' as const) : quality,
   };

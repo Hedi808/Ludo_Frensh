@@ -1,5 +1,5 @@
 // @refresh reset
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -22,6 +22,7 @@ import {
   Volume2,
   VolumeX,
   WifiOff,
+  House,
 } from 'lucide-react';
 import {
   CHAPTERS,
@@ -41,6 +42,9 @@ import { Brand, Confirm } from '../ui/Primitives';
 import { useRoom } from '../lib/room';
 import { JoinClass } from './Join';
 import { Touchpad } from './Touchpad';
+import { BookGuide } from './BookGuide';
+import { subjects } from '../../shared/subjects';
+const MotionPanel = lazy(() => import('./MotionPanel').then((m) => ({ default: m.MotionPanel })));
 import { PaintTools } from './PaintTools';
 import { SoundDesk } from './SoundDesk';
 import './teacher.css';
@@ -98,7 +102,20 @@ function LessonCue({ lesson: s }: { lesson: Lesson }) {
 }
 export default function Teacher() {
   const room = useRoom('teacher');
-  const [tab, setTab] = useState<'lesson' | 'pad'>('lesson');
+  const [tab, setTab] = useState<'lesson' | 'pad' | 'motion'>(() => {
+    try {
+      return sessionStorage.getItem('lf:teacher-tab') === 'lesson' ? 'lesson' : 'pad';
+    } catch {
+      return 'pad';
+    }
+  });
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('lf:teacher-tab', tab === 'lesson' ? 'lesson' : 'pad');
+    } catch {
+      /* optional */
+    }
+  }, [tab]);
   const [confirm, setConfirm] = useState<'restart' | 'activity' | 'leave' | null>(null);
   const [ack, setAck] = useState('');
   useEffect(() => {
@@ -110,7 +127,14 @@ export default function Teacher() {
     return () => clearTimeout(t);
   }, [ack]);
   const view = room.view;
+  useEffect(() => {
+    if (view && !view.motionReview && tab === 'motion') setTab('pad');
+  }, [view, tab]);
   const s = view?.lesson;
+  const studio = s?.subject === 'couleurs' && s.colorPage === 'chevalet',
+    home = s?.subject === 'accueil';
+  const ending = studio ? s?.step === LAST_STEP : s?.book.phase === 'finish';
+  const creative = s?.subject === 'couleurs' && s.colorPage === 'cahier';
   const live = room.ready && !!view?.screenOnline;
   const silent = s?.muted || s?.volume === 0;
   const send = (command: Command) => {
@@ -148,7 +172,7 @@ export default function Teacher() {
               <div className="class-code-small">
                 Classe {view.code.slice(0, 3)} {view.code.slice(3)}
               </div>
-              <h1>Les couleurs</h1>
+              <h1>{s.subject === 'accueil' ? 'Le monde de Ludo' : subjects[s.subject].title}</h1>
             </div>
             <button
               className="icon-btn"
@@ -173,18 +197,39 @@ export default function Teacher() {
             <button aria-pressed={tab === 'pad'} onClick={() => setTab('pad')}>
               <Hand /> Pavé tactile
             </button>
+            {view.motionReview && (
+              <button aria-pressed={tab === 'motion'} onClick={() => setTab('motion')}>
+                <Crosshair /> Mouvement
+              </button>
+            )}
           </div>
           {tab === 'pad' ? (
             <Touchpad
+              drawing={creative ? s.desk.tool : undefined}
               enabled={live}
               spotlight={s.spotlight}
               toggle={() => send({ type: 'spotlight' })}
             />
+          ) : tab === 'motion' && view.motionReview ? (
+            <Suspense fallback={<p role="status">Ouverture du capteur…</p>}>
+              <MotionPanel
+                live={live}
+                spotlight={s.spotlight}
+                toggle={() => send({ type: 'spotlight' })}
+                toPad={() => setTab('pad')}
+              />
+            </Suspense>
           ) : (
             <>
-              <LessonCue lesson={s} />
-              <PaintTools s={s} live={live} send={send} />
-              {isGame(s.step) && s.activity === 'guide' && (
+              {studio ? (
+                <>
+                  <LessonCue lesson={s} />
+                  <PaintTools s={s} live={live} send={send} />
+                </>
+              ) : (
+                <BookGuide s={s} send={send} live={live} />
+              )}
+              {studio && isGame(s.step) && s.activity === 'guide' && (
                 <section className="remote-answers">
                   <h3>Réponse de la classe</h3>
                   <div>
@@ -224,27 +269,32 @@ export default function Teacher() {
                   >
                     <Volume2 /> Prononcer
                   </button>
-                  <button
-                    className="tool-button"
-                    disabled={
-                      !live || !isGame(s.step) || s.activity !== 'guide' || s.outcome === 'correct'
-                    }
-                    onClick={() =>
-                      send({ type: s.outcome === 'revealed' ? 'hideAnswer' : 'reveal' })
-                    }
-                  >
-                    {s.outcome === 'revealed' ? (
-                      <>
-                        <EyeOff />
-                        Masquer la réponse
-                      </>
-                    ) : (
-                      <>
-                        <Eye />
-                        Révéler la réponse
-                      </>
-                    )}
-                  </button>
+                  {studio && (
+                    <button
+                      className="tool-button"
+                      disabled={
+                        !live ||
+                        !isGame(s.step) ||
+                        s.activity !== 'guide' ||
+                        s.outcome === 'correct'
+                      }
+                      onClick={() =>
+                        send({ type: s.outcome === 'revealed' ? 'hideAnswer' : 'reveal' })
+                      }
+                    >
+                      {s.outcome === 'revealed' ? (
+                        <>
+                          <EyeOff />
+                          Masquer la réponse
+                        </>
+                      ) : (
+                        <>
+                          <Eye />
+                          Révéler la réponse
+                        </>
+                      )}
+                    </button>
+                  )}
                   <button
                     className="tool-button"
                     disabled={!live}
@@ -287,74 +337,87 @@ export default function Teacher() {
                   Arrêter le son
                 </button>
               </div>
-              <section className="remote-audio">
-                <h3>
-                  <SlidersHorizontal /> Son de la classe{' '}
-                  {live && view.speaking && (
-                    <small className="reading-indicator" role="status">
-                      Ludo parle
-                    </small>
-                  )}
-                </h3>
-                <div className="volume-row">
-                  <button
-                    className="icon-btn"
-                    disabled={!live}
-                    aria-pressed={silent}
-                    aria-label={silent ? 'Rétablir le son' : 'Couper le son'}
-                    onClick={() => send({ type: 'mute' })}
-                  >
-                    {silent ? <VolumeX /> : <Volume2 />}
-                  </button>
-                  <input
-                    aria-label="Volume de la classe"
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="5"
-                    value={Math.round(s.volume * 100)}
-                    disabled={!live}
-                    onChange={(e) => send({ type: 'volume', value: Number(e.target.value) / 100 })}
-                  />
-                  <span>{silent ? 'Muet' : `${Math.round(s.volume * 100)} %`}</span>
-                </div>
-              </section>
+            </>
+          )}
+          <section className="remote-audio">
+            <h3>
+              <SlidersHorizontal /> Son de la classe{' '}
+              {live && view.speaking && (
+                <small className="reading-indicator" role="status">
+                  Ludo parle
+                </small>
+              )}
+            </h3>
+            <div className="volume-row">
+              <button
+                className="icon-btn"
+                disabled={!live}
+                aria-pressed={silent}
+                aria-label={silent ? 'Rétablir le son' : 'Couper le son'}
+                onClick={() => send({ type: 'mute' })}
+              >
+                {silent ? <VolumeX /> : <Volume2 />}
+              </button>
+              <input
+                aria-label="Volume de la classe"
+                type="range"
+                min="0"
+                max="100"
+                step="5"
+                value={Math.round(s.volume * 100)}
+                disabled={!live}
+                onChange={(e) => send({ type: 'volume', value: Number(e.target.value) / 100 })}
+              />
+              <span>{silent ? 'Muet' : `${Math.round(s.volume * 100)} %`}</span>
+            </div>
+          </section>
+          {tab === 'lesson' && (
+            <>
               <SoundDesk s={s} live={live} send={send} />
               <div className="remote-resets">
-                <button disabled={!live} onClick={() => setConfirm('activity')}>
-                  <CircleHelp /> Recommencer le jeu
-                </button>
-                <button disabled={!live} onClick={() => setConfirm('restart')}>
+                {studio && (
+                  <button disabled={!live} onClick={() => setConfirm('activity')}>
+                    <CircleHelp /> Recommencer le jeu
+                  </button>
+                )}
+                <button disabled={!live || home} onClick={() => setConfirm('restart')}>
                   <RotateCcw /> Recommencer la leçon
                 </button>
               </div>
             </>
           )}
+          {!home && (
+            <button className="back-guide" disabled={!live} onClick={() => send({ type: 'home' })}>
+              <House /> Retour à l’accueil
+            </button>
+          )}
           <p className="remote-footnote">
             <Smartphone size={14} /> Télécommande de l’enseignant
           </p>
-          <div className="thumb-dock">
-            <div className="remote-navigation">
-              <button
-                className="btn quiet"
-                disabled={!live || s.step === 0}
-                onClick={() => send({ type: 'previous' })}
-              >
-                <ArrowLeft />
-                Précédent
-              </button>
-              <button
-                className="btn primary"
-                disabled={!live}
-                onClick={() =>
-                  s.step === LAST_STEP ? setConfirm('restart') : send({ type: 'next' })
-                }
-              >
-                {s.step === LAST_STEP ? 'Recommencer' : 'Suivant'}
-                <ArrowRight />
-              </button>
+          {tab !== 'motion' && (
+            <div className="thumb-dock">
+              <div className="remote-navigation">
+                <button
+                  className="btn quiet"
+                  disabled={
+                    !live || home || creative || (studio ? s.step === 0 : s.book.phase === 'intro')
+                  }
+                  onClick={() => send({ type: 'previous' })}
+                >
+                  <ArrowLeft />
+                  Précédent
+                </button>
+                <button
+                  className="btn primary"
+                  disabled={!live || home || creative}
+                  onClick={() => (ending ? setConfirm('restart') : send({ type: 'next' }))}
+                >
+                  {ending ? 'Recommencer' : 'Suivant'}
+                  <ArrowRight />
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </main>
       )}
       {ack && (
@@ -383,7 +446,7 @@ export default function Teacher() {
           onConfirm={() => {
             if (confirm === 'leave') {
               room.leave();
-              setTab('lesson');
+              setTab('pad');
             } else send({ type: confirm === 'restart' ? 'restart' : 'restartActivity' });
           }}
         />

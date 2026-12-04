@@ -1,4 +1,16 @@
 import { initialMix, isBus, type Mix, type Bus, type Beat } from './studioMix.ts';
+import { isSubject, type Place, type Subject } from './subjects.ts';
+import { pigments } from './pigments.ts';
+import { newDesk, isDeskCommand, type Desk, type DeskCommand } from './paper.ts';
+import {
+  newBook,
+  bookTransition,
+  bookVoice,
+  drills,
+  type BookCommand,
+  type BookState,
+  type AtlasVoice,
+} from './book.ts';
 export const COLORS = ['rouge', 'bleu', 'jaune', 'vert'] as const;
 export type Color = (typeof COLORS)[number];
 export const WORDS: Record<Color, { example: string; prompt: string }> = {
@@ -58,6 +70,10 @@ export const SHAPES: Record<Color, string> = {
   vert: 'la feuille',
 };
 export interface Lesson {
+  colorPage: 'nuancier' | 'chevalet' | 'cahier';
+  desk: Desk;
+  subject: Place;
+  book: BookState;
   step: number;
   outcome: Outcome;
   choice: Color | null;
@@ -72,12 +88,18 @@ export interface Lesson {
   calm: boolean;
   musicOn: boolean;
 }
-export type Voice = Color | `find-${Color}` | 'intro' | 'bravo' | 'again' | 'yes';
+export type StudioVoice = Color | `find-${Color}` | 'intro' | 'bravo' | 'again' | 'yes';
+export type Voice = StudioVoice | AtlasVoice;
 export type Cue =
   | { kind: 'voice'; clip: Voice }
   | { kind: 'celebrate' | 'chime' | 'paint' | 'stop' }
   | { kind: 'beat'; beat: Beat };
 export type Command =
+  | DeskCommand
+  | { type: 'colorPage'; page: Lesson['colorPage'] }
+  | BookCommand
+  | { type: 'openSubject'; subject: Subject }
+  | { type: 'home' }
   | {
       type:
         | 'next'
@@ -104,7 +126,11 @@ export type Command =
   | { type: 'mix'; bus: Bus; value: number }
   | { type: 'calm' | 'music'; value: boolean }
   | { type: 'swatch'; color: Color };
-export const initialLesson = (): Lesson => ({
+export const initialLesson = (subject: Place = 'accueil'): Lesson => ({
+  colorPage: 'nuancier',
+  desk: newDesk(),
+  subject,
+  book: newBook(),
   step: 0,
   outcome: 'waiting',
   choice: null,
@@ -141,6 +167,130 @@ export const promptOf = (s: number) =>
 export function applyCommand(s: Lesson, c: Command, now = 0): { state: Lesson; cues: Cue[] } {
   let state = s;
   const cues: Cue[] = [];
+  if (c.type === 'openSubject' || c.type === 'home') {
+    const home = c.type === 'home';
+    if (home ? s.subject === 'accueil' : s.subject !== 'accueil' || !isSubject(c.subject))
+      return { state, cues };
+    const subject = home ? 'accueil' : c.subject;
+    state = {
+      ...initialLesson(subject),
+      desk: s.desk,
+      book: {
+        ...newBook(now, s.book.turn + 1),
+        phase: subject === 'couleurs' ? 'discover' : 'intro',
+      },
+      volume: s.volume,
+      muted: s.muted,
+      mix: s.mix,
+      calm: s.calm,
+      musicOn: s.musicOn,
+      paused: s.paused,
+    };
+    if (subject !== 'accueil') cues.push({ kind: 'voice', clip: bookVoice(subject, state.book) });
+    return { state, cues };
+  }
+  if (c.type === 'colorPage') {
+    if (s.subject !== 'couleurs' || c.page === s.colorPage) return { state, cues };
+    state = {
+      ...s,
+      colorPage: c.page,
+      spotlight: false,
+      book: { ...s.book, turn: s.book.turn + 1 },
+    };
+    // Switching activities restores the existing page. Only a teaching
+    // action (a new selection, a turn or explicit replay) announces its word.
+    return { state, cues };
+  }
+  if (
+    c.type === 'inkColor' ||
+    c.type === 'inkSize' ||
+    c.type === 'inkTool' ||
+    c.type === 'inkTemplate'
+  ) {
+    if (s.subject === 'couleurs' && s.colorPage === 'cahier' && isDeskCommand(c)) {
+      const patch =
+        c.type === 'inkColor'
+          ? { color: c.color }
+          : c.type === 'inkSize'
+            ? { size: c.size }
+            : c.type === 'inkTool'
+              ? { tool: c.tool }
+              : { template: c.template };
+      state = { ...s, desk: { ...s.desk, ...patch } };
+    }
+    return { state, cues };
+  }
+  if (
+    (s.subject !== 'couleurs' || s.colorPage !== 'chevalet') &&
+    ![
+      'mix',
+      'calm',
+      'music',
+      'skip',
+      'pause',
+      'stopSound',
+      'spotlight',
+      'mute',
+      'volume',
+      'celebrate',
+    ].includes(c.type)
+  ) {
+    if (s.subject === 'couleurs' && s.colorPage === 'cahier') {
+      if (c.type === 'restart')
+        state = {
+          ...s,
+          colorPage: 'nuancier',
+          book: { ...newBook(now, s.book.turn + 1), phase: 'discover' },
+        };
+      if (c.type === 'restart' || c.type === 'pronounce')
+        cues.push({
+          kind: 'voice',
+          clip: bookVoice(
+            'couleurs',
+            c.type === 'restart'
+              ? state.book
+              : {
+                  ...s.book,
+                  phase: 'discover',
+                  index: pigments.findIndex((p) => p.id === s.desk.color),
+                },
+          ),
+        });
+      return { state, cues };
+    }
+    if (c.type === 'pronounce')
+      cues.push({
+        kind: 'voice',
+        clip: s.subject === 'accueil' ? 'atlas/accueil' : bookVoice(s.subject, s.book),
+      });
+    else if (
+      s.subject !== 'accueil' &&
+      (c.type === 'next' ||
+        c.type === 'previous' ||
+        c.type === 'restart' ||
+        c.type === 'bookPick' ||
+        c.type === 'bookMode' ||
+        c.type === 'bookRandom')
+    ) {
+      const action: BookCommand | { type: 'next' | 'previous' | 'restart' } =
+        c.type === 'bookPick' || c.type === 'bookMode' || c.type === 'bookRandom'
+          ? c
+          : { type: c.type };
+      const book = bookTransition(s.subject, s.book, action, now);
+      if (book !== s.book) {
+        state = { ...s, book };
+        if (book.phase === 'finish')
+          cues.push({ kind: 'celebrate' }, { kind: 'voice', clip: bookVoice(s.subject, book) });
+        else if (book.phase === 'practice' && c.type === 'bookPick') {
+          if (book.result === 'retry') cues.push({ kind: 'voice', clip: 'again' });
+          else if (book.result === 'correct')
+            cues.push({ kind: 'chime' }, { kind: 'voice', clip: 'yes' });
+          else cues.push({ kind: 'voice', clip: bookVoice(s.subject, book) });
+        } else cues.push({ kind: 'voice', clip: bookVoice(s.subject, book) });
+      }
+    }
+    return { state, cues };
+  }
   const go = (n: number, force = false) => {
     const step = Math.max(0, Math.min(LAST_STEP, n));
     if (step === s.step && !force && s.activity === 'guide') return;
@@ -277,6 +427,28 @@ export function applyCommand(s: Lesson, c: Command, now = 0): { state: Lesson; c
 export function isCommand(v: unknown): v is Command {
   if (!v || typeof v !== 'object' || !('type' in v) || typeof v.type !== 'string') return false;
   if (v.type === 'swatch') return 'color' in v && isColor(v.color);
+  if (v.type.startsWith('ink')) return isDeskCommand(v);
+  if (v.type === 'colorPage')
+    return (
+      'page' in v &&
+      typeof v.page === 'string' &&
+      ['nuancier', 'chevalet', 'cahier'].includes(v.page)
+    );
+  if (v.type === 'openSubject') return 'subject' in v && isSubject(v.subject);
+  if (v.type === 'bookMode')
+    return 'mode' in v && ['discover', 'finish', ...drills].some((m) => m === v.mode);
+  if (v.type === 'bookPick')
+    return (
+      'subject' in v &&
+      isSubject(v.subject) &&
+      'turn' in v &&
+      Number.isSafeInteger(v.turn) &&
+      Number(v.turn) >= 0 &&
+      'item' in v &&
+      Number.isInteger(v.item) &&
+      Number(v.item) >= 0 &&
+      Number(v.item) < 26
+    );
   if (v.type === 'mix')
     return (
       'bus' in v &&
@@ -295,6 +467,8 @@ export function isCommand(v: unknown): v is Command {
   if (v.type === 'volume')
     return 'value' in v && typeof v.value === 'number' && Number.isFinite(v.value);
   return [
+    'home',
+    'bookRandom',
     'next',
     'previous',
     'pronounce',

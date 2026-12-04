@@ -1,15 +1,14 @@
 // @refresh reset
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, useRef } from 'react';
 import {
   AudioLines,
-  Maximize,
-  Minimize,
   Settings2,
   QrCode,
   Smartphone,
   Volume2,
   VolumeX,
   WifiOff,
+  House,
 } from 'lucide-react';
 import { initialLesson } from '../../shared/lesson';
 import { useRoom } from '../lib/room';
@@ -18,10 +17,19 @@ import { Stage } from './Stage';
 import { LessonPath } from './Path';
 import { useFeedback, Celebration } from './feedback';
 import { ClassroomPointer } from './Pointer';
-import { usePresentation } from './usePresentation';
+import { useClassPresentation, FullscreenButton } from './ClassroomShell';
+import type { PaperPort } from '../coloring/PaperSurface';
+const ColoringStudio = lazy(() =>
+  import('../coloring/ColoringStudio').then((m) => ({ default: m.ColoringStudio })),
+);
 import { useGraphics, useReducedMotion } from '../studio/settings';
 import { StudioSettings } from './StudioSettings';
+import { subjects } from '../../shared/subjects';
+import { Accueil } from '../universe/Accueil';
+import { BookStage } from '../universe/BookStage';
 import './classroom.css';
+import '../universe/atlas.css';
+import '../coloring/coloring.css';
 const Pairing = lazy(() => import('./Pairing').then((m) => ({ default: m.Pairing })));
 const initial = initialLesson();
 const center = { x: 0.5, y: 0.5 };
@@ -31,14 +39,19 @@ export default function Classroom() {
   const [pair, setPair] = useState(false);
   const [reset, setReset] = useState(false);
   const [settings, setSettings] = useState(false);
-  const graphics = useGraphics(),
+  const studio = s.subject === 'couleurs' && s.colorPage === 'chevalet';
+  const creative = s.subject === 'couleurs' && s.colorPage === 'cahier';
+  const port = useRef<PaperPort | null>(null);
+  const graphics = useGraphics(studio),
     reduced = useReducedMotion();
-  const presentation = usePresentation();
+  const presentation = useClassPresentation();
   const fx = useFeedback(s, room.ready, room.view?.code, reduced);
   const close = useCallback(() => setPair(false), []);
   const { send } = room;
   useEffect(() => {
-    document.title = 'LudoFrench — Les couleurs';
+    document.title = `LudoFrench — ${s.subject === 'accueil' ? 'Le monde de Ludo' : subjects[s.subject].title}`;
+  }, [s.subject]);
+  useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (
         e.repeat ||
@@ -74,11 +87,26 @@ export default function Classroom() {
       data-calm={s.calm}
       data-quiet={s.calm || reduced}
       data-speaking={fx.say || ''}
+      data-place={s.subject}
+      data-color-page={s.subject === 'couleurs' ? s.colorPage : undefined}
+      data-paused={s.paused}
     >
       <header className="topbar">
         <div className="topbar-inner page-width">
           <div className="brand-cluster">
             <Brand />
+            {s.subject !== 'accueil' && (
+              <button
+                className="atlas-home-key"
+                data-remote
+                disabled={!room.ready}
+                aria-label="Retour à l’accueil"
+                onClick={() => send({ type: 'home' })}
+              >
+                <House />
+                <span>Retour à l’accueil</span>
+              </button>
+            )}
           </div>
           <div className="header-tools">
             <button
@@ -109,37 +137,73 @@ export default function Classroom() {
             >
               {silent ? <VolumeX /> : <Volume2 />}
             </button>
-            <button
-              className="icon-btn fullscreen-btn"
-              aria-label={presentation.label}
-              aria-pressed={presentation.mode !== 'window'}
-              title={`${presentation.label} · Clic sur l’ordinateur de classe`}
-              onClick={(event) => void presentation.toggle(event.nativeEvent.isTrusted)}
-            >
-              {presentation.mode !== 'window' ? <Minimize /> : <Maximize />}
-            </button>
+            <FullscreenButton />
           </div>
         </div>
       </header>
-      <Stage
-        lesson={s}
-        say={fx.say}
-        send={send}
-        ready={room.ready}
-        restart={() => setReset(true)}
-        party={fx.party}
-        beat={fx.beat}
-        graphics={graphics}
-        reduced={reduced}
-      />
-      <LessonPath step={s.step} send={send} ready={room.ready} />
+      {s.subject === 'accueil' ? (
+        <Accueil
+          send={send}
+          ready={room.ready}
+          speaking={!!fx.say}
+          quiet={reduced || s.calm || s.paused || graphics.quality === 'low'}
+        />
+      ) : creative ? (
+        <Suspense
+          fallback={
+            <p className="shell-loading" role="status">
+              Ouverture du cahier…
+            </p>
+          }
+        >
+          <ColoringStudio
+            s={s}
+            send={send}
+            ready={room.ready}
+            blocked={pair || settings || reset}
+            low={graphics.quality === 'low'}
+            port={port}
+            party={fx.party}
+          />
+        </Suspense>
+      ) : !studio ? (
+        <BookStage
+          id={s.subject}
+          s={s}
+          send={send}
+          ready={room.ready}
+          say={fx.say}
+          party={fx.party}
+        />
+      ) : (
+        <>
+          <Stage
+            lesson={s}
+            say={fx.say}
+            send={send}
+            ready={room.ready}
+            restart={() => setReset(true)}
+            party={fx.party}
+            beat={fx.beat}
+            graphics={graphics}
+            reduced={reduced}
+          />
+          <LessonPath step={s.step} send={send} ready={room.ready} />
+        </>
+      )}
       <ClassroomPointer
+        paper={port}
         enabled={!!paired}
         spotlight={s.spotlight}
         start={room.view?.pointer || center}
       />
       {fx.party > 0 && (
-        <Celebration key={fx.party} name={fx.beat?.name} quiet={s.calm || reduced} />
+        <Celebration
+          key={fx.party}
+          name={fx.beat?.name}
+          quiet={s.calm || reduced}
+          studio={studio}
+        />
       )}
       {fx.locked && (
         <button className="sound-unlock btn primary" onClick={() => void fx.unlock()}>

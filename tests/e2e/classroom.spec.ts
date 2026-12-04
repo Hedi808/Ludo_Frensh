@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import jsQR from 'jsqr';
 import { observe } from './console';
+import {openColors} from './studioDevices';
 
 const evidence = join(tmpdir(), 'opencode', 'ludofrench-qa');
 async function capture(p: Page, name: string) {
@@ -19,7 +20,7 @@ async function setup(
 ) {
   const errors: string[] = [];
   observe(screen, errors);
-  await screen.goto('/');
+  await openColors(screen);
   await expect(screen).toHaveTitle('LudoFrench — Les couleurs');
   const pair = screen.getByRole('button', { name: 'Connecter le téléphone', exact: true });
   await expect(pair).toBeEnabled();
@@ -71,6 +72,7 @@ async function setup(
   await expect(phone.getByText('Connecté', { exact: true })).toBeVisible();
   await expect(screen.getByRole('button', { name: 'Téléphone connecté' })).toBeVisible();
   await expect(screen.getByRole('dialog')).toHaveCount(0);
+  await phone.getByRole('button',{name:'Leçon',exact:true}).click();
   return { context, phone, code, url, errors };
 }
 
@@ -152,6 +154,7 @@ test('decoded QR → real phone remote → four words → retry, success, reveal
       next.click(),
     ]);
     await expect(page.getByTestId('stage')).toHaveAttribute('data-step', '9');
+    await expect(page.getByTestId('celebration')).toHaveText('Bravo les artistes !');
     await phone.getByRole('button', { name: 'Recommencer le jeu', exact: true }).click();
     await phone
       .getByRole('dialog')
@@ -289,7 +292,7 @@ test('projector frame, local controls, fullscreen, mobile layout and reduced mot
 }) => {
   const errors: string[] = [];
   observe(page, errors);
-  await page.goto('/');
+  await openColors(page);
   await expect(page.getByRole('button', { name: 'Commencer', exact: true })).toBeEnabled();
   const sizes = [
     [1440, 900],
@@ -321,7 +324,7 @@ test('projector frame, local controls, fullscreen, mobile layout and reduced mot
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.getByRole('button', { name: 'Plein écran', exact: true }).click();
   await expect
-    .poll(() => page.evaluate(() => document.fullscreenElement === document.documentElement))
+    .poll(() => page.evaluate(() => document.fullscreenElement === document.getElementById('root')))
     .toBe(true);
   await expect(page.getByRole('button', { name: 'Quitter le plein écran' })).toBeVisible();
   await page.getByRole('button', { name: 'Quitter le plein écran' }).click();

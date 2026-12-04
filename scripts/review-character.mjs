@@ -52,6 +52,8 @@ try {
     p.screenshot({ path: join(out, name + '.webp'), type: 'webp', quality: 86, scale: 'css' });
   const b = (page, n) => page.getByRole('button', { name: n, exact: true });
   await p.goto(origin);
+  await b(p,'Les couleurs').click();
+  await b(p,'Chevalet de Ludo').click();
   await p.locator('canvas[data-studio=live]').waitFor();
   await p.evaluate(() => document.fonts.ready);
   await shot('welcome');
@@ -66,6 +68,7 @@ try {
   await ph.getByRole('textbox').fill(code);
   await ph.getByRole('button', { name: /Rejoindre/ }).click();
   await ph.getByText('Connecté', { exact: true }).waitFor();
+  await b(ph,'Leçon').click();
   await p.bringToFront();
   await b(p, 'Écouter Ludo').click();
   await p.waitForFunction(() => +document.querySelector('canvas').dataset.jaw >= 45);

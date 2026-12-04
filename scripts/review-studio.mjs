@@ -40,6 +40,8 @@ const windowInfo = async () => ({
 });
 try {
   await page.goto(origin);
+  await page.getByRole('button',{name:'Les couleurs',exact:true}).click();
+  await page.getByRole('button',{name:'Chevalet de Ludo',exact:true}).click();
   await page.locator('canvas[data-studio="live"]').waitFor({ timeout: 30000 });
   await page.evaluate(() => document.fonts.ready);
   const before = await windowInfo();

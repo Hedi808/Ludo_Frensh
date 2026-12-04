@@ -5,6 +5,15 @@ export function beatFor(s: Lesson, c: Command, n: Lesson): BeatName | null {
   if (c.type === 'skip') return 'skip';
   if (c.type === 'celebrate') return n.paused ? null : 'effort';
   if (s === n) return null;
+  if (s.subject !== n.subject) return 'welcome';
+  if (s.colorPage !== n.colorPage) return 'welcome';
+  if ((n.subject !== 'couleurs' || n.colorPage === 'nuancier') && s.book !== n.book) {
+    if (n.book.phase === 'finish') return 'finale';
+    if (n.book.phase === 'intro') return 'welcome';
+    if (n.book.phase === 'practice')
+      return n.book.result === 'correct' ? 'correct' : n.book.result === 'retry' ? 'retry' : 'ask';
+    return 'word';
+  }
   if (c.type === 'swatch')
     return n.activity === 'paint'
       ? 'dip'

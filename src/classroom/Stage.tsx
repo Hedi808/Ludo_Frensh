@@ -22,6 +22,8 @@ import {
 } from '../../shared/lesson';
 import { Underline } from '../ui/Primitives';
 import { StudioSurface } from '../studio/StudioSurface';
+import { PlateLabel } from '../studio/PlateLabel';
+import { controlId } from '../studio/input';
 import type { Graphics } from '../studio/settings';
 import { PaintPalette } from './Palette';
 import type { Beat } from '../../shared/studioMix';
@@ -145,7 +147,6 @@ export function Stage({
         }
       >
         <StudioSurface
-          key={graphics.epoch}
           s={s}
           say={say}
           party={party}
@@ -153,7 +154,6 @@ export function Stage({
           g={graphics}
           reduced={reduced || s.calm}
           ready={ready}
-          send={send}
         />
         <div className="beam-grains" aria-hidden="true">
           <i />
@@ -356,17 +356,22 @@ export function Stage({
           </div>
         </div>
         {demo && (
-          <button
-            data-remote
-            className="canvas-key"
-            disabled={!ready || !s.pigment || s.paused}
-            aria-label="Appliquer la peinture sur la toile"
-            onClick={() => send({ type: 'applyPaint' })}
-          >
-            <Brush /> La toile
-          </button>
+          <>
+            <button
+              data-remote
+              id={controlId('canvas')}
+              className="canvas-key"
+              disabled={!ready || !s.pigment || s.paused}
+              aria-label="Appliquer la peinture sur la toile"
+              onClick={() => send({ type: 'applyPaint' })}
+            >
+              <Brush /> La toile
+            </button>
+            {graphics.active === 'illustrated' && <PlateLabel target="canvas" />}
+          </>
         )}
         <PaintPalette
+          illustrated={graphics.active === 'illustrated'}
           lesson={s}
           say={say}
           ready={ready}

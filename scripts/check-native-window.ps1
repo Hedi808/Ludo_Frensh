@@ -1,6 +1,6 @@
 # Independent headed Windows check. Use only an isolated Chrome profile and target
 # its verified window. No CDP emulation, kiosk, F11, or window maximization.
-param([string]$Origin='http://localhost:5183', [string]$OutputDir=(Join-Path $PSScriptRoot '../docs/review/phase2'))
+param([string]$Origin='http://localhost:5173', [string]$OutputDir=(Join-Path $env:TEMP 'opencode/lf6-review/native'))
 $ErrorActionPreference='Stop'
 [void][IO.Directory]::CreateDirectory($OutputDir)
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Drawing,System.Windows.Forms
@@ -26,7 +26,7 @@ public class LFWindow {
 [void][LFWindow]::SetProcessDPIAware()
 [void][LFWindow]::SetThreadDpiAwarenessContext([IntPtr](-4))
 $profile=Join-Path $env:TEMP ('lf-exclusive-'+[guid]::NewGuid().ToString('n'))
-$app=Start-Process -FilePath "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" -PassThru -ArgumentList "--user-data-dir=`"$profile`" --no-first-run --no-default-browser-check --force-renderer-accessibility --window-size=1280,800 --window-position=36,36 $Origin"
+$app=Start-Process -FilePath "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" -PassThru -ArgumentList "--user-data-dir=`"$profile`" --no-first-run --no-default-browser-check --force-renderer-accessibility=complete --window-size=1280,800 --window-position=36,36 $Origin"
 $beforeCursor=[System.Windows.Forms.Cursor]::Position
 try {
   $end=[DateTime]::UtcNow.AddSeconds(15)
@@ -42,12 +42,19 @@ try {
     $r=New-Object LFWindow+Rect;[void][LFWindow]::GetWindowRect($hw,[ref]$r);return @($r.Left,$r.Top,($r.Right-$r.Left),($r.Bottom-$r.Top))
   }
   $label='Plein '+[char]0xE9+'cran';$exitLabel='Quitter le plein '+[char]0xE9+'cran'
+  $shell=New-Object -ComObject WScript.Shell;[void]$shell.AppActivate($app.Id)
+  $end=[DateTime]::UtcNow.AddSeconds(18)
   do {$button=Find-Name $label;if($button){break};Start-Sleep -Milliseconds 150}while([DateTime]::UtcNow -lt $end)
   if(!$button){throw 'The accessible classroom fullscreen control was not found.'}
-  $shell=New-Object -ComObject WScript.Shell;[void]$shell.AppActivate($app.Id);$button.SetFocus()
+  $button.SetFocus()
+  # The loading shell has the same button. Wait for real subject portals, then
+  # resolve its new position; focusing the document exposes its UIA subtree.
+  $end=[DateTime]::UtcNow.AddSeconds(12)
+  do{$homeReady=[bool](Find-Name 'Les couleurs') -and [bool](Find-Name 'Les animaux');if($homeReady){break};Start-Sleep -Milliseconds 120}while([DateTime]::UtcNow -lt $end)
+  if(!$homeReady){throw 'Accueil did not appear; no input sent.'}
+  $button=Find-Name $label
+  if(!$button){throw 'Fullscreen control disappeared during classroom loading.'}
   $before=Size-Of-Window;$bounds=$button.Current.BoundingRectangle
-  $liveName='Le d'+[char]0xE9+'cor de l'+[char]0x2019+'atelier de Ludo.';$end=[DateTime]::UtcNow.AddSeconds(12)
-  do{$live=[bool](Find-Name $liveName);if($live){break};Start-Sleep -Milliseconds 120}while([DateTime]::UtcNow -lt $end)
   $pt=New-Object LFWindow+Pt;$pt.X=[int]($bounds.Left+$bounds.Width/2);$pt.Y=[int]($bounds.Top+$bounds.Height/2)
   if([LFWindow]::GetForegroundWindow() -ne $hw -or [LFWindow]::GetAncestor([LFWindow]::WindowFromPoint($pt),2) -ne $hw){throw "Target check failed; no input sent. Own foreground: $([LFWindow]::GetForegroundWindow() -eq $hw), own hit: $([LFWindow]::GetAncestor([LFWindow]::WindowFromPoint($pt),2) -eq $hw), button point: $($pt.X),$($pt.Y)"}
   [void][LFWindow]::SetCursorPos($pt.X,$pt.Y);[LFWindow]::mouse_event(2,0,0,0,[UIntPtr]::Zero);[LFWindow]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
@@ -68,7 +75,7 @@ try {
   if([LFWindow]::GetForegroundWindow() -ne $hw){throw 'Focus moved; no Escape sent.'}
   [LFWindow]::keybd_event(27,0,0,[UIntPtr]::Zero);[LFWindow]::keybd_event(27,0,2,[UIntPtr]::Zero)
   $end=[DateTime]::UtcNow.AddSeconds(4);do{$restored=[bool](Find-Name $label);if($restored){break};Start-Sleep -Milliseconds 120}while([DateTime]::UtcNow -lt $end)
-  $report=[ordered]@{before=$before;afterClick=$during;monitor=@($screen.Width,$screen.Height);liveScene=$live;nativeExitLabel=$nativeLabel;coversMonitor=$expanded;documentBounds=@($area.X,$area.Y,$area.Width,$area.Height);documentFillsMonitor=$pageFills;addressBarReportedVisible=$addressVisible;escapeRestoredLabel=$restored;afterEscape=(Size-Of-Window)}
+  $report=[ordered]@{before=$before;afterClick=$during;monitor=@($screen.Width,$screen.Height);accueilReady=$homeReady;nativeExitLabel=$nativeLabel;coversMonitor=$expanded;documentBounds=@($area.X,$area.Y,$area.Width,$area.Height);documentFillsMonitor=$pageFills;addressBarReportedVisible=$addressVisible;escapeRestoredLabel=$restored;afterEscape=(Size-Of-Window)}
   $json=$report|ConvertTo-Json -Depth 4;$json
   $out=Join-Path $OutputDir 'windows-native.json';[IO.File]::WriteAllText($out,$json)
   if(!$expanded -or !$nativeLabel -or !$pageFills -or !$restored -or (($report.afterEscape -join ',') -ne ($before -join ','))){throw 'Native Windows fullscreen geometry or Escape restoration was not verified.'}

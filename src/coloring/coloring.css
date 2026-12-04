@@ -1,0 +1,542 @@
+/* A specimen book for the lesson; loose sheets clipped to a painter’s board for
+   the activity. The working colour is repeated on the paper and in the rack. */
+.classroom[data-color-page='nuancier'],
+.classroom[data-color-page='cahier'] {
+  --forest: #234c43;
+  --linen: #fff5df;
+  background: #d5e8e4 url('/atlas/meadow.svg') center/cover;
+}
+.header-tools .fullscreen-btn {
+  width: clamp(42px, 3.3vw, 52px);
+  height: clamp(42px, 3.3vw, 52px);
+}
+.color-doors,
+.ink-banks,
+.tool-rack,
+.size-rack,
+.journal-tools,
+.paper-caption,
+.paper-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.color-doors {
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  margin-top: 0.5em;
+}
+.color-doors button,
+.creative button,
+.ink-palette button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.38em;
+  font-weight: 800;
+  border: 1px solid #b6a88b;
+  border-radius: 12px;
+  background: #fff9e9;
+  color: #304f44;
+  padding: 0.55em 0.75em;
+  line-height: 1.15;
+}
+.creative button:not(:disabled):is(:focus-visible, [data-pad-hover], :hover),
+.ink-palette button:is(:focus-visible, [data-pad-hover]) {
+  outline: 3px solid #416c59;
+  outline-offset: 1px;
+}
+.creative button:disabled {
+  opacity: 0.52;
+}
+.color-doors button {
+  font-size: clamp(14px, 1.15vw, 23px);
+  min-height: 40px;
+}
+.color-doors button:first-child {
+  background: #f7cc78;
+}
+.color-doors svg,
+.creative button svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+.pigment-study {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1dvh;
+}
+.pigment-specimen {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  min-height: 0;
+}
+.pigment-specimen span {
+  font: 560 clamp(18px, 1.8vw, 38px) var(--round);
+}
+.pigment-plate {
+  width: 100%;
+  height: 100%;
+  display: block;
+  min-height: 0;
+  pointer-events: none;
+}
+.ink-palette {
+  min-width: 0;
+}
+.ink-banks {
+  margin-bottom: 0.45em;
+}
+.ink-banks button {
+  font-size: clamp(13px, 1.05vw, 22px);
+  border-radius: 99px;
+  padding: 0.34em 0.9em;
+}
+.ink-banks [aria-pressed='true'],
+.creative button[aria-pressed='true']:not([data-pigment]) {
+  color: #fff9e5;
+  background: #315e50;
+  border-color: #315e50;
+}
+.ink-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(4px, 0.44vw, 10px);
+}
+.ink-swatches button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 44px;
+  font-size: clamp(13px, 1.05vw, 22px);
+  padding: 0.34em 0.1em;
+  gap: 0.24em;
+  border-radius: 10px;
+}
+.ink-swatches [aria-pressed='true'] {
+  border: 2px solid #325d50;
+  background: #f1f4dd;
+}
+.ink-chip {
+  display: inline-block;
+  width: 2.5em;
+  height: 1.4em;
+  border: 1.5px solid #39474566;
+  border-radius: 43% 52% 37% 45%;
+  box-shadow: inset -0.13em -0.16em #26303b18;
+}
+.ink-check {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 1em;
+  height: 1em;
+  color: #294d41;
+  background: #fffbe9;
+  border-radius: 50%;
+}
+.swatch-answer,
+.match-chip {
+  display: grid;
+  place-items: center;
+  gap: 0.3em;
+}
+.match-chip .ink-chip {
+  width: clamp(95px, 15vw, 320px);
+  height: clamp(60px, 9vw, 192px);
+}
+.creative {
+  --forest: #294f43;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1.2dvh;
+  padding: max(66px, 9.7dvh) 3vw 1.6dvh;
+  color: var(--forest);
+}
+.creative-heading,
+.creative-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.creative-heading {
+  justify-content: space-between;
+}
+.creative-heading > div > svg {
+  color: #7b6046;
+}
+.creative h1 {
+  font: 580 clamp(24px, min(2.9vw, 5dvh), 58px)/1 var(--round);
+  letter-spacing: -0.035em;
+}
+.creative-heading button,
+.paper-foot button {
+  padding: 0.4em 0.9em;
+}
+.creative-workbench {
+  display: grid;
+  grid-template-columns: minmax(230px, 22%) minmax(0, 1fr);
+  gap: 1.3vw;
+  min-height: 0;
+}
+.creative-kit,
+.creative-book {
+  border-radius: 19px;
+  background: #fff6df;
+  border: 1px solid #af9774;
+  box-shadow:
+    0 4px #aa8058,
+    0 8px 15px #46543d27;
+  min-height: 0;
+  min-width: 0;
+}
+.creative-kit {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0.6dvh;
+  padding: 1dvh 1vw;
+}
+.creative-kit .ink-swatches {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.creative-kit .ink-swatches button {
+  font-size: clamp(12px, 1vw, 21px);
+  min-height: clamp(34px, 6dvh, 68px);
+}
+.kit-ludo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 0;
+  height: 9dvh;
+}
+.kit-ludo img {
+  height: 100%;
+  max-width: 45%;
+  object-fit: contain;
+}
+.kit-ludo span {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font: 550 clamp(15px, 1.3vw, 27px) var(--round);
+  animation: atlas-nod 0.28s ease-out;
+}
+.kit-ludo .ink-chip {
+  width: 1.3em;
+  height: 0.9em;
+}
+.tool-rack button,
+.size-rack button {
+  flex: 1;
+  flex-flow: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 0.48em 0.12em;
+  font-size: clamp(12px, 1vw, 20px);
+}
+.tool-rack button svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+.size-rack {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.size-rack legend {
+  font-weight: 800;
+  font-size: clamp(12px, 1vw, 20px);
+  margin-bottom: 4px;
+}
+.size-rack button {
+  flex-direction: row;
+}
+.size-rack i {
+  display: inline-block;
+  border-radius: 50%;
+  background: currentColor;
+}
+.creative-book {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 1dvh 1vw;
+  gap: 1dvh;
+  background: #dec6a1;
+}
+.paper-caption,
+.journal-tools {
+  justify-content: center;
+}
+.paper-caption button {
+  background: transparent;
+  border: 0;
+}
+.paper-caption button:nth-child(2) {
+  flex-direction: column;
+  gap: 0;
+}
+.paper-caption strong {
+  font: 560 clamp(19px, 1.5vw, 32px) var(--round);
+}
+.paper-caption small {
+  font-size: clamp(12px, 0.95vw, 18px);
+}
+.paper-mat {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  background: #ceb38c;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 5px #7f624429;
+}
+.ink-paper {
+  width: min(100cqw, 152.38cqh);
+  height: auto;
+  aspect-ratio: 640/420;
+  max-height: 100%;
+  display: block;
+  background: #fffef9;
+  box-shadow: 0 3px 7px #806a475e;
+  border-radius: 3px;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.ink-paper[data-tool='fill'] [data-region] {
+  cursor: pointer;
+}
+.ink-paper [data-region]:focus-visible {
+  stroke: #447baf;
+  stroke-width: 6px;
+}
+.ink-paper[data-drawing='pad'] {
+  outline: 3px solid #3d806d;
+}
+.journal-tools button,
+.paper-foot {
+  font-size: clamp(13px, 1.12vw, 22px);
+}
+.paper-foot {
+  justify-content: space-between;
+  font-weight: 750;
+}
+.paper-foot > span {
+  background: #fff9e2e8;
+  border-radius: 10px;
+  padding: 0.3em 0.7em;
+}
+.template-picker {
+  align-self: stretch;
+  justify-self: stretch;
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+}
+.template-picker button {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  font: 540 clamp(13px, 1.3vw, 25px) var(--round);
+}
+.creative .template-picker svg {
+  width: 100%;
+  height: 100%;
+}
+.paper-confirm {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-flow: column;
+  gap: 0.85em;
+  background: #fff7e9f8;
+  border-radius: 12px;
+}
+.paper-confirm strong {
+  font: 570 clamp(24px, 2.4vw, 46px) var(--round);
+}
+.paper-confirm button {
+  margin: 0.3em;
+}
+.classroom:is([data-quiet='true'], [data-paused='true']) .creative * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (orientation: portrait) {
+  .creative {
+    padding: 64px 3vw 1dvh;
+    gap: 0.8dvh;
+  }
+  .creative-workbench {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1dvh;
+  }
+  .creative-book {
+    grid-row: 1;
+  }
+  .creative-kit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.65em;
+    gap: 0.35em;
+  }
+  .creative-kit .ink-palette {
+    grid-column: 1/-1;
+  }
+  .creative-kit .ink-swatches {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .kit-ludo {
+    display: none;
+  }
+  .size-rack legend {
+    display: none;
+  }
+  .creative .tool-rack,
+  .creative .size-rack {
+    gap: 3px;
+  }
+  .creative .size-rack button {
+    flex-direction: column;
+  }
+  .creative .ink-swatches button {
+    min-height: 36px;
+  }
+  .creative .journal-tools {
+    gap: 3px;
+  }
+  .creative .journal-tools button {
+    font-size: 12px;
+  }
+  .paper-foot {
+    font-size: 12px;
+  }
+  .paper-foot button {
+    flex: none;
+  }
+  .color-doors {
+    margin: 0.3em 0;
+  }
+  .color-doors button {
+    font-size: 13px;
+    min-height: 30px;
+  }
+  .pigment-study .ink-swatches button {
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .creative-heading h1 {
+    font-size: clamp(20px, 5vw, 36px);
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .creative {
+    padding: 50px 1.4vw 1dvh;
+    gap: 4px;
+  }
+  .creative-kit {
+    gap: 3px;
+  }
+  .kit-ludo {
+    display: none;
+  }
+  .creative-kit .ink-swatches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .creative-kit .ink-swatches button {
+    min-height: 26px;
+    padding: 0.15em;
+  }
+  .creative .tool-rack button,
+  .creative .size-rack button {
+    flex-direction: row;
+    font-size: 11px;
+  }
+  .creative .size-rack legend {
+    display: none;
+  }
+  .creative h1 {
+    font-size: 21px;
+  }
+  .creative .ink-chip {
+    height: 0.9em;
+  }
+  .creative .journal-tools button,
+  .creative .paper-caption button {
+    padding: 3px 8px;
+  }
+  .paper-foot {
+    font-size: 12px;
+  }
+}
+.creative-heading h1,
+.paper-caption strong {
+  margin: 0;
+}
+.study-swipe {
+  width: clamp(100px, 14vw, 300px);
+  height: auto;
+  max-height: 6dvh;
+  margin: 0 0 0.4em;
+}
+.question-sample svg.match-chip {
+  width: 78%;
+  height: 100%;
+}
+.creative {
+  padding-top: max(79px, 10.4dvh);
+}
+@media (orientation: portrait) {
+  .creative {
+    padding-top: max(74px, 8.8dvh);
+  }
+}
+/* At phone widths a six-column paint box clips “turquoise”. Keep the
+   whole name on its own tile, and group the four lesson modes in two rows. */
+@media (orientation: portrait) and (max-width: 480px) {
+  .pigment-study .ink-swatches,
+  .creative-kit .ink-swatches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .atlas-lesson[data-subject='couleurs'] .book-controls:has(.drill-tabs) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+  .atlas-lesson[data-subject='couleurs'] .drill-tabs {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .atlas-lesson[data-subject='couleurs'] .book-next {
+    grid-column: -2 / -1;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .creative {
+    padding-top: 58px;
+  }
+  .creative-workbench {
+    grid-template-columns: minmax(276px, 27%) minmax(0, 1fr);
+  }
+}

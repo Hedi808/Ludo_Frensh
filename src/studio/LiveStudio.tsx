@@ -28,13 +28,12 @@ import {
   PAINT_MARK_IN,
   PAINT_MARK_OUT,
   type Color,
-  type Command,
   type Lesson,
   type Voice,
 } from '../../shared/lesson';
 import { studioTime } from '../lib/studioClock';
 import { articulate } from './actor';
-import { bindStudio, type Target } from './input';
+import { activateTarget, bindStudio, type Target } from './input';
 import type { Quality } from './settings';
 import type { Beat } from '../../shared/studioMix';
 import { sound } from '../lib/sound';
@@ -48,9 +47,7 @@ export interface LiveProps {
   quality: Exclude<Quality, 'illustrated'>;
   reduced: boolean;
   ready: boolean;
-  send: (c: Command) => void;
   onReady: () => void;
-  onFailure: (s: string) => void;
 }
 const extendLoader = (l: GLTFLoader) => l.setMeshoptDecoder(MeshoptDecoder);
 const tint: Record<Color, string> = {
@@ -265,10 +262,7 @@ function Cast(props: LiveProps) {
         canvas.dataset.hover = actual ?? '';
         invalidate();
       }
-      if (select && actual) {
-        if (actual === 'canvas') latest.current.send({ type: 'applyPaint' });
-        else latest.current.send({ type: 'swatch', color: actual });
-      }
+      if (select && actual) activateTarget(actual);
       return actual;
     };
     const off = bindStudio({

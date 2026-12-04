@@ -1,63 +1,15 @@
-import { test, expect, type Page, type Browser } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { observe } from './console';
 import {pixel} from './pixel';
-
-async function pair(screen: Page, browser: Browser) {
-  await screen.getByRole('button', { name: 'Connecter le téléphone', exact: true }).click();
-  const href = await screen.getByRole('link', { name: 'Ouvrir' }).getAttribute('href');
-  const ctx = await browser.newContext({
-    viewport: { width: 393, height: 852 },
-    isMobile: true,
-    hasTouch: true,
-  });
-  const phone = await ctx.newPage();
-  await phone.goto(href!);
-  await expect(phone.getByText('Connecté', { exact: true })).toBeVisible();
-  await expect(screen.getByRole('dialog')).toHaveCount(0);
-  return { ctx, phone };
-}
+import {pairLesson as pair, truePoint, aim, openColors} from './studioDevices';
 const gl = (p: Page) => p.locator('canvas[data-studio="live"]');
 
 test('a local mouse selects the physical pot and paints an actual green region on the rendered canvas',async({page})=>{
-  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await expect(gl(page)).toBeVisible();await page.getByRole('button',{name:'Commencer',exact:true}).click();await page.getByRole('button',{name:'Peindre',exact:true}).click();
+  await page.emulateMedia({reducedMotion:'reduce'});await openColors(page);await expect(gl(page)).toBeVisible();await page.getByRole('button',{name:'Commencer',exact:true}).click();await page.getByRole('button',{name:'Peindre',exact:true}).click();
   const pot=await truePoint(page,.81062,.8172);await page.mouse.move(pot.x,pot.y);await expect(gl(page)).toHaveAttribute('data-hover','vert');await page.mouse.click(pot.x,pot.y);await expect(page.getByTestId('swatch-vert')).toHaveAttribute('aria-pressed','true');
   const sheet=await truePoint(page,.7587,.457);const before=await pixel(page,sheet.x,sheet.y);await page.mouse.click(sheet.x,sheet.y);await expect(gl(page)).toHaveAttribute('data-ink','vert');
   const after=await pixel(page,sheet.x,sheet.y);expect(after[1]).toBeGreaterThan(after[0]*1.15);expect(after[1]).toBeGreaterThan(after[2]*1.08);expect(after).not.toEqual(before);
 });
-async function truePoint(p: Page, x: number, y: number) {
-  const box = (await p.locator('.stage-world').boundingBox())!;
-  return { x: box.x + box.width * x, y: box.y + box.height * y };
-}
-async function aim(screen: Page, phone: Page, x: number, y: number) {
-  const actual = await screen.getByTestId('pointer-layer').evaluate((el) => {
-    const s = getComputedStyle(el);
-    return [
-      parseFloat(s.getPropertyValue('--px')) / 100,
-      parseFloat(s.getPropertyValue('--py')) / 100,
-      innerWidth,
-      innerHeight,
-    ];
-  });
-  const pad = phone.getByTestId('touchpad');
-  await pad.scrollIntoViewIfNeeded();
-  const r = (await pad.boundingBox())!;
-  const dx = ((x / actual[2] - actual[0]) * r.width) / 1.25,
-    dy = ((y / actual[3] - actual[1]) * r.height) / 1.15;
-  const startX = r.x + r.width * (dx < 0 ? 0.78 : 0.22),
-    startY = r.y + r.height * (dy < 0 ? 0.78 : 0.22);
-  await phone.mouse.move(startX, startY);
-  await phone.mouse.down();
-  await phone.mouse.move(startX + dx, startY + dy, { steps: 8 });
-  await phone.mouse.up();
-  await expect
-    .poll(() =>
-      screen
-        .getByTestId('pointer-layer')
-        .evaluate((el) => parseFloat((el as HTMLElement).style.getPropertyValue('--px')) / 100),
-    )
-    .toBeCloseTo(x / actual[2], 2);
-  await phone.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
-}
 test('live pots and canvas: remote raycast in window, fullscreen and resized viewport', async ({
   page,
   browser,
@@ -65,7 +17,7 @@ test('live pots and canvas: remote raycast in window, fullscreen and resized vie
   test.setTimeout(80_000);
   const issues: string[] = [];
   observe(page, issues);
-  await page.goto('/');
+  await openColors(page);
   await expect(gl(page)).toBeVisible();
   const { ctx, phone } = await pair(page, browser);
   try {
@@ -112,7 +64,7 @@ test('teacher can paint, interrupt, resume, repeat, clear, hide a reveal and rev
   browser,
 }) => {
   test.setTimeout(75_000);
-  await page.goto('/');
+  await openColors(page);
   await expect(gl(page)).toBeVisible();
   const { ctx, phone } = await pair(page, browser);
   try {
@@ -155,7 +107,7 @@ test('all four projector sizes expose every answer, objective and feedback, wind
   page,
 }) => {
   test.setTimeout(70_000);
-  await page.goto('/');
+  await openColors(page);
   await expect(gl(page)).toBeVisible();
   await page.getByRole('button', { name: '3 Jeu' }).click();
   for (const [w, h] of [
@@ -225,7 +177,7 @@ test('fullscreen policy and rejected promise both offer an honest, escapable fal
     Element.prototype.requestFullscreen = () =>
       Promise.reject(new DOMException('Denied', 'NotAllowedError'));
   });
-  await page.goto('/');
+  await openColors(page);
   await page.getByRole('button', { name: 'Plein écran', exact: true }).click();
   await expect(page.getByText(/Le navigateur a refusé le plein écran/)).toBeVisible();
   await page.getByRole('button', { name: 'Quitter le mode immersif' }).click();
@@ -237,7 +189,7 @@ test('quality settings switch real renderers; reduced motion, context loss and i
 }) => {
   test.setTimeout(75_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await openColors(page);
   await expect(gl(page)).toBeVisible();
   const quality = async (name: string) => {
     await page.getByRole('button', { name: 'Réglages de l’atelier' }).click();
@@ -276,7 +228,7 @@ test('a browser with no WebGL2 can join and teach from the first frame', async (
       return name === 'webgl2' ? null : Reflect.apply(real, this, [name, ...args]);
     } as typeof real;
   });
-  await page.goto('/');
+  await openColors(page);
   await expect(page.locator('.studio-lens')).toHaveAttribute('data-renderer', 'illustrated');
   await page.getByRole('button', { name: 'Commencer', exact: true }).click();
   await expect(page.locator('.stage h1')).toHaveText('rouge');

@@ -1,0 +1,11 @@
+{
+  "advertisedNonLoopbackHttp": true,
+  "qrRendered": true,
+  "manualPairing": true,
+  "insecurePhone": true,
+  "primaryPad": true,
+  "motionButton": false,
+  "phoneAndScreenReloadRetainedFish": true,
+  "padUndoAfterRejoin": true,
+  "errors": []
+}

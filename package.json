@@ -18,7 +18,7 @@
     "start": "tsx server/index.ts",
     "preview": "tsx server/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/lesson.test.ts tests/sessions.test.ts tests/direction.test.ts",
+    "test": "tsx --test tests/*.test.ts",
     "pretest:e2e": "npm run build",
     "test:e2e": "playwright test"
   },
