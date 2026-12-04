@@ -1,0 +1,1105 @@
+{
+    "instrument":  "Windows System.Speech fr-FR, closed choices; not a human or open-dictation review",
+    "input":  "Final installed MP3s decoded to 16 kHz mono, 450 ms meter-only padding on each side",
+    "files":  [
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-0.mp3",
+                      "expected":  "A",
+                      "heard":  "A",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-1.mp3",
+                      "expected":  "B",
+                      "heard":  "B",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-10.mp3",
+                      "expected":  "K",
+                      "heard":  "K",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-11.mp3",
+                      "expected":  "L",
+                      "heard":  "L",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-12.mp3",
+                      "expected":  "M",
+                      "heard":  "M",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-13.mp3",
+                      "expected":  "N",
+                      "heard":  "N",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-14.mp3",
+                      "expected":  "O",
+                      "heard":  "O",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-15.mp3",
+                      "expected":  "P",
+                      "heard":  "P",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-16.mp3",
+                      "expected":  "Q",
+                      "heard":  "Q",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-17.mp3",
+                      "expected":  "R",
+                      "heard":  "R",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-18.mp3",
+                      "expected":  "S",
+                      "heard":  "S",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-19.mp3",
+                      "expected":  "T",
+                      "heard":  "D",
+                      "match":  false
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-2.mp3",
+                      "expected":  "C",
+                      "heard":  "C",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-20.mp3",
+                      "expected":  "U",
+                      "heard":  "P",
+                      "match":  false
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-21.mp3",
+                      "expected":  "V",
+                      "heard":  "V",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-22.mp3",
+                      "expected":  "W",
+                      "heard":  "W",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-23.mp3",
+                      "expected":  "X",
+                      "heard":  "X",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-24.mp3",
+                      "expected":  "Y",
+                      "heard":  "Y",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-25.mp3",
+                      "expected":  "Z",
+                      "heard":  "Z",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-3.mp3",
+                      "expected":  "D",
+                      "heard":  "D",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-4.mp3",
+                      "expected":  "E",
+                      "heard":  "E",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-5.mp3",
+                      "expected":  "F",
+                      "heard":  "F",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-6.mp3",
+                      "expected":  "G",
+                      "heard":  "G",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-7.mp3",
+                      "expected":  "H",
+                      "heard":  "H",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-8.mp3",
+                      "expected":  "I",
+                      "heard":  "I",
+                      "match":  true
+                  },
+                  {
+                      "set":  "mot",
+                      "path":  "/audio/atlas/alphabet-mot-9.mp3",
+                      "expected":  "J",
+                      "heard":  "J",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-0.mp3",
+                      "expected":  "A",
+                      "heard":  "A",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-1.mp3",
+                      "expected":  "B",
+                      "heard":  "B",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-10.mp3",
+                      "expected":  "K",
+                      "heard":  "K",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-11.mp3",
+                      "expected":  "L",
+                      "heard":  "L",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-12.mp3",
+                      "expected":  "M",
+                      "heard":  "M",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-13.mp3",
+                      "expected":  "N",
+                      "heard":  "N",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-14.mp3",
+                      "expected":  "O",
+                      "heard":  "O",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-15.mp3",
+                      "expected":  "P",
+                      "heard":  "B",
+                      "match":  false
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-16.mp3",
+                      "expected":  "Q",
+                      "heard":  "Q",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-17.mp3",
+                      "expected":  "R",
+                      "heard":  "R",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-18.mp3",
+                      "expected":  "S",
+                      "heard":  "S",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-19.mp3",
+                      "expected":  "T",
+                      "heard":  "T",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-2.mp3",
+                      "expected":  "C",
+                      "heard":  "C",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-20.mp3",
+                      "expected":  "U",
+                      "heard":  "U",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-21.mp3",
+                      "expected":  "V",
+                      "heard":  "V",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-22.mp3",
+                      "expected":  "W",
+                      "heard":  "W",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-23.mp3",
+                      "expected":  "X",
+                      "heard":  "X",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-24.mp3",
+                      "expected":  "Y",
+                      "heard":  "Y",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-25.mp3",
+                      "expected":  "Z",
+                      "heard":  "Z",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-3.mp3",
+                      "expected":  "D",
+                      "heard":  "D",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-4.mp3",
+                      "expected":  "E",
+                      "heard":  "Z",
+                      "match":  false
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-5.mp3",
+                      "expected":  "F",
+                      "heard":  "F",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-6.mp3",
+                      "expected":  "G",
+                      "heard":  "G",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-7.mp3",
+                      "expected":  "H",
+                      "heard":  "H",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-8.mp3",
+                      "expected":  "I",
+                      "heard":  "I",
+                      "match":  true
+                  },
+                  {
+                      "set":  "find",
+                      "path":  "/audio/atlas/alphabet-find-9.mp3",
+                      "expected":  "J",
+                      "heard":  "J",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-0.mp3",
+                      "expected":  "A",
+                      "heard":  "A",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-1.mp3",
+                      "expected":  "B",
+                      "heard":  "B",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-10.mp3",
+                      "expected":  "K",
+                      "heard":  "K",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-11.mp3",
+                      "expected":  "L",
+                      "heard":  "L",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-12.mp3",
+                      "expected":  "M",
+                      "heard":  "M",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-13.mp3",
+                      "expected":  "N",
+                      "heard":  "N",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-14.mp3",
+                      "expected":  "O",
+                      "heard":  "O",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-15.mp3",
+                      "expected":  "P",
+                      "heard":  "P",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-16.mp3",
+                      "expected":  "Q",
+                      "heard":  "Q",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-17.mp3",
+                      "expected":  "R",
+                      "heard":  "R",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-18.mp3",
+                      "expected":  "S",
+                      "heard":  "S",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-19.mp3",
+                      "expected":  "T",
+                      "heard":  "T",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-2.mp3",
+                      "expected":  "C",
+                      "heard":  "C",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-20.mp3",
+                      "expected":  "U",
+                      "heard":  "U",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-21.mp3",
+                      "expected":  "V",
+                      "heard":  "V",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-22.mp3",
+                      "expected":  "W",
+                      "heard":  "W",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-23.mp3",
+                      "expected":  "X",
+                      "heard":  "X",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-24.mp3",
+                      "expected":  "Y",
+                      "heard":  "Y",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-25.mp3",
+                      "expected":  "Z",
+                      "heard":  "Z",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-3.mp3",
+                      "expected":  "D",
+                      "heard":  "D",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-4.mp3",
+                      "expected":  "E",
+                      "heard":  "E",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-5.mp3",
+                      "expected":  "F",
+                      "heard":  "F",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-6.mp3",
+                      "expected":  "G",
+                      "heard":  "G",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-7.mp3",
+                      "expected":  "H",
+                      "heard":  "H",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-8.mp3",
+                      "expected":  "I",
+                      "heard":  "I",
+                      "match":  true
+                  },
+                  {
+                      "set":  "match",
+                      "path":  "/audio/atlas/alphabet-match-9.mp3",
+                      "expected":  "J",
+                      "heard":  "J",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-0.mp3",
+                      "expected":  "le chat",
+                      "heard":  "le chat",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-1.mp3",
+                      "expected":  "le chien",
+                      "heard":  "le chien",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-2.mp3",
+                      "expected":  "la vache",
+                      "heard":  "la vache",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-3.mp3",
+                      "expected":  "le cheval",
+                      "heard":  "le cheval",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-4.mp3",
+                      "expected":  "le mouton",
+                      "heard":  "le mouton",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-5.mp3",
+                      "expected":  "le lion",
+                      "heard":  "le lion",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-6.mp3",
+                      "expected":  "l\u0027éléphant",
+                      "heard":  "l\u0027éléphant",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-7.mp3",
+                      "expected":  "le lapin",
+                      "heard":  "le lapin",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-8.mp3",
+                      "expected":  "l\u0027oiseau",
+                      "heard":  "l\u0027oiseau",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/animaux-mot-9.mp3",
+                      "expected":  "le poisson",
+                      "heard":  "le poisson",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-0.mp3",
+                      "expected":  "la tête",
+                      "heard":  "la tête",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-1.mp3",
+                      "expected":  "les cheveux",
+                      "heard":  "les cheveux",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-10.mp3",
+                      "expected":  "les doigts",
+                      "heard":  "les doigts",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-11.mp3",
+                      "expected":  "le ventre",
+                      "heard":  "le ventre",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-12.mp3",
+                      "expected":  "le dos",
+                      "heard":  "le dos",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-13.mp3",
+                      "expected":  "les jambes",
+                      "heard":  "les jambes",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-14.mp3",
+                      "expected":  "les genoux",
+                      "heard":  "les genoux",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-15.mp3",
+                      "expected":  "les pieds",
+                      "heard":  "les pieds",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-16.mp3",
+                      "expected":  "les orteils",
+                      "heard":  "les orteils",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-2.mp3",
+                      "expected":  "les yeux",
+                      "heard":  "les yeux",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-3.mp3",
+                      "expected":  "le nez",
+                      "heard":  "le nez",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-4.mp3",
+                      "expected":  "la bouche",
+                      "heard":  "la bouche",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-5.mp3",
+                      "expected":  "les oreilles",
+                      "heard":  "les oreilles",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-6.mp3",
+                      "expected":  "le cou",
+                      "heard":  "le cou",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-7.mp3",
+                      "expected":  "les épaules",
+                      "heard":  "les épaules",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-8.mp3",
+                      "expected":  "les bras",
+                      "heard":  "les bras",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/corps-mot-9.mp3",
+                      "expected":  "les mains",
+                      "heard":  "les mains",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-0.mp3",
+                      "expected":  "rouge",
+                      "heard":  "orange",
+                      "match":  false
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-1.mp3",
+                      "expected":  "bleu",
+                      "heard":  "bleu",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-10.mp3",
+                      "expected":  "gris",
+                      "heard":  "gris",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-11.mp3",
+                      "expected":  "turquoise",
+                      "heard":  "turquoise",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-12.mp3",
+                      "expected":  "beige",
+                      "heard":  "beige",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-13.mp3",
+                      "expected":  "bleu clair",
+                      "heard":  "bleu clair",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-14.mp3",
+                      "expected":  "bleu foncé",
+                      "heard":  "bleu foncé",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-15.mp3",
+                      "expected":  "vert clair",
+                      "heard":  "vert clair",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-16.mp3",
+                      "expected":  "vert foncé",
+                      "heard":  "vert foncé",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-2.mp3",
+                      "expected":  "jaune",
+                      "heard":  "jaune",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-3.mp3",
+                      "expected":  "vert",
+                      "heard":  "vert",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-4.mp3",
+                      "expected":  "orange",
+                      "heard":  "orange",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-5.mp3",
+                      "expected":  "violet",
+                      "heard":  "violet",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-6.mp3",
+                      "expected":  "rose",
+                      "heard":  "rose",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-7.mp3",
+                      "expected":  "marron",
+                      "heard":  "marron",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-8.mp3",
+                      "expected":  "noir",
+                      "heard":  "noir",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/couleurs-mot-9.mp3",
+                      "expected":  "blanc",
+                      "heard":  "blanc",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/formes-mot-0.mp3",
+                      "expected":  "le cercle",
+                      "heard":  "le cercle",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/formes-mot-1.mp3",
+                      "expected":  "le carré",
+                      "heard":  "le carré",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/formes-mot-2.mp3",
+                      "expected":  "le triangle",
+                      "heard":  "le triangle",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/formes-mot-3.mp3",
+                      "expected":  "le rectangle",
+                      "heard":  "le rectangle",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/formes-mot-4.mp3",
+                      "expected":  "l\u0027étoile",
+                      "heard":  "l\u0027étoile",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/formes-mot-5.mp3",
+                      "expected":  "le cœur",
+                      "heard":  "le carré",
+                      "match":  false
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/fruits-mot-0.mp3",
+                      "expected":  "la pomme",
+                      "heard":  "la pomme",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/fruits-mot-1.mp3",
+                      "expected":  "la banane",
+                      "heard":  "la banane",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/fruits-mot-2.mp3",
+                      "expected":  "l\u0027orange",
+                      "heard":  "l\u0027orange",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/fruits-mot-3.mp3",
+                      "expected":  "la fraise",
+                      "heard":  "la fraise",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/fruits-mot-4.mp3",
+                      "expected":  "le raisin",
+                      "heard":  "le raisin",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/fruits-mot-5.mp3",
+                      "expected":  "la poire",
+                      "heard":  "la poire",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/fruits-mot-6.mp3",
+                      "expected":  "le citron",
+                      "heard":  "le citron",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/fruits-mot-7.mp3",
+                      "expected":  "la pastèque",
+                      "heard":  "la pastèque",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/jours-mot-0.mp3",
+                      "expected":  "lundi",
+                      "heard":  "lundi",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/jours-mot-1.mp3",
+                      "expected":  "mardi",
+                      "heard":  "mardi",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/jours-mot-2.mp3",
+                      "expected":  "mercredi",
+                      "heard":  "mercredi",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/jours-mot-3.mp3",
+                      "expected":  "jeudi",
+                      "heard":  "jeudi",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/jours-mot-4.mp3",
+                      "expected":  "vendredi",
+                      "heard":  "vendredi",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/jours-mot-5.mp3",
+                      "expected":  "samedi",
+                      "heard":  "samedi",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/jours-mot-6.mp3",
+                      "expected":  "dimanche",
+                      "heard":  "dimanche",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-0.mp3",
+                      "expected":  "un",
+                      "heard":  "un",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-1.mp3",
+                      "expected":  "deux",
+                      "heard":  "deux",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-2.mp3",
+                      "expected":  "trois",
+                      "heard":  "trois",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-3.mp3",
+                      "expected":  "quatre",
+                      "heard":  "quatre",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-4.mp3",
+                      "expected":  "cinq",
+                      "heard":  "cinq",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-5.mp3",
+                      "expected":  "six",
+                      "heard":  "six",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-6.mp3",
+                      "expected":  "sept",
+                      "heard":  "sept",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-7.mp3",
+                      "expected":  "huit",
+                      "heard":  "huit",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-8.mp3",
+                      "expected":  "neuf",
+                      "heard":  "neuf",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/nombres-mot-9.mp3",
+                      "expected":  "dix",
+                      "heard":  "dix",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/saisons-mot-0.mp3",
+                      "expected":  "le printemps",
+                      "heard":  "le printemps",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/saisons-mot-1.mp3",
+                      "expected":  "l\u0027été",
+                      "heard":  "l\u0027été",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/saisons-mot-2.mp3",
+                      "expected":  "l\u0027automne",
+                      "heard":  "l\u0027automne",
+                      "match":  true
+                  },
+                  {
+                      "set":  "lexicon",
+                      "path":  "/audio/atlas/saisons-mot-3.mp3",
+                      "expected":  "l\u0027hiver",
+                      "heard":  "l\u0027hiver",
+                      "match":  true
+                  }
+              ]
+}

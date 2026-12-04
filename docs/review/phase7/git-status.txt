@@ -1,0 +1,381 @@
+## feature/natural-voice-expanded-easel
+ M ANIMATION_AUDIO.md
+ M ASSET_MANIFEST.md
+ M README.md
+ M TEST_REPORT.md
+ M public/audio/again.mp3
+ M public/audio/atlas/accueil.mp3
+ M public/audio/atlas/alphabet-fin.mp3
+ M public/audio/atlas/alphabet-find-0.mp3
+ M public/audio/atlas/alphabet-find-1.mp3
+ M public/audio/atlas/alphabet-find-10.mp3
+ M public/audio/atlas/alphabet-find-11.mp3
+ M public/audio/atlas/alphabet-find-12.mp3
+ M public/audio/atlas/alphabet-find-13.mp3
+ M public/audio/atlas/alphabet-find-14.mp3
+ M public/audio/atlas/alphabet-find-15.mp3
+ M public/audio/atlas/alphabet-find-16.mp3
+ M public/audio/atlas/alphabet-find-17.mp3
+ M public/audio/atlas/alphabet-find-18.mp3
+ M public/audio/atlas/alphabet-find-19.mp3
+ M public/audio/atlas/alphabet-find-2.mp3
+ M public/audio/atlas/alphabet-find-20.mp3
+ M public/audio/atlas/alphabet-find-21.mp3
+ M public/audio/atlas/alphabet-find-22.mp3
+ M public/audio/atlas/alphabet-find-23.mp3
+ M public/audio/atlas/alphabet-find-24.mp3
+ M public/audio/atlas/alphabet-find-25.mp3
+ M public/audio/atlas/alphabet-find-3.mp3
+ M public/audio/atlas/alphabet-find-4.mp3
+ M public/audio/atlas/alphabet-find-5.mp3
+ M public/audio/atlas/alphabet-find-6.mp3
+ M public/audio/atlas/alphabet-find-7.mp3
+ M public/audio/atlas/alphabet-find-8.mp3
+ M public/audio/atlas/alphabet-find-9.mp3
+ M public/audio/atlas/alphabet-intro.mp3
+ M public/audio/atlas/alphabet-match-0.mp3
+ M public/audio/atlas/alphabet-match-1.mp3
+ M public/audio/atlas/alphabet-match-10.mp3
+ M public/audio/atlas/alphabet-match-11.mp3
+ M public/audio/atlas/alphabet-match-12.mp3
+ M public/audio/atlas/alphabet-match-13.mp3
+ M public/audio/atlas/alphabet-match-14.mp3
+ M public/audio/atlas/alphabet-match-15.mp3
+ M public/audio/atlas/alphabet-match-16.mp3
+ M public/audio/atlas/alphabet-match-17.mp3
+ M public/audio/atlas/alphabet-match-18.mp3
+ M public/audio/atlas/alphabet-match-19.mp3
+ M public/audio/atlas/alphabet-match-2.mp3
+ M public/audio/atlas/alphabet-match-20.mp3
+ M public/audio/atlas/alphabet-match-21.mp3
+ M public/audio/atlas/alphabet-match-22.mp3
+ M public/audio/atlas/alphabet-match-23.mp3
+ M public/audio/atlas/alphabet-match-24.mp3
+ M public/audio/atlas/alphabet-match-25.mp3
+ M public/audio/atlas/alphabet-match-3.mp3
+ M public/audio/atlas/alphabet-match-4.mp3
+ M public/audio/atlas/alphabet-match-5.mp3
+ M public/audio/atlas/alphabet-match-6.mp3
+ M public/audio/atlas/alphabet-match-7.mp3
+ M public/audio/atlas/alphabet-match-8.mp3
+ M public/audio/atlas/alphabet-match-9.mp3
+ M public/audio/atlas/alphabet-mot-0.mp3
+ M public/audio/atlas/alphabet-mot-1.mp3
+ M public/audio/atlas/alphabet-mot-10.mp3
+ M public/audio/atlas/alphabet-mot-11.mp3
+ M public/audio/atlas/alphabet-mot-12.mp3
+ M public/audio/atlas/alphabet-mot-13.mp3
+ M public/audio/atlas/alphabet-mot-14.mp3
+ M public/audio/atlas/alphabet-mot-15.mp3
+ M public/audio/atlas/alphabet-mot-16.mp3
+ M public/audio/atlas/alphabet-mot-17.mp3
+ M public/audio/atlas/alphabet-mot-18.mp3
+ M public/audio/atlas/alphabet-mot-19.mp3
+ M public/audio/atlas/alphabet-mot-2.mp3
+ M public/audio/atlas/alphabet-mot-20.mp3
+ M public/audio/atlas/alphabet-mot-21.mp3
+ M public/audio/atlas/alphabet-mot-22.mp3
+ M public/audio/atlas/alphabet-mot-23.mp3
+ M public/audio/atlas/alphabet-mot-24.mp3
+ M public/audio/atlas/alphabet-mot-25.mp3
+ M public/audio/atlas/alphabet-mot-3.mp3
+ M public/audio/atlas/alphabet-mot-4.mp3
+ M public/audio/atlas/alphabet-mot-5.mp3
+ M public/audio/atlas/alphabet-mot-6.mp3
+ M public/audio/atlas/alphabet-mot-7.mp3
+ M public/audio/atlas/alphabet-mot-8.mp3
+ M public/audio/atlas/alphabet-mot-9.mp3
+ M public/audio/atlas/animaux-find-0.mp3
+ M public/audio/atlas/animaux-find-1.mp3
+ M public/audio/atlas/animaux-find-2.mp3
+ M public/audio/atlas/animaux-find-3.mp3
+ M public/audio/atlas/animaux-find-4.mp3
+ M public/audio/atlas/animaux-find-5.mp3
+ M public/audio/atlas/animaux-find-6.mp3
+ M public/audio/atlas/animaux-find-7.mp3
+ M public/audio/atlas/animaux-find-8.mp3
+ M public/audio/atlas/animaux-find-9.mp3
+ M public/audio/atlas/animaux-intro.mp3
+ M public/audio/atlas/animaux-match-0.mp3
+ M public/audio/atlas/animaux-match-1.mp3
+ M public/audio/atlas/animaux-match-2.mp3
+ M public/audio/atlas/animaux-match-3.mp3
+ M public/audio/atlas/animaux-match-4.mp3
+ M public/audio/atlas/animaux-match-5.mp3
+ M public/audio/atlas/animaux-match-6.mp3
+ M public/audio/atlas/animaux-match-7.mp3
+ M public/audio/atlas/animaux-match-8.mp3
+ M public/audio/atlas/animaux-match-9.mp3
+ M public/audio/atlas/animaux-mot-0.mp3
+ M public/audio/atlas/animaux-mot-1.mp3
+ M public/audio/atlas/animaux-mot-2.mp3
+ M public/audio/atlas/animaux-mot-3.mp3
+ M public/audio/atlas/animaux-mot-4.mp3
+ M public/audio/atlas/animaux-mot-5.mp3
+ M public/audio/atlas/animaux-mot-6.mp3
+ M public/audio/atlas/animaux-mot-7.mp3
+ M public/audio/atlas/animaux-mot-8.mp3
+ M public/audio/atlas/animaux-mot-9.mp3
+ M public/audio/atlas/corps-find-0.mp3
+ M public/audio/atlas/corps-find-1.mp3
+ M public/audio/atlas/corps-find-10.mp3
+ M public/audio/atlas/corps-find-11.mp3
+ M public/audio/atlas/corps-find-12.mp3
+ M public/audio/atlas/corps-find-13.mp3
+ M public/audio/atlas/corps-find-14.mp3
+ M public/audio/atlas/corps-find-15.mp3
+ M public/audio/atlas/corps-find-16.mp3
+ M public/audio/atlas/corps-find-2.mp3
+ M public/audio/atlas/corps-find-3.mp3
+ M public/audio/atlas/corps-find-4.mp3
+ M public/audio/atlas/corps-find-5.mp3
+ M public/audio/atlas/corps-find-6.mp3
+ M public/audio/atlas/corps-find-7.mp3
+ M public/audio/atlas/corps-find-8.mp3
+ M public/audio/atlas/corps-find-9.mp3
+ M public/audio/atlas/corps-intro.mp3
+ M public/audio/atlas/corps-match-0.mp3
+ M public/audio/atlas/corps-mot-0.mp3
+ M public/audio/atlas/corps-mot-1.mp3
+ M public/audio/atlas/corps-mot-10.mp3
+ M public/audio/atlas/corps-mot-11.mp3
+ M public/audio/atlas/corps-mot-12.mp3
+ M public/audio/atlas/corps-mot-13.mp3
+ M public/audio/atlas/corps-mot-14.mp3
+ M public/audio/atlas/corps-mot-15.mp3
+ M public/audio/atlas/corps-mot-16.mp3
+ M public/audio/atlas/corps-mot-2.mp3
+ M public/audio/atlas/corps-mot-3.mp3
+ M public/audio/atlas/corps-mot-4.mp3
+ M public/audio/atlas/corps-mot-5.mp3
+ M public/audio/atlas/corps-mot-6.mp3
+ M public/audio/atlas/corps-mot-7.mp3
+ M public/audio/atlas/corps-mot-8.mp3
+ M public/audio/atlas/corps-mot-9.mp3
+ M public/audio/atlas/couleurs-fin.mp3
+ M public/audio/atlas/couleurs-find-0.mp3
+ M public/audio/atlas/couleurs-find-1.mp3
+ M public/audio/atlas/couleurs-find-10.mp3
+ M public/audio/atlas/couleurs-find-11.mp3
+ M public/audio/atlas/couleurs-find-12.mp3
+ M public/audio/atlas/couleurs-find-13.mp3
+ M public/audio/atlas/couleurs-find-14.mp3
+ M public/audio/atlas/couleurs-find-15.mp3
+ M public/audio/atlas/couleurs-find-16.mp3
+ M public/audio/atlas/couleurs-find-2.mp3
+ M public/audio/atlas/couleurs-find-3.mp3
+ M public/audio/atlas/couleurs-find-4.mp3
+ M public/audio/atlas/couleurs-find-5.mp3
+ M public/audio/atlas/couleurs-find-6.mp3
+ M public/audio/atlas/couleurs-find-7.mp3
+ M public/audio/atlas/couleurs-find-8.mp3
+ M public/audio/atlas/couleurs-find-9.mp3
+ M public/audio/atlas/couleurs-identify-0.mp3
+ M public/audio/atlas/couleurs-identify-1.mp3
+ M public/audio/atlas/couleurs-identify-10.mp3
+ M public/audio/atlas/couleurs-identify-11.mp3
+ M public/audio/atlas/couleurs-identify-12.mp3
+ M public/audio/atlas/couleurs-identify-13.mp3
+ M public/audio/atlas/couleurs-identify-14.mp3
+ M public/audio/atlas/couleurs-identify-15.mp3
+ M public/audio/atlas/couleurs-identify-16.mp3
+ M public/audio/atlas/couleurs-identify-2.mp3
+ M public/audio/atlas/couleurs-identify-3.mp3
+ M public/audio/atlas/couleurs-identify-4.mp3
+ M public/audio/atlas/couleurs-identify-5.mp3
+ M public/audio/atlas/couleurs-identify-6.mp3
+ M public/audio/atlas/couleurs-identify-7.mp3
+ M public/audio/atlas/couleurs-identify-8.mp3
+ M public/audio/atlas/couleurs-identify-9.mp3
+ M public/audio/atlas/couleurs-intro.mp3
+ M public/audio/atlas/couleurs-match-0.mp3
+ M public/audio/atlas/couleurs-mot-0.mp3
+ M public/audio/atlas/couleurs-mot-1.mp3
+ M public/audio/atlas/couleurs-mot-10.mp3
+ M public/audio/atlas/couleurs-mot-11.mp3
+ M public/audio/atlas/couleurs-mot-12.mp3
+ M public/audio/atlas/couleurs-mot-13.mp3
+ M public/audio/atlas/couleurs-mot-14.mp3
+ M public/audio/atlas/couleurs-mot-15.mp3
+ M public/audio/atlas/couleurs-mot-16.mp3
+ M public/audio/atlas/couleurs-mot-2.mp3
+ M public/audio/atlas/couleurs-mot-3.mp3
+ M public/audio/atlas/couleurs-mot-4.mp3
+ M public/audio/atlas/couleurs-mot-5.mp3
+ M public/audio/atlas/couleurs-mot-6.mp3
+ M public/audio/atlas/couleurs-mot-7.mp3
+ M public/audio/atlas/couleurs-mot-8.mp3
+ M public/audio/atlas/couleurs-mot-9.mp3
+ M public/audio/atlas/formes-find-0.mp3
+ M public/audio/atlas/formes-find-1.mp3
+ M public/audio/atlas/formes-find-2.mp3
+ M public/audio/atlas/formes-find-3.mp3
+ M public/audio/atlas/formes-find-4.mp3
+ M public/audio/atlas/formes-find-5.mp3
+ M public/audio/atlas/formes-intro.mp3
+ M public/audio/atlas/formes-match-0.mp3
+ M public/audio/atlas/formes-match-1.mp3
+ M public/audio/atlas/formes-match-2.mp3
+ M public/audio/atlas/formes-match-3.mp3
+ M public/audio/atlas/formes-match-4.mp3
+ M public/audio/atlas/formes-match-5.mp3
+ M public/audio/atlas/formes-mot-0.mp3
+ M public/audio/atlas/formes-mot-1.mp3
+ M public/audio/atlas/formes-mot-2.mp3
+ M public/audio/atlas/formes-mot-3.mp3
+ M public/audio/atlas/formes-mot-4.mp3
+ M public/audio/atlas/formes-mot-5.mp3
+ M public/audio/atlas/fruits-find-0.mp3
+ M public/audio/atlas/fruits-find-1.mp3
+ M public/audio/atlas/fruits-find-2.mp3
+ M public/audio/atlas/fruits-find-3.mp3
+ M public/audio/atlas/fruits-find-4.mp3
+ M public/audio/atlas/fruits-find-5.mp3
+ M public/audio/atlas/fruits-find-6.mp3
+ M public/audio/atlas/fruits-find-7.mp3
+ M public/audio/atlas/fruits-intro.mp3
+ M public/audio/atlas/fruits-match-0.mp3
+ M public/audio/atlas/fruits-match-1.mp3
+ M public/audio/atlas/fruits-match-2.mp3
+ M public/audio/atlas/fruits-match-3.mp3
+ M public/audio/atlas/fruits-match-4.mp3
+ M public/audio/atlas/fruits-match-5.mp3
+ M public/audio/atlas/fruits-match-6.mp3
+ M public/audio/atlas/fruits-match-7.mp3
+ M public/audio/atlas/fruits-mot-0.mp3
+ M public/audio/atlas/fruits-mot-1.mp3
+ M public/audio/atlas/fruits-mot-2.mp3
+ M public/audio/atlas/fruits-mot-3.mp3
+ M public/audio/atlas/fruits-mot-4.mp3
+ M public/audio/atlas/fruits-mot-5.mp3
+ M public/audio/atlas/fruits-mot-6.mp3
+ M public/audio/atlas/fruits-mot-7.mp3
+ M public/audio/atlas/jours-find-0.mp3
+ M public/audio/atlas/jours-find-1.mp3
+ M public/audio/atlas/jours-find-2.mp3
+ M public/audio/atlas/jours-find-3.mp3
+ M public/audio/atlas/jours-find-4.mp3
+ M public/audio/atlas/jours-find-5.mp3
+ M public/audio/atlas/jours-find-6.mp3
+ M public/audio/atlas/jours-intro.mp3
+ M public/audio/atlas/jours-match-0.mp3
+ M public/audio/atlas/jours-match-1.mp3
+ M public/audio/atlas/jours-match-2.mp3
+ M public/audio/atlas/jours-match-3.mp3
+ M public/audio/atlas/jours-match-4.mp3
+ M public/audio/atlas/jours-match-5.mp3
+ M public/audio/atlas/jours-match-6.mp3
+ M public/audio/atlas/jours-mot-0.mp3
+ M public/audio/atlas/jours-mot-1.mp3
+ M public/audio/atlas/jours-mot-2.mp3
+ M public/audio/atlas/jours-mot-3.mp3
+ M public/audio/atlas/jours-mot-4.mp3
+ M public/audio/atlas/jours-mot-5.mp3
+ M public/audio/atlas/jours-mot-6.mp3
+ M public/audio/atlas/jours-order-0.mp3
+ M public/audio/atlas/jours-order-1.mp3
+ M public/audio/atlas/jours-order-3.mp3
+ M public/audio/atlas/jours-order-5.mp3
+ M public/audio/atlas/nombres-find-0.mp3
+ M public/audio/atlas/nombres-intro.mp3
+ M public/audio/atlas/nombres-match-0.mp3
+ M public/audio/atlas/nombres-match-1.mp3
+ M public/audio/atlas/nombres-match-2.mp3
+ M public/audio/atlas/nombres-match-3.mp3
+ M public/audio/atlas/nombres-match-4.mp3
+ M public/audio/atlas/nombres-match-5.mp3
+ M public/audio/atlas/nombres-match-6.mp3
+ M public/audio/atlas/nombres-match-7.mp3
+ M public/audio/atlas/nombres-match-8.mp3
+ M public/audio/atlas/nombres-match-9.mp3
+ M public/audio/atlas/nombres-mot-0.mp3
+ M public/audio/atlas/nombres-mot-1.mp3
+ M public/audio/atlas/nombres-mot-2.mp3
+ M public/audio/atlas/nombres-mot-3.mp3
+ M public/audio/atlas/nombres-mot-4.mp3
+ M public/audio/atlas/nombres-mot-5.mp3
+ M public/audio/atlas/nombres-mot-6.mp3
+ M public/audio/atlas/nombres-mot-7.mp3
+ M public/audio/atlas/nombres-mot-8.mp3
+ M public/audio/atlas/nombres-mot-9.mp3
+ M public/audio/atlas/nombres-order-0.mp3
+ M public/audio/atlas/nombres-order-1.mp3
+ M public/audio/atlas/nombres-order-2.mp3
+ M public/audio/atlas/nombres-order-3.mp3
+ M public/audio/atlas/nombres-order-4.mp3
+ M public/audio/atlas/nombres-order-5.mp3
+ M public/audio/atlas/nombres-order-6.mp3
+ M public/audio/atlas/nombres-order-7.mp3
+ M public/audio/atlas/nombres-order-8.mp3
+ M public/audio/atlas/nombres-order-9.mp3
+ M public/audio/atlas/saisons-find-0.mp3
+ M public/audio/atlas/saisons-intro.mp3
+ M public/audio/atlas/saisons-match-0.mp3
+ M public/audio/atlas/saisons-match-1.mp3
+ M public/audio/atlas/saisons-match-2.mp3
+ M public/audio/atlas/saisons-match-3.mp3
+ M public/audio/atlas/saisons-mot-0.mp3
+ M public/audio/atlas/saisons-mot-1.mp3
+ M public/audio/atlas/saisons-mot-2.mp3
+ M public/audio/atlas/saisons-mot-3.mp3
+ M public/audio/bleu.mp3
+ M public/audio/bravo.mp3
+ M public/audio/directed/again.mp3
+ M public/audio/directed/bravo.mp3
+ M public/audio/directed/intro.mp3
+ M public/audio/find-bleu.mp3
+ M public/audio/find-jaune.mp3
+ M public/audio/find-rouge.mp3
+ M public/audio/find-vert.mp3
+ M public/audio/intro.mp3
+ M public/audio/jaune.mp3
+ M public/audio/rouge.mp3
+ M public/audio/vert.mp3
+ M public/audio/yes.mp3
+ M scripts/measure-performance.mjs
+ M shared/lesson.ts
+ M src/classroom/Palette.tsx
+ M src/classroom/Stage.tsx
+ M src/lib/narration.json
+ M src/studio/LiveStudio.tsx
+ M src/studio/StudioSurface.tsx
+ M src/studio/direction.ts
+ M src/teacher/PaintTools.tsx
+ M src/teacher/Teacher.tsx
+?? art/check_narration.py
+?? art/narrate.py
+?? docs/review/phase7/AUDITION.md
+?? docs/review/phase7/README.md
+?? docs/review/phase7/VOICE.md
+?? docs/review/phase7/audio-check.json
+?? docs/review/phase7/audition.html
+?? docs/review/phase7/git-status.txt
+?? docs/review/phase7/images/cahier-after.png
+?? docs/review/phase7/images/cahier-before.png
+?? docs/review/phase7/images/easel-360x640.webp
+?? docs/review/phase7/images/easel-393x852.webp
+?? docs/review/phase7/images/easel-667-shades.webp
+?? docs/review/phase7/images/easel-667x375.webp
+?? docs/review/phase7/images/easel-844x390.webp
+?? docs/review/phase7/images/easel-balanced-1366.webp
+?? docs/review/phase7/images/easel-high-1920.webp
+?? docs/review/phase7/images/easel-illustrated-1366.webp
+?? docs/review/phase7/images/easel-low-1280.webp
+?? docs/review/phase7/images/full-palette.webp
+?? docs/review/phase7/images/phone-tools.webp
+?? docs/review/phase7/images/voice-alphabet.webp
+?? docs/review/phase7/low-four-after.json
+?? docs/review/phase7/low-four-before.json
+?? docs/review/phase7/performance-low-repeat.json
+?? docs/review/phase7/performance.json
+?? docs/review/phase7/pronunciation-check.json
+?? docs/review/phase7/voice-inventory.json
+?? public/audio/CREDITS.txt
+?? scripts/check-french-names.ps1
+?? scripts/review-easel.mjs
+?? src/classroom/EaselDesk.tsx
+?? src/classroom/easel-desk.css
+?? src/ui/EaselPaints.tsx
+?? src/ui/easel-paints.css
+?? tests/e2e/phase7.spec.ts
+?? tests/phase7.test.ts

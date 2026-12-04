@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { colorOf, paintFraction, type Color, type Lesson, type Voice } from '../../shared/lesson';
 import { studioTime } from '../lib/studioClock';
+import { paintBox } from '../../shared/pigments';
 import type { Graphics } from './settings';
 import type { Beat } from '../../shared/studioMix';
 import { painted } from './direction';
@@ -67,7 +68,7 @@ function IllustratedPaint({ s, reduced }: { s: Lesson; reduced: boolean }) {
     <svg
       className={`paper-paint color-${s.stroke?.color || word}`}
       viewBox="0 0 100 100"
-      aria-label={`Toile : ${s.stroke?.color || 'à peindre'}`}
+      aria-label={`Toile : ${s.stroke ? paintBox[s.stroke.color].word : 'à peindre'}`}
     >
       <defs>
         <clipPath id="paint-region">
@@ -81,7 +82,11 @@ function IllustratedPaint({ s, reduced }: { s: Lesson; reduced: boolean }) {
         strokeWidth="1.1"
         strokeDasharray="2.4 1.8"
       />
-      <path d={SHAPE_PATHS[word]} fill="var(--pigment)" clipPath="url(#paint-region)" />
+      <path
+        d={SHAPE_PATHS[word]}
+        fill={paintBox[s.stroke?.color ?? word].hex}
+        clipPath="url(#paint-region)"
+      />
     </svg>
   );
 }

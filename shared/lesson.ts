@@ -1,6 +1,6 @@
 import { initialMix, isBus, type Mix, type Bus, type Beat } from './studioMix.ts';
 import { isSubject, type Place, type Subject } from './subjects.ts';
-import { pigments } from './pigments.ts';
+import { isHue, pigments, type Hue } from './pigments.ts';
 import { newDesk, isDeskCommand, type Desk, type DeskCommand } from './paper.ts';
 import {
   newBook,
@@ -47,7 +47,7 @@ export const PAINT_MS = 1950;
 export const PAINT_MARK_IN = 0.32,
   PAINT_MARK_OUT = 0.9;
 export interface Stroke {
-  color: Color;
+  color: Hue;
   elapsed: number;
   since: number | null;
   take: number;
@@ -81,7 +81,7 @@ export interface Lesson {
   volume: number;
   spotlight: boolean;
   activity: 'guide' | 'paint' | 'review';
-  pigment: Color | null;
+  pigment: Hue | null;
   stroke: Stroke | null;
   paused: boolean;
   mix: Mix;
@@ -125,7 +125,7 @@ export type Command =
   | { type: 'volume'; value: number }
   | { type: 'mix'; bus: Bus; value: number }
   | { type: 'calm' | 'music'; value: boolean }
-  | { type: 'swatch'; color: Color };
+  | { type: 'swatch'; color: Hue };
 export const initialLesson = (subject: Place = 'accueil'): Lesson => ({
   colorPage: 'nuancier',
   desk: newDesk(),
@@ -146,6 +146,10 @@ export const initialLesson = (subject: Place = 'accueil'): Lesson => ({
   musicOn: false,
 });
 export const isColor = (v: unknown): v is Color => COLORS.includes(v as Color);
+// The four sculpted answer pots keep their studio voice keys. The other
+// mixtures use the very same local name recording as the nuancier.
+const pigmentVoice = (h: Hue): Voice =>
+  isColor(h) ? h : `atlas/couleurs-mot-${pigments.findIndex((p) => p.id === h)}`;
 export const chapterOf = (step: number) =>
   step === 0 ? 0 : step < 5 ? 1 : step < LAST_STEP ? 2 : 3;
 export const isGame = (s: number) => chapterOf(s) === 2;
@@ -394,7 +398,12 @@ export function applyCommand(s: Lesson, c: Command, now = 0): { state: Lesson; c
     case 'pronounce':
       cues.push({
         kind: 'voice',
-        clip: s.activity !== 'guide' ? s.pigment || colorOf(s.step) || 'intro' : voiceOf(s.step),
+        clip:
+          s.activity !== 'guide'
+            ? s.pigment
+              ? pigmentVoice(s.pigment)
+              : colorOf(s.step) || 'intro'
+            : voiceOf(s.step),
       });
       break;
     case 'reveal':
@@ -404,6 +413,11 @@ export function applyCommand(s: Lesson, c: Command, now = 0): { state: Lesson; c
       }
       break;
     case 'swatch':
+      if (s.activity === 'paint' && isHue(c.color)) {
+        state = { ...s, pigment: c.color }; // the in-flight or dry take stays on the paper
+        cues.push({ kind: 'voice', clip: pigmentVoice(c.color) });
+        break;
+      }
       if (!isColor(c.color)) break;
       if (!isGame(s.step) || s.activity !== 'guide') {
         state = { ...s, pigment: c.color };
@@ -426,7 +440,7 @@ export function applyCommand(s: Lesson, c: Command, now = 0): { state: Lesson; c
 /** Socket payloads are untrusted even on a local network. */
 export function isCommand(v: unknown): v is Command {
   if (!v || typeof v !== 'object' || !('type' in v) || typeof v.type !== 'string') return false;
-  if (v.type === 'swatch') return 'color' in v && isColor(v.color);
+  if (v.type === 'swatch') return 'color' in v && isHue(v.color);
   if (v.type.startsWith('ink')) return isDeskCommand(v);
   if (v.type === 'colorPage')
     return (

@@ -37,6 +37,7 @@ import { activateTarget, bindStudio, type Target } from './input';
 import type { Quality } from './settings';
 import type { Beat } from '../../shared/studioMix';
 import { sound } from '../lib/sound';
+import { paintBox } from '../../shared/pigments';
 import { contactMatte } from './contactMatte';
 
 export interface LiveProps {
@@ -50,12 +51,6 @@ export interface LiveProps {
   onReady: () => void;
 }
 const extendLoader = (l: GLTFLoader) => l.setMeshoptDecoder(MeshoptDecoder);
-const tint: Record<Color, string> = {
-  rouge: '#e94c40',
-  bleu: '#387ed7',
-  jaune: '#ffd044',
-  vert: '#53a96e',
-};
 const URL = '/studio/atelier.glb';
 const limits = {
   high: { dpr: 1.8, hz: 60 },
@@ -108,7 +103,7 @@ function Cast(props: LiveProps) {
         if (o instanceof Mesh) o.material = m;
       });
     }
-    const brushMat = new MeshStandardMaterial({ color: tint.rouge, roughness: 0.33 });
+    const brushMat = new MeshStandardMaterial({ color: paintBox.rouge.hex, roughness: 0.33 });
     root.getObjectByName('BrushPigment')?.traverse((o) => {
       if (o instanceof Mesh) o.material = brushMat;
     });
@@ -142,15 +137,15 @@ function Cast(props: LiveProps) {
     // An easel-side sample cup uses the same pot sculpt and glaze. The four
     // bench pots and their hit proxies never leave the children's answer row.
     const easel = root.getObjectByName('WelcomePainting')!.parent!;
-    const cups = pots.map((p) => {
-      const cup = p.clone(true);
-      cup.name = 'Easel sample';
-      cup.scale.setScalar(0.29);
-      cup.position.set(-0.12, 1.409, 0.21);
-      cup.visible = false;
-      easel.add(cup);
-      return cup;
+    const cup = pots[0].clone(true);
+    cup.name = 'Easel sample';
+    cup.scale.setScalar(0.29);
+    cup.position.set(-0.12, 1.409, 0.21);
+    cup.visible = false;
+    cup.traverse((o) => {
+      if (o instanceof Mesh) o.material = brushMat;
     });
+    easel.add(cup);
     const actor = articulate(root, shapes as Record<Color, Object3D>);
     const matte = contactMatte();
     root.add(matte.mesh);
@@ -187,7 +182,7 @@ function Cast(props: LiveProps) {
       targets,
       invisible,
       actor,
-      cups,
+      cup,
       matte,
       fox,
       welcome: root.getObjectByName('WelcomePainting')!,
@@ -322,9 +317,9 @@ function Cast(props: LiveProps) {
     rig.brushMat.color.set(
       s.step >= 5 && s.step <= 8 && s.activity === 'guide'
         ? s.choice && (s.outcome === 'correct' || s.outcome === 'revealed')
-          ? tint[s.choice]
+          ? paintBox[s.choice].hex
           : '#bb8451'
-        : tint[inkColor],
+        : paintBox[inkColor].hex,
     );
     rig.welcome.visible = !demo && (!word || s.activity === 'review');
     for (const c of COLORS) {
@@ -338,7 +333,7 @@ function Cast(props: LiveProps) {
       if (!s.paused) shape.scale.setScalar(1 - 0.065 * (1 - arrival) ** 2);
       if (demo && s.stroke) {
         rig.inks[c]!.value = 1;
-        m.color.set(tint[s.stroke.color]);
+        m.color.set(paintBox[s.stroke.color].hex);
         if (word) rig.clip.constant = rig.actor.work.frontier(word, latest.current.reduced ? 1 : p);
         m.roughness = latest.current.reduced
           ? 0.61
@@ -363,7 +358,6 @@ function Cast(props: LiveProps) {
         focused = hover.current === c;
       rig.ghosts[i].visible = demo && word === c && (!s.stroke || p < 1);
       const pot = rig.pots[i];
-      rig.cups[i].visible = demo && !!s.pigment && inkColor === c;
       const target = rig.homes[i] + (focused ? 0.17 : chosen ? 0.085 : 0);
       pot.position.y = MathUtils.lerp(
         pot.position.y,
@@ -373,6 +367,7 @@ function Cast(props: LiveProps) {
     }
     const profile = samples.current.profile,
       poseStart = profile ? performance.now() : 0;
+    rig.cup.visible = demo && !!s.pigment;
     const state = rig.actor.pose(
       s,
       latest.current.beat,
@@ -382,7 +377,7 @@ function Cast(props: LiveProps) {
       dt,
       hover.current,
       latest.current.reduced,
-      rig.cups[COLORS.indexOf(inkColor)],
+      rig.cup,
     );
     if (profile) samples.current.poseMs += performance.now() - poseStart;
     rig.matte.mesh.position.set(rig.fox.position.x, 0.014, rig.fox.position.z + 0.12);

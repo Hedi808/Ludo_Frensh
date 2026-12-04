@@ -1,0 +1,67 @@
+{
+  "files": 329,
+  "encoding": "MP3 / 24000 Hz / mono / 64000 bit/s",
+  "oldBytes": 5088149,
+  "newBytes": 3877900,
+  "edgeThreshold": "First/last decoded sample exceeding 0.002 FS",
+  "seconds": {
+    "min": {
+      "value": 0.307,
+      "path": "/audio/atlas/alphabet-mot-4.mp3"
+    },
+    "max": {
+      "value": 5.131,
+      "path": "/audio/atlas/saisons-intro.mp3"
+    }
+  },
+  "LUFS": {
+    "min": {
+      "value": -25.15,
+      "path": "/audio/atlas/alphabet-mot-20.mp3"
+    },
+    "max": {
+      "value": -20.35,
+      "path": "/audio/atlas/saisons-mot-1.mp3"
+    }
+  },
+  "dBTP": {
+    "min": {
+      "value": -9.5,
+      "path": "/audio/atlas/alphabet-mot-9.mp3"
+    },
+    "max": {
+      "value": -2.69,
+      "path": "/audio/atlas/saisons-match-0.mp3"
+    }
+  },
+  "headMs": {
+    "min": {
+      "value": 0.4,
+      "path": "/audio/atlas/alphabet-mot-0.mp3"
+    },
+    "max": {
+      "value": 56.4,
+      "path": "/audio/atlas/corps-find-7.mp3"
+    }
+  },
+  "tailMs": {
+    "min": {
+      "value": 1.6,
+      "path": "/audio/atlas/nombres-mot-2.mp3"
+    },
+    "max": {
+      "value": 136.5,
+      "path": "/audio/atlas/animaux-mot-8.mp3"
+    }
+  },
+  "final10msRMSdBFS": {
+    "min": {
+      "value": -120.0,
+      "path": "/audio/atlas/alphabet-mot-24.mp3"
+    },
+    "max": {
+      "value": -46.4,
+      "path": "/audio/atlas/saisons-mot-1.mp3"
+    }
+  }
+}

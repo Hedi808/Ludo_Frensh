@@ -1,0 +1,4788 @@
+{
+  "oldRevision": "59f21d5933de89d45670776fa45afa1117a4ab96",
+  "oldVoice": "Microsoft Hortense Desktop (fr-FR)",
+  "newVoice": "Kokoro-82M v1.0 / ff_siwis (fr-FR), neural synthesis",
+  "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+  "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+  "files": [
+    {
+      "path": "/audio/again.mp3",
+      "text": "Regardons encore.",
+      "keys": [
+        "again:fallback"
+      ],
+      "phonemes": "ʁəɡaʁdˈɔ̃z ɑ̃kˈɔʁ.",
+      "oldGitBlob": "ade2423670e270709a9e0f7cef7e90ff89f73ba2",
+      "oldBytes": 17848,
+      "sha256": "e1980675cf76a79ae03ba3862e9f5ac02b5697d86b8c57d6fc7e7421b16f7e8f",
+      "bytes": 10412,
+      "seconds": 1.219,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/accueil.mp3",
+      "text": "Bienvenue dans le monde de Ludo ! Choisis ce que tu veux apprendre aujourd’hui !",
+      "keys": [
+        "atlas/accueil"
+      ],
+      "phonemes": "bjɛ̃vnˈy dɑ̃ lə mˈɔ̃d də lydˈo ! ʃwazˈi sə kə ty vˈøz apʁˈɑ̃dʁ oʒuʁdyˈi !",
+      "oldGitBlob": "3016abb4afc6b18b0e0b902a93059bbbbe7e6c3b",
+      "oldBytes": 38252,
+      "sha256": "7dd43f81bd22b10a0276693955da4dd0ab014c47d98cf39b30f59b4491e739c0",
+      "bytes": 32108,
+      "seconds": 3.928,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-fin.mp3",
+      "text": "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+      "keys": [
+        "atlas/alphabet-fin",
+        "atlas/nombres-fin",
+        "atlas/animaux-fin",
+        "atlas/formes-fin",
+        "atlas/fruits-fin",
+        "atlas/jours-fin",
+        "atlas/saisons-fin",
+        "atlas/corps-fin"
+      ],
+      "phonemes": "bʁavˈo a tut la klˈas ! a bjɛ̃tˈoː puʁ yn nuvˈɛl dekuvˈɛʁt !",
+      "oldGitBlob": "3aa0b22f9f88be96c9a0488ab0c49dd343cc1578",
+      "oldBytes": 35804,
+      "sha256": "6f2280ad7833d839c983034a3bc843d7aa6e57858d4946dee82c1b7a5547ebc2",
+      "bytes": 29036,
+      "seconds": 3.537,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-0.mp3",
+      "text": "Montre la lettre A.",
+      "keys": [
+        "atlas/alphabet-find-0"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ a.",
+      "oldGitBlob": "fa1aa06e1165609659a2c49418ddea95465ffed1",
+      "oldBytes": 12332,
+      "sha256": "3eb2a9bb8ad2e04cef6a8a9950ffc235080f91151c172d62d20b1aca4ed9cf8f",
+      "bytes": 10796,
+      "seconds": 1.266,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-1.mp3",
+      "text": "Montre la lettre B.",
+      "keys": [
+        "atlas/alphabet-find-1"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ be.",
+      "oldGitBlob": "7b2d153dbc392e836cdef977a87b97c739cd6118",
+      "oldBytes": 13340,
+      "sha256": "20906849bbc75ee96a1698c74459581a1e72f494af40e6d768e9e4cfdf8b1cf3",
+      "bytes": 11372,
+      "seconds": 1.339,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-10.mp3",
+      "text": "Montre la lettre K.",
+      "keys": [
+        "atlas/alphabet-find-10"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ka.",
+      "oldGitBlob": "c72f4a696a247d80ff13dc3d88870fc3d9eb5406",
+      "oldBytes": 13340,
+      "sha256": "8b848564635d6933865a601cd2f135e5cd09e0b96b2d850b24a70123d78d83ca",
+      "bytes": 11180,
+      "seconds": 1.318,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-11.mp3",
+      "text": "Montre la lettre L.",
+      "keys": [
+        "atlas/alphabet-find-11"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ɛl.",
+      "oldGitBlob": "be5a33d9563e5d48115a6a3e37514d66b2031be7",
+      "oldBytes": 13772,
+      "sha256": "6fd0cface67afb06d64bd4f6a7ec536696d7e854979c4ae84ea8714f5bac9335",
+      "bytes": 11756,
+      "seconds": 1.391,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-12.mp3",
+      "text": "Montre la lettre M.",
+      "keys": [
+        "atlas/alphabet-find-12"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ɛm.",
+      "oldGitBlob": "09a4b6975fa1891bb2847b47bf3c0f070a264ad1",
+      "oldBytes": 13772,
+      "sha256": "6af9e56e919aa34fc081d9e28f9c90349ea1ad04779b8d12634e910389d8108c",
+      "bytes": 9260,
+      "seconds": 1.07,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "",
+        "after": " kɔm dɑ̃z œ̃ mˈo."
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-13.mp3",
+      "text": "Montre la lettre N.",
+      "keys": [
+        "atlas/alphabet-find-13"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ɛn.",
+      "oldGitBlob": "9d6298b4a4b4eb92914a7df03a166fe2f9b89159",
+      "oldBytes": 13772,
+      "sha256": "aaa191e684684da69287c1aa45aed17fb81fa61c4abe4e1ec1cdf971533471e2",
+      "bytes": 11756,
+      "seconds": 1.371,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-14.mp3",
+      "text": "Montre la lettre O.",
+      "keys": [
+        "atlas/alphabet-find-14"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ o.",
+      "oldGitBlob": "85ed8496dd44f9c27fe55717c0fb1d8ab78d81b1",
+      "oldBytes": 12620,
+      "sha256": "148ef6d718665b1311b77f41567e4490a21346026e15b2905ede3300f8b982ea",
+      "bytes": 10988,
+      "seconds": 1.274,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-15.mp3",
+      "text": "Montre la lettre P.",
+      "keys": [
+        "atlas/alphabet-find-15"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ pe.",
+      "oldGitBlob": "801a878163ea020dcec7d13c2e7ed6dd96d3aff8",
+      "oldBytes": 13484,
+      "sha256": "405a8355b1e233311bc6dccda5efb1644aa9b931fb5b4e389ae35d60b295f338",
+      "bytes": 11180,
+      "seconds": 1.319,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-16.mp3",
+      "text": "Montre la lettre Q.",
+      "keys": [
+        "atlas/alphabet-find-16"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ kˈy.",
+      "oldGitBlob": "eb473590b8805c60c187f95e61fefd7bc021662c",
+      "oldBytes": 13340,
+      "sha256": "80879e06b4bd9ca8f7ecff137f61db2bae082ba6e6de3280f394e278a76a8370",
+      "bytes": 10028,
+      "seconds": 1.173,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "",
+        "after": " pʁɑ̃ tɔ̃ tˈɑ̃."
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-17.mp3",
+      "text": "Montre la lettre R.",
+      "keys": [
+        "atlas/alphabet-find-17"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ɛʁ.",
+      "oldGitBlob": "cd7c1c814774f67ba785c19d033cc105c66187e3",
+      "oldBytes": 14060,
+      "sha256": "da07ae31ae2d383cad11ac3e3aabf98666540ddd9efa01edc97a4530ce2e5d99",
+      "bytes": 11180,
+      "seconds": 1.31,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-18.mp3",
+      "text": "Montre la lettre S.",
+      "keys": [
+        "atlas/alphabet-find-18"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ɛs.",
+      "oldGitBlob": "33b864e4533ec9ff15ab29b4c6050240e7c060dc",
+      "oldBytes": 13916,
+      "sha256": "66a6a84d43e027a149c7c272a0f16f35b7f2c7f6adff1d3da73a24ee385443cf",
+      "bytes": 11756,
+      "seconds": 1.385,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-19.mp3",
+      "text": "Montre la lettre T.",
+      "keys": [
+        "atlas/alphabet-find-19"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ tˈe.",
+      "oldGitBlob": "57a7e357d01abc771bc17ebd992fe00bd8b8f751",
+      "oldBytes": 13484,
+      "sha256": "99936dfe4721e803d312ec435ab8a566f2355c6c5ae167f9682e2e5627ef4244",
+      "bytes": 9836,
+      "seconds": 1.147,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "",
+        "after": " pʁɑ̃ tɔ̃ tˈɑ̃."
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-2.mp3",
+      "text": "Montre la lettre C.",
+      "keys": [
+        "atlas/alphabet-find-2"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ se.",
+      "oldGitBlob": "0e5e19ab6168a9db36adf237f267ee23beda1e08",
+      "oldBytes": 13628,
+      "sha256": "631c0637136fef5e64688173a47ee5febcfaef214c0dfa99603fa28e34ccc611",
+      "bytes": 11180,
+      "seconds": 1.318,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-20.mp3",
+      "text": "Montre la lettre U.",
+      "keys": [
+        "atlas/alphabet-find-20"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ˈy.",
+      "oldGitBlob": "8822b2169c22ad8ac087acc9d76b5127f1e0f4f9",
+      "oldBytes": 12332,
+      "sha256": "79d0f6634ff58881471dd909ad1f938c68c9316d1b0f49eac6514f7f2dd5f8a3",
+      "bytes": 9068,
+      "seconds": 1.053,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "",
+        "after": " pʁɑ̃ tɔ̃ tˈɑ̃."
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-21.mp3",
+      "text": "Montre la lettre V.",
+      "keys": [
+        "atlas/alphabet-find-21"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ve.",
+      "oldGitBlob": "0b742ad2b94031ccdd71b3c99605e92d791630ad",
+      "oldBytes": 13340,
+      "sha256": "ed3c53b8f2e2df13c4b6c388657d13f2a1306aa48d0f20b80b8fef8dc445129b",
+      "bytes": 11180,
+      "seconds": 1.316,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-22.mp3",
+      "text": "Montre la lettre W.",
+      "keys": [
+        "atlas/alphabet-find-22"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ dubləve.",
+      "oldGitBlob": "ca666af190c234e46cbd39888c4ee18c34806ce8",
+      "oldBytes": 15644,
+      "sha256": "328a29f8dd8c419eba65c9325b6a10e0d5a9291f1e555fe15e92b15dae88da27",
+      "bytes": 13100,
+      "seconds": 1.55,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-23.mp3",
+      "text": "Montre la lettre X.",
+      "keys": [
+        "atlas/alphabet-find-23"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ iks.",
+      "oldGitBlob": "2f6cc50b1375c2ce6ca5165066d8e90e90b38673",
+      "oldBytes": 14060,
+      "sha256": "d2a705fdf2dec8615813d9798ba9dfa3712c55f681de148e137251540217846d",
+      "bytes": 12140,
+      "seconds": 1.439,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-24.mp3",
+      "text": "Montre la lettre Y.",
+      "keys": [
+        "atlas/alphabet-find-24"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ i ɡʁɛk.",
+      "oldGitBlob": "a51bd3af0c0de9d3cf1bcd5dc13f413c31da23e4",
+      "oldBytes": 12620,
+      "sha256": "62962ad5a00c0d0d583f6d4f7837a032da3e7b0a39cf5fcc0a538018bfc31e3f",
+      "bytes": 12908,
+      "seconds": 1.532,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-25.mp3",
+      "text": "Montre la lettre Z.",
+      "keys": [
+        "atlas/alphabet-find-25"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ zɛd.",
+      "oldGitBlob": "407d41082c318f4eb257aa8251ae179c253b70bd",
+      "oldBytes": 14636,
+      "sha256": "02a47ee6ca29fd96727d82f5fed5a53f8a77e2a48db931fc95f1b919e9f4b4e7",
+      "bytes": 12332,
+      "seconds": 1.442,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-3.mp3",
+      "text": "Montre la lettre D.",
+      "keys": [
+        "atlas/alphabet-find-3"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ de.",
+      "oldGitBlob": "02ccf7d37de98ac84fb49a8b3330f50f04e7711e",
+      "oldBytes": 13340,
+      "sha256": "7fd213e4170b5aecaef140ee995648d175cd0635a6877f1c74d8f1199afc824a",
+      "bytes": 11372,
+      "seconds": 1.338,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-4.mp3",
+      "text": "Montre la lettre E.",
+      "keys": [
+        "atlas/alphabet-find-4"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ : ø.",
+      "oldGitBlob": "483ee282553f499bf86e4cea840c1df275d04a3d",
+      "oldBytes": 12620,
+      "sha256": "d60bae3c31260788a97ae812020fe305e3103cb47f21d675626b90e2655d2c4a",
+      "bytes": 13484,
+      "seconds": 1.593,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-5.mp3",
+      "text": "Montre la lettre F.",
+      "keys": [
+        "atlas/alphabet-find-5"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ɛf.",
+      "oldGitBlob": "fd94a9608b2c5c03a69474117abc8f576c5fdde4",
+      "oldBytes": 14060,
+      "sha256": "e64a821e8ddf02cc16b095b594c56e845bb3904d3d162fda36619ce20cf00ca2",
+      "bytes": 11756,
+      "seconds": 1.384,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-6.mp3",
+      "text": "Montre la lettre G.",
+      "keys": [
+        "atlas/alphabet-find-6"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ ʒe.",
+      "oldGitBlob": "85576c2d2de6cc4e849ee8b616fdb71cd4976dd3",
+      "oldBytes": 13484,
+      "sha256": "d55afebf63f3c646ce6b3d78354ae619ea8e00bce7569343e588b2cc34a1fa9e",
+      "bytes": 11372,
+      "seconds": 1.336,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-7.mp3",
+      "text": "Montre la lettre H.",
+      "keys": [
+        "atlas/alphabet-find-7"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ aʃ.",
+      "oldGitBlob": "dfc770f0db0932306c79a5736d4941954a785e62",
+      "oldBytes": 13772,
+      "sha256": "216e2404512defaadde904365ad1b6e280e1f3195180aab5f2d3884f4d38391e",
+      "bytes": 11756,
+      "seconds": 1.389,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-8.mp3",
+      "text": "Montre la lettre I.",
+      "keys": [
+        "atlas/alphabet-find-8"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ i.",
+      "oldGitBlob": "c5cef28a18b21f119d1ecb297edf9e0225b2a47a",
+      "oldBytes": 12620,
+      "sha256": "412ea5559292967d3662468dcce3cef47ab22cccafb825f27219d91fed0a3d7f",
+      "bytes": 10796,
+      "seconds": 1.264,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-find-9.mp3",
+      "text": "Montre la lettre J.",
+      "keys": [
+        "atlas/alphabet-find-9"
+      ],
+      "phonemes": "mˈɔ̃tʁ la lˈɛtʁ : ʒˈi?",
+      "oldGitBlob": "1b34533d70dc8f49a76091ac7170348fda6498cb",
+      "oldBytes": 13484,
+      "sha256": "c423e0d79f2689b11110e4b5b1897bb28bd97fe67c6583a3a838bfce8aedb3a0",
+      "bytes": 11756,
+      "seconds": 1.39,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-intro.mp3",
+      "text": "L’alphabet. De A à Z, chaque lettre ouvre une petite histoire.",
+      "keys": [
+        "atlas/alphabet-intro"
+      ],
+      "phonemes": "lalfabˈɛ. də a a zˈɛd, ʃak lˈɛtʁ ˈuvʁ yn pətˈit istwˈaʁ.",
+      "oldGitBlob": "0870e480a1e29a2066b4121a6379847d8441ad36",
+      "oldBytes": 38540,
+      "sha256": "bd0d014f1d9fda87aca6c323cd67d66c0d974cf6a63971c0827e66ab36ba0506",
+      "bytes": 28076,
+      "seconds": 3.416,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-0.mp3",
+      "text": "Quelle minuscule correspond à A ?",
+      "keys": [
+        "atlas/alphabet-match-0"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈa?",
+      "oldGitBlob": "b3ba4c83a6f772a4b1800010886e276fb3634a18",
+      "oldBytes": 17516,
+      "sha256": "f80bbbf9aa30b05fefaeec8907ae7f149e23b9ba8e9627e364e610d46218f148",
+      "bytes": 14636,
+      "seconds": 1.73,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-1.mp3",
+      "text": "Quelle minuscule correspond à B ?",
+      "keys": [
+        "atlas/alphabet-match-1"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa bˈe?",
+      "oldGitBlob": "69853240de9f8217178e5bf9752434d00b9d2e94",
+      "oldBytes": 18236,
+      "sha256": "b82eb4040c09bd15aa8fd55065e8eedf88701de186cbe6c64672c916b6b264ee",
+      "bytes": 15212,
+      "seconds": 1.816,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-10.mp3",
+      "text": "Quelle minuscule correspond à K ?",
+      "keys": [
+        "atlas/alphabet-match-10"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa kˈa?",
+      "oldGitBlob": "0a18e9ba77f98ca8bc6c3082b7faccf370b9ac6a",
+      "oldBytes": 18380,
+      "sha256": "1a7fdd18f4c14a1740397569dc6444dd027f5e33cb303303fb1e54b23c35a142",
+      "bytes": 15404,
+      "seconds": 1.848,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-11.mp3",
+      "text": "Quelle minuscule correspond à L ?",
+      "keys": [
+        "atlas/alphabet-match-11"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈɛl?",
+      "oldGitBlob": "ec262829ddda0c051caeabe1ea0bf0ca23c5878c",
+      "oldBytes": 18668,
+      "sha256": "c7310640425e8c93c8b618b5b665f02028df03bd9de5ab0ca083bbe459f624af",
+      "bytes": 15788,
+      "seconds": 1.878,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-12.mp3",
+      "text": "Quelle minuscule correspond à M ?",
+      "keys": [
+        "atlas/alphabet-match-12"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈɛm?",
+      "oldGitBlob": "73c92d232ba1225708be30990e6a6096e5dcd22c",
+      "oldBytes": 18668,
+      "sha256": "149a80858a20773a32641cb82abdcef1d2987e4b3f557dddc53d1f9cf9c21c65",
+      "bytes": 15980,
+      "seconds": 1.906,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-13.mp3",
+      "text": "Quelle minuscule correspond à N ?",
+      "keys": [
+        "atlas/alphabet-match-13"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈɛn?",
+      "oldGitBlob": "4008d63301ea74f7632061fb5acba63780f1d353",
+      "oldBytes": 18668,
+      "sha256": "baa3270c59014231d2ab26a791ac1b5c5c0dac27fc88237454effc275f1d5e01",
+      "bytes": 15980,
+      "seconds": 1.906,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-14.mp3",
+      "text": "Quelle minuscule correspond à O ?",
+      "keys": [
+        "atlas/alphabet-match-14"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈo?",
+      "oldGitBlob": "5e7a66b91fb6a9efc0deb3fd938efba7add20264",
+      "oldBytes": 17516,
+      "sha256": "0411f8f630d635cc51bf70e4d4792af973138e250a724c4e0c474013a21dd1e4",
+      "bytes": 14636,
+      "seconds": 1.741,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-15.mp3",
+      "text": "Quelle minuscule correspond à P ?",
+      "keys": [
+        "atlas/alphabet-match-15"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa pˈe?",
+      "oldGitBlob": "6c9f279a6bf011e82374b646c898aaaae6adcf8d",
+      "oldBytes": 18524,
+      "sha256": "03a4ecb99a57870178b1fa5a0ace891a8d718523c4a7b968868bc2f53d165376",
+      "bytes": 15596,
+      "seconds": 1.855,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-16.mp3",
+      "text": "Quelle minuscule correspond à Q ?",
+      "keys": [
+        "atlas/alphabet-match-16"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa kˈy?",
+      "oldGitBlob": "76e6642e8fa804cef5eb6eaef6c9161c3e365e91",
+      "oldBytes": 18380,
+      "sha256": "59efda5bc87c2119740c84e5b52fdbf8b26058f290efa2fbf8d85790b022c6bb",
+      "bytes": 15212,
+      "seconds": 1.808,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-17.mp3",
+      "text": "Quelle minuscule correspond à R ?",
+      "keys": [
+        "atlas/alphabet-match-17"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈɛʁ?",
+      "oldGitBlob": "7f8bc9b1f14917ec7686789b804729eb0b8558b6",
+      "oldBytes": 18812,
+      "sha256": "666cd768bfc77b6eed3d836fb5fb3f5c110682427553dce1d9e9b917b65ce7ee",
+      "bytes": 15788,
+      "seconds": 1.88,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-18.mp3",
+      "text": "Quelle minuscule correspond à S ?",
+      "keys": [
+        "atlas/alphabet-match-18"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈɛs?",
+      "oldGitBlob": "073999e661b5ae25f106de4d624bba28d795db72",
+      "oldBytes": 18812,
+      "sha256": "df74e3c412f4d247534bddb1335bfdfe3bd85954fd64895910899c3c75a8bfc1",
+      "bytes": 15980,
+      "seconds": 1.905,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-19.mp3",
+      "text": "Quelle minuscule correspond à T ?",
+      "keys": [
+        "atlas/alphabet-match-19"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa. te?",
+      "oldGitBlob": "20baa296d0cf0a67d90122e2b9925809a0c7fc81",
+      "oldBytes": 18524,
+      "sha256": "766e60dd75113930100ecde0f20463b1bd2cf2ea671aa7e8fffcef1c7a6163f5",
+      "bytes": 16172,
+      "seconds": 1.934,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-2.mp3",
+      "text": "Quelle minuscule correspond à C ?",
+      "keys": [
+        "atlas/alphabet-match-2"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa sˈe?",
+      "oldGitBlob": "0de0a1029d5fa5a2f1ae4be55d6c08e522e35293",
+      "oldBytes": 18812,
+      "sha256": "0c5423cb6b34c87fbb106e9cbd2235ea230a8f511daff7210aed29329bd89f27",
+      "bytes": 15596,
+      "seconds": 1.866,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-20.mp3",
+      "text": "Quelle minuscule correspond à U ?",
+      "keys": [
+        "atlas/alphabet-match-20"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈy?",
+      "oldGitBlob": "31ade66a54a7801c96122abfbffa21513b565eb2",
+      "oldBytes": 17516,
+      "sha256": "64b292f30c8e0c070ad4d91cf210d3a5731f688821988b0adb803cfd6508596d",
+      "bytes": 14828,
+      "seconds": 1.754,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-21.mp3",
+      "text": "Quelle minuscule correspond à V ?",
+      "keys": [
+        "atlas/alphabet-match-21"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa vˈe?",
+      "oldGitBlob": "ae72dcc874ae85e7e161b301a09830ebd26c80a2",
+      "oldBytes": 18236,
+      "sha256": "3151951219b5bf7c47f551117185bb4651689bdc441c9901a0b12e0892f42cca",
+      "bytes": 15212,
+      "seconds": 1.816,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-22.mp3",
+      "text": "Quelle minuscule correspond à W ?",
+      "keys": [
+        "atlas/alphabet-match-22"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa dubləvˈe?",
+      "oldGitBlob": "3514d3a3eb89eb05c91f9ed6115797c374211a27",
+      "oldBytes": 20396,
+      "sha256": "a970c8243658136d7d37fb9a67303327fae5497fccf8a91de205b47262901d73",
+      "bytes": 17324,
+      "seconds": 2.078,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-23.mp3",
+      "text": "Quelle minuscule correspond à X ?",
+      "keys": [
+        "atlas/alphabet-match-23"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈiks?",
+      "oldGitBlob": "5e19cef960604aac3f2fee0f6c0b313d06d7ed25",
+      "oldBytes": 18956,
+      "sha256": "62d48d5cce714fee94bcd688bafebc05013db0edf80012566f7112925cde2f4b",
+      "bytes": 16364,
+      "seconds": 1.946,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-24.mp3",
+      "text": "Quelle minuscule correspond à Y ?",
+      "keys": [
+        "atlas/alphabet-match-24"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa i ɡʁˈɛk?",
+      "oldGitBlob": "217f9aabecf0c455789a026a31639e51d37c36ae",
+      "oldBytes": 20252,
+      "sha256": "ea7c88b05bba72330afdc9543473030b97f88eb2233285d07fd21a4cfed99a5d",
+      "bytes": 16940,
+      "seconds": 2.025,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-25.mp3",
+      "text": "Quelle minuscule correspond à Z ?",
+      "keys": [
+        "atlas/alphabet-match-25"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa zˈɛd?",
+      "oldGitBlob": "93ea2c7ea685f22f2156a47068724b69906b0318",
+      "oldBytes": 19532,
+      "sha256": "4ec5010d478257ff9170964b0f3f830097b8838923ebd948bbbb9fb2f0cc53ae",
+      "bytes": 16364,
+      "seconds": 1.953,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-3.mp3",
+      "text": "Quelle minuscule correspond à D ?",
+      "keys": [
+        "atlas/alphabet-match-3"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa dˈe?",
+      "oldGitBlob": "882ab78ff9c85947dd0df37ad9c30e9c693dbad5",
+      "oldBytes": 18236,
+      "sha256": "576bc7f4985d1ed01e024d2cc3251ebe56121569d1c24c5e5cc2ccec1972b3dc",
+      "bytes": 15212,
+      "seconds": 1.817,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-4.mp3",
+      "text": "Quelle minuscule correspond à E ?",
+      "keys": [
+        "atlas/alphabet-match-4"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈø?",
+      "oldGitBlob": "4f7b1a65585af13b14d7f71e18dc43009939149a",
+      "oldBytes": 17516,
+      "sha256": "3929be586e05c6cc0fb197b9ae8d0e990dba85a25531eb814163e238716c7f3c",
+      "bytes": 15020,
+      "seconds": 1.78,
+      "masterLUFS": -20.0,
+      "pickup": "Selected complete earlier neural take from the same recording session."
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-5.mp3",
+      "text": "Quelle minuscule correspond à F ?",
+      "keys": [
+        "atlas/alphabet-match-5"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈɛf?",
+      "oldGitBlob": "67b92a6ef9278d05c013a8a110206ea999511fa0",
+      "oldBytes": 18812,
+      "sha256": "41b265379b2ca2006c5be65c07ff4f2291c6fcd19fc00c47c07ea73ffcc24fa3",
+      "bytes": 15788,
+      "seconds": 1.876,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-6.mp3",
+      "text": "Quelle minuscule correspond à G ?",
+      "keys": [
+        "atlas/alphabet-match-6"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ʒˈe?",
+      "oldGitBlob": "ba6814a19032b4315e405a40477fb774f2cefa26",
+      "oldBytes": 18524,
+      "sha256": "0849e6eb416a3788d6078e9be29c5ff3b79f9221bc22d506a2ec27e9489c1867",
+      "bytes": 15404,
+      "seconds": 1.839,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-7.mp3",
+      "text": "Quelle minuscule correspond à H ?",
+      "keys": [
+        "atlas/alphabet-match-7"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈaʃ?",
+      "oldGitBlob": "83f1acdad2c99eccbb9bfa92aee613df40ad844c",
+      "oldBytes": 18812,
+      "sha256": "b81be891926d1e92462c6b3c6b6affa716651fe936698155aa11197e9ec692db",
+      "bytes": 16364,
+      "seconds": 1.953,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-8.mp3",
+      "text": "Quelle minuscule correspond à I ?",
+      "keys": [
+        "atlas/alphabet-match-8"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ˈi?",
+      "oldGitBlob": "6ffc6ab34ee51774a9a087d4bfe4a3175c65258f",
+      "oldBytes": 17516,
+      "sha256": "9c68b15af57d81ac6db4d89f337e66c35e24b86bd7924608838a7e2f6895fa92",
+      "bytes": 14444,
+      "seconds": 1.727,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-match-9.mp3",
+      "text": "Quelle minuscule correspond à J ?",
+      "keys": [
+        "atlas/alphabet-match-9"
+      ],
+      "phonemes": "kɛl minyskˈyl koʁɛspˈɔ̃ ˈa ʒˈi?",
+      "oldGitBlob": "2aefb7bf2752cd9f789c2b04b41ead3ef942a118",
+      "oldBytes": 18380,
+      "sha256": "2af003ae56e94bb9a5f957d23689b778c4022bd6c88a92de5e58b25dcd14fa2f",
+      "bytes": 15020,
+      "seconds": 1.799,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-0.mp3",
+      "text": "a",
+      "keys": [
+        "atlas/alphabet-mot-0"
+      ],
+      "phonemes": "ˈa.",
+      "oldGitBlob": "f0292f553e1f69ce7526c522203fb97a731c3a80",
+      "oldBytes": 7004,
+      "sha256": "541cf1f24d8257d5fe298622fb43af5dc9b68ec536c2502573304414c03e2add",
+      "bytes": 3692,
+      "seconds": 0.371,
+      "masterLUFS": -21.05,
+      "discardedContext": {
+        "before": "də lalfabˈɛ : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-1.mp3",
+      "text": "bé",
+      "keys": [
+        "atlas/alphabet-mot-1"
+      ],
+      "phonemes": "be?",
+      "oldGitBlob": "3614c8c0217c1ad1af2316c99d75f74289aa8dc2",
+      "oldBytes": 8156,
+      "sha256": "17d4d6921748027d714b54ef8fa89f9d8846748b2bc5753ab1e2f826c26213af",
+      "bytes": 4460,
+      "seconds": 0.468,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "ʁəɡˈaʁd sˈa. ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-10.mp3",
+      "text": "K",
+      "keys": [
+        "atlas/alphabet-mot-10"
+      ],
+      "phonemes": "kˈa.",
+      "oldGitBlob": "4db71765faaeff284d88bdfa28927b694dc623a5",
+      "oldBytes": 7436,
+      "sha256": "bf472ba3eb7a8063ff7495041fbf3b98147032fb3dbc1f2f7b0b02d38ba49c8a",
+      "bytes": 4076,
+      "seconds": 0.417,
+      "masterLUFS": -20.46,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-11.mp3",
+      "text": "elle",
+      "keys": [
+        "atlas/alphabet-mot-11"
+      ],
+      "phonemes": "ˈɛl.",
+      "oldGitBlob": "7ed681a09e62c7953779ef54daf7ad275ad022d3",
+      "oldBytes": 8156,
+      "sha256": "76d9093850162626a0f189f2aa104961d5716617b66a78255653675ebd8de064",
+      "bytes": 4844,
+      "seconds": 0.526,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-12.mp3",
+      "text": "emme",
+      "keys": [
+        "atlas/alphabet-mot-12"
+      ],
+      "phonemes": "ˈɛm.",
+      "oldGitBlob": "f4b5eb0a83993dab27d40dfab6f421897deed5ce",
+      "oldBytes": 8156,
+      "sha256": "099508e9c956734cd9fbeb7f388b41dfed6e0bbd86b798a51d2000af74b1ae22",
+      "bytes": 5420,
+      "seconds": 0.582,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-13.mp3",
+      "text": "N",
+      "keys": [
+        "atlas/alphabet-mot-13"
+      ],
+      "phonemes": "ˈɛn.",
+      "oldGitBlob": "0dfc68fe195bbd38d260f5ba54a1e426accd75e5",
+      "oldBytes": 8156,
+      "sha256": "86fa16110d596e29deced443088c0811beec630e33ed5176308bba0097f419a0",
+      "bytes": 5420,
+      "seconds": 0.578,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-14.mp3",
+      "text": "o",
+      "keys": [
+        "atlas/alphabet-mot-14"
+      ],
+      "phonemes": "ˈo.",
+      "oldGitBlob": "ecb744cb73eef50928a504988f520d38bafec70b",
+      "oldBytes": 7004,
+      "sha256": "7f032c78462785adfdd78524773d03e4ddc9afbca4b0155c8820d2116831f2bf",
+      "bytes": 3500,
+      "seconds": 0.351,
+      "masterLUFS": -21.05,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-15.mp3",
+      "text": "pé",
+      "keys": [
+        "atlas/alphabet-mot-15"
+      ],
+      "phonemes": "pˈe.",
+      "oldGitBlob": "2f69918fec260188a651d785b9452418bb3c3c64",
+      "oldBytes": 7148,
+      "sha256": "e60ec84103fc8663c3806ebd458355540150d32c8493f216ac54dd66b929f7c1",
+      "bytes": 4076,
+      "seconds": 0.41,
+      "masterLUFS": -21.25,
+      "discardedContext": {
+        "before": "də lalfabˈɛ : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-16.mp3",
+      "text": "Q",
+      "keys": [
+        "atlas/alphabet-mot-16"
+      ],
+      "phonemes": "k?y.",
+      "oldGitBlob": "89753e27066670683ed9d755974de8f757614ee3",
+      "oldBytes": 7148,
+      "sha256": "a1e602b906b10a4fb708b92681bad658608949621334b3e853166f8cde189e1a",
+      "bytes": 4076,
+      "seconds": 0.429,
+      "masterLUFS": null,
+      "discardedContext": {
+        "before": "vois?i la l??t? : ",
+        "after": ""
+      },
+      "pickup": "Selected complete word following a verified quiet boundary. Pre-encode loudness not archived; decoded delivery audited with the rest of the set."
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-17.mp3",
+      "text": "erre",
+      "keys": [
+        "atlas/alphabet-mot-17"
+      ],
+      "phonemes": "ˈɛʁ.",
+      "oldGitBlob": "081736bb90fc5b4542cba067cc7cd2f62b569a02",
+      "oldBytes": 8300,
+      "sha256": "1201569f35413c56a23621f4bb4c58be73624b532f6cd2bde96ac7c7bbdaa4e7",
+      "bytes": 4844,
+      "seconds": 0.515,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-18.mp3",
+      "text": "esse",
+      "keys": [
+        "atlas/alphabet-mot-18"
+      ],
+      "phonemes": "ˈɛs.",
+      "oldGitBlob": "4d370cad8353492f9e723e26854687bdc8b5ed9b",
+      "oldBytes": 8300,
+      "sha256": "c4b4d931ee411b9b5b727b84a3c42943bff55452eda780b579ea27eb7b10a854",
+      "bytes": 5228,
+      "seconds": 0.561,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-19.mp3",
+      "text": "té",
+      "keys": [
+        "atlas/alphabet-mot-19"
+      ],
+      "phonemes": "tˈe.",
+      "oldGitBlob": "b145c097be1b767a3f3e05850d6b33e29efe70b1",
+      "oldBytes": 7148,
+      "sha256": "2aaad01e47ac91b47875a4da8e0f9ac4c3ce9f683adae28cee1d6792133853c8",
+      "bytes": 3884,
+      "seconds": 0.396,
+      "masterLUFS": -21.25,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-2.mp3",
+      "text": "C",
+      "keys": [
+        "atlas/alphabet-mot-2"
+      ],
+      "phonemes": "se?",
+      "oldGitBlob": "51001126f8775836d62e3ede924079a3a72ee47b",
+      "oldBytes": 8156,
+      "sha256": "339f954072736871819f83e2a263ccee8a868662edc270cc3cc0d367de14d75d",
+      "bytes": 4268,
+      "seconds": 0.441,
+      "masterLUFS": -22.15,
+      "discardedContext": {
+        "before": "ʁəɡˈaʁd sˈa. ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-20.mp3",
+      "text": "u",
+      "keys": [
+        "atlas/alphabet-mot-20"
+      ],
+      "phonemes": "y?",
+      "oldGitBlob": "3ffd7b44013ca37d3d2d23c7d5aa175280009066",
+      "oldBytes": 6860,
+      "sha256": "7dc3e1cdcc662dba3111450d23ab514b5e039f25440cca6a9c623dd97a9a8947",
+      "bytes": 3692,
+      "seconds": 0.366,
+      "masterLUFS": -24.75,
+      "discardedContext": {
+        "before": "ʁəɡˈaʁd sˈa. ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-21.mp3",
+      "text": "vé",
+      "keys": [
+        "atlas/alphabet-mot-21"
+      ],
+      "phonemes": "ve?",
+      "oldGitBlob": "8f4d166de737a9b2168ca2a8784e1bd555b87a20",
+      "oldBytes": 8300,
+      "sha256": "7b4b14fd9a0092968c76f9e95829d0e3eceb583b64091325f5690d837f547315",
+      "bytes": 4268,
+      "seconds": 0.447,
+      "masterLUFS": -20.25,
+      "discardedContext": {
+        "before": "ʁəɡˈaʁd sˈa. ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-22.mp3",
+      "text": "double vé",
+      "keys": [
+        "atlas/alphabet-mot-22"
+      ],
+      "phonemes": "dubləve.",
+      "oldGitBlob": "3aecd1a8bbad7028a3903b0cbb22d8c6c8cd4418",
+      "oldBytes": 11036,
+      "sha256": "260160247322b44d0b6411f6aca53ed7fdac7ea80c708ce28c8fa2020052ad05",
+      "bytes": 7532,
+      "seconds": 0.846,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-23.mp3",
+      "text": "ixe",
+      "keys": [
+        "atlas/alphabet-mot-23"
+      ],
+      "phonemes": "ˈiks.",
+      "oldGitBlob": "014159695a35d8cb0e2191202b1ee5fcfb49df8a",
+      "oldBytes": 9020,
+      "sha256": "0c86b2872c1ec452bb4146c2166d09d41d15418d5bb3846a6ad371632d63c489",
+      "bytes": 5612,
+      "seconds": 0.608,
+      "masterLUFS": -21.49,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-24.mp3",
+      "text": "i grec",
+      "keys": [
+        "atlas/alphabet-mot-24"
+      ],
+      "phonemes": "i ɡʁɛk.",
+      "oldGitBlob": "f7b69b4d4b30c24ed760215fbd068e71c385708b",
+      "oldBytes": 9740,
+      "sha256": "571285e9d2b9ff69906486461bcb4e123a6193e2afd1e00d29e9b7ad0cb1c16a",
+      "bytes": 7532,
+      "seconds": 0.851,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-25.mp3",
+      "text": "zède",
+      "keys": [
+        "atlas/alphabet-mot-25"
+      ],
+      "phonemes": "zɛd.",
+      "oldGitBlob": "7c326a43c0e393d10ab7e7047f8883e8ed759a71",
+      "oldBytes": 9452,
+      "sha256": "77df584abc9c44eac58e5734c7961ee44eea1ba039119e5563b737645ee5251f",
+      "bytes": 5996,
+      "seconds": 0.66,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-3.mp3",
+      "text": "dé",
+      "keys": [
+        "atlas/alphabet-mot-3"
+      ],
+      "phonemes": "de.",
+      "oldGitBlob": "fd13e0cdd49da01e109221e555296af56958c7c7",
+      "oldBytes": 8156,
+      "sha256": "c56ac380e5528a0dda77d432d551937849d70a369a161fa81a37b8164e3dd50b",
+      "bytes": 4652,
+      "seconds": 0.504,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-4.mp3",
+      "text": "e",
+      "keys": [
+        "atlas/alphabet-mot-4"
+      ],
+      "phonemes": "“ø”.",
+      "oldGitBlob": "0be98693039cffba14b095d3ec412bcbd81169d6",
+      "oldBytes": 7004,
+      "sha256": "6e26b3346573a7c938f42527e0bc473f30dc9c4c7b6affd37447d949c51d46a0",
+      "bytes": 3116,
+      "seconds": 0.307,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-5.mp3",
+      "text": "F",
+      "keys": [
+        "atlas/alphabet-mot-5"
+      ],
+      "phonemes": "ˈɛf.",
+      "oldGitBlob": "e69fe4cc27554f20bbd1605df124c52f2b45bbb9",
+      "oldBytes": 8300,
+      "sha256": "c9556600ea939a299661ce0ff6414cdfa299aad93946e2b10c17d4da5607fccb",
+      "bytes": 5036,
+      "seconds": 0.547,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "ʁepetˈɔ̃ ɑ̃sˈɑ̃bl : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-6.mp3",
+      "text": "gé",
+      "keys": [
+        "atlas/alphabet-mot-6"
+      ],
+      "phonemes": "ʒe.",
+      "oldGitBlob": "3ffea00623e0675416f3ac8b1c2008f5d30fdbb5",
+      "oldBytes": 8300,
+      "sha256": "914fec1fb64549ce704c69d2f273eab10671aff63e0ad852dd57861f842b3b73",
+      "bytes": 5036,
+      "seconds": 0.545,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-7.mp3",
+      "text": "hache",
+      "keys": [
+        "atlas/alphabet-mot-7"
+      ],
+      "phonemes": "aʃ.",
+      "oldGitBlob": "06ad97a75c5002aadd953e123ec6f7e4dac9f60d",
+      "oldBytes": 8300,
+      "sha256": "6649f8471525676e29bb13d5a3fc907373c84efd225b0386b80f4fab7502f0c3",
+      "bytes": 4652,
+      "seconds": 0.492,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-8.mp3",
+      "text": "i",
+      "keys": [
+        "atlas/alphabet-mot-8"
+      ],
+      "phonemes": "ˈi.",
+      "oldGitBlob": "6bf85cc9c5e7cb75e2180b7ee7dbcaff8236d32b",
+      "oldBytes": 6860,
+      "sha256": "d1f9f5ee957217c2dc0c94150a5f4b6a27223750d4156a1b81866d06afade3dd",
+      "bytes": 3500,
+      "seconds": 0.352,
+      "masterLUFS": -23.65,
+      "discardedContext": {
+        "before": "vwasˈi la lˈɛtʁ : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/alphabet-mot-9.mp3",
+      "text": "ji",
+      "keys": [
+        "atlas/alphabet-mot-9"
+      ],
+      "phonemes": "ʒi?",
+      "oldGitBlob": "d909a2a8ec323d2f0aa02515a8cdc13c477633f9",
+      "oldBytes": 8300,
+      "sha256": "f535f033aef31486948819db2783799c3b651d5609957e1cff711df574d0cc8a",
+      "bytes": 4268,
+      "seconds": 0.447,
+      "masterLUFS": -22.25,
+      "discardedContext": {
+        "before": "ʁəɡˈaʁd sˈa. ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/animaux-find-0.mp3",
+      "text": "Où est le chat ?",
+      "keys": [
+        "atlas/animaux-find-0"
+      ],
+      "phonemes": "u ɛ lə ʃˈa ?",
+      "oldGitBlob": "b4757795055849badd20bb7df8ab8e8d72b5005b",
+      "oldBytes": 10172,
+      "sha256": "52757625ae2faa8b1a51f8ef44a385526c6faaffbbf44a6ba7d59c5315cfac4c",
+      "bytes": 8108,
+      "seconds": 0.934,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-find-1.mp3",
+      "text": "Où est le chien ?",
+      "keys": [
+        "atlas/animaux-find-1"
+      ],
+      "phonemes": "u ɛ lə ʃjˈɛ̃ ?",
+      "oldGitBlob": "2f3e0ec578683d6abe94a5dac925ba27a8316677",
+      "oldBytes": 10748,
+      "sha256": "2a6fdc426c3c8a03782146917eae1d8822211d56fa648f9c4ec40e0c1fd48978",
+      "bytes": 8876,
+      "seconds": 1.01,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-find-2.mp3",
+      "text": "Où est la vache ?",
+      "keys": [
+        "atlas/animaux-find-2"
+      ],
+      "phonemes": "u ɛ la vˈaʃ ?",
+      "oldGitBlob": "1d1a86e5a51e5bf9b564afe830b5c4511acdab41",
+      "oldBytes": 11180,
+      "sha256": "daaf25835edf2d4fcb6773411ca2c75eb2eaa5669d30e8a4fc05f33d08e5bbf9",
+      "bytes": 9260,
+      "seconds": 1.063,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-find-3.mp3",
+      "text": "Où est le cheval ?",
+      "keys": [
+        "atlas/animaux-find-3"
+      ],
+      "phonemes": "u ɛ lə ʃəvˈal ?",
+      "oldGitBlob": "af7563714495fcf395651fb0d562829d98b50b07",
+      "oldBytes": 11756,
+      "sha256": "3c3086f852255688db00d6f259fd1357168eaff8ecf5602c6b05dd0e627a651c",
+      "bytes": 9644,
+      "seconds": 1.12,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-find-4.mp3",
+      "text": "Où est le mouton ?",
+      "keys": [
+        "atlas/animaux-find-4"
+      ],
+      "phonemes": "u ɛ lə mutˈɔ̃ ?",
+      "oldGitBlob": "1a020bf2271f242e176d05fc940fe3ef6efe3605",
+      "oldBytes": 10892,
+      "sha256": "c28fa9c5ae673944e244e68dd871c73a256b9677a35eb8d9545ecf09d5680573",
+      "bytes": 8876,
+      "seconds": 1.028,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-find-5.mp3",
+      "text": "Où est le lion ?",
+      "keys": [
+        "atlas/animaux-find-5"
+      ],
+      "phonemes": "u ɛ lə ljˈɔ̃ ?",
+      "oldGitBlob": "616f8754264fbf7e2928a024aa1d311a3e889509",
+      "oldBytes": 10172,
+      "sha256": "75ea4d2f2af7626d05b8ab651af4fe94b166a379b78ae93ac4473b44e4f65454",
+      "bytes": 8492,
+      "seconds": 0.969,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-find-6.mp3",
+      "text": "Où est l’éléphant ?",
+      "keys": [
+        "atlas/animaux-find-6"
+      ],
+      "phonemes": "u ɛ lelefˈɑ̃ ?",
+      "oldGitBlob": "4ce0805d8253318814a4b600d0712d4f612373f0",
+      "oldBytes": 11036,
+      "sha256": "74866197686bcb31e4c6c166301644346f834a51f5ad72ec7efb35234193f94d",
+      "bytes": 8876,
+      "seconds": 1.025,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-find-7.mp3",
+      "text": "Où est le lapin ?",
+      "keys": [
+        "atlas/animaux-find-7"
+      ],
+      "phonemes": "u ɛ lə lapˈɛ̃ ?",
+      "oldGitBlob": "59cbe442ce6b197a775b965afefd7e9fde101630",
+      "oldBytes": 10748,
+      "sha256": "6afd7d24bcc7e56e0fea9a8953fea2a3622f70c9a4d3367db321506e89b6bfae",
+      "bytes": 9068,
+      "seconds": 1.045,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-find-8.mp3",
+      "text": "Où est l’oiseau ?",
+      "keys": [
+        "atlas/animaux-find-8"
+      ],
+      "phonemes": "u ɛ lwazˈo ?",
+      "oldGitBlob": "6dd8e64731389370f5bfd4148f28a663718d3843",
+      "oldBytes": 10316,
+      "sha256": "eaeeb09110f824ede065b49b9a547f3b69deb3ed65e2d97d22148ce3bba7d915",
+      "bytes": 8492,
+      "seconds": 0.968,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-find-9.mp3",
+      "text": "Où est le poisson ?",
+      "keys": [
+        "atlas/animaux-find-9"
+      ],
+      "phonemes": "u ɛ lə pwasˈɔ̃ ?",
+      "oldGitBlob": "2a8f8a0d7daeb8d4fcc6aefbfb878966f12adf16",
+      "oldBytes": 11612,
+      "sha256": "c1aa00d01c7f0920331fdb6bc27eb29b9907ee0761c39ee089816302ef36aaee",
+      "bytes": 9836,
+      "seconds": 1.132,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-intro.mp3",
+      "text": "Les animaux. Écoute les indices et retrouve les animaux de notre imagier.",
+      "keys": [
+        "atlas/animaux-intro"
+      ],
+      "phonemes": "lez animˈo. ekˈut lez ɛ̃dˈisz e ʁətʁˈuv lez animˈo də notʁ imaʒjˈe.",
+      "oldGitBlob": "a5ef9d0d47a2be30fd90eed4de6e621163580240",
+      "oldBytes": 39116,
+      "sha256": "e0a57f9eaa957b7d96724fe174f97f9e9087265626bef2233bcbfd7464a72e3b",
+      "bytes": 33452,
+      "seconds": 4.092,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-match-0.mp3",
+      "text": "Je miaule et je ronronne. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-0"
+      ],
+      "phonemes": "ʒə mjˈol e ʒə ʁɔ̃ʁˈɔn. ki syˌiʒ ?",
+      "oldGitBlob": "31be9a46b22ba3daaec674d6f10c121a335f6106",
+      "oldBytes": 26588,
+      "sha256": "0d01b01a89af96ecd2bee589aa0aab334b4f19c86f0260ac5e6704e5648c74f8",
+      "bytes": 16748,
+      "seconds": 2.008,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-match-1.mp3",
+      "text": "J’aboie pour me faire entendre. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-1"
+      ],
+      "phonemes": "ʒabwˈa puʁ mə fˈɛʁ ɑ̃tˈɑ̃dʁ. ki syˌiʒ ?",
+      "oldGitBlob": "eb8c0305e3cd28de5ad0046f79ca51fdfddfda1f",
+      "oldBytes": 29324,
+      "sha256": "46d57ae99ab4cc687d56b61ee6f718a365413216cb7340c6db2f24350a3d5ec0",
+      "bytes": 19436,
+      "seconds": 2.339,
+      "masterLUFS": -20.54
+    },
+    {
+      "path": "/audio/atlas/animaux-match-2.mp3",
+      "text": "Je meugle dans le pré. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-2"
+      ],
+      "phonemes": "ʒə mˈøɡl dɑ̃ lə pʁˈe. ki syˌiʒ ?",
+      "oldGitBlob": "293106288044576fbe41b2773a63efeb87cacc3f",
+      "oldBytes": 25580,
+      "sha256": "b0c50f862fe22d2cd14d2261820ae6b21ddadf06ded88d5f7a650a3167d140bd",
+      "bytes": 16364,
+      "seconds": 1.951,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-match-3.mp3",
+      "text": "J’ai une crinière et des sabots. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-3"
+      ],
+      "phonemes": "ʒe yn kʁinjˈɛʁ e de sabˈo. ki syˌiʒ ?",
+      "oldGitBlob": "941ae321f6857302ef27354a07caeec57aa46016",
+      "oldBytes": 29324,
+      "sha256": "1bdaafb159a5d357b9f307fc2ffa57f5124ba3daf9fab47fd237f2446612d124",
+      "bytes": 18476,
+      "seconds": 2.214,
+      "masterLUFS": -20.39
+    },
+    {
+      "path": "/audio/atlas/animaux-match-4.mp3",
+      "text": "Ma toison est faite de laine. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-4"
+      ],
+      "phonemes": "ma twazˈɔ̃ ɛ fˈɛt də lˈɛn. ki syˌiʒ ?",
+      "oldGitBlob": "f4fd28c44df243e803f37e64c0b78d2bd9453eb6",
+      "oldBytes": 28892,
+      "sha256": "dd3b5563954969e9b3708a6875cdb211f09a326ca0f13ec490d8d8b8d0287480",
+      "bytes": 18092,
+      "seconds": 2.175,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-match-5.mp3",
+      "text": "Je rugis et je porte une crinière. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-5"
+      ],
+      "phonemes": "ʒə ʁyʒˈi e ʒə pˈɔʁt yn kʁinjˈɛʁ. ki syˌiʒ ?",
+      "oldGitBlob": "32ad35352ab55185a54376bea78a6e62ea98fbdb",
+      "oldBytes": 32492,
+      "sha256": "86ee74fd63723b691d6bad85b3a874f1ed040007da26bb7f2d2db93b564dba6d",
+      "bytes": 21548,
+      "seconds": 2.601,
+      "masterLUFS": -21.29
+    },
+    {
+      "path": "/audio/atlas/animaux-match-6.mp3",
+      "text": "Je bois avec ma longue trompe. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-6"
+      ],
+      "phonemes": "ʒə bwˈa avˌɛk ma lˈɔ̃ɡ tʁˈɔ̃p. ki syˌiʒ ?",
+      "oldGitBlob": "6e93519a4e3dd2c73268bace4ce04c5b436e1081",
+      "oldBytes": 29468,
+      "sha256": "20c18f6dce85540409a65822ca71ac682dd60914c4d7626e8fd4c8cc7d1b7925",
+      "bytes": 18476,
+      "seconds": 2.226,
+      "masterLUFS": -21.5
+    },
+    {
+      "path": "/audio/atlas/animaux-match-7.mp3",
+      "text": "J’ai de longues oreilles et je bondis. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-7"
+      ],
+      "phonemes": "ʒe də lˈɔ̃ɡz oʁˈɛjz e ʒə bɔ̃dˈi. ki syˌiʒ ?",
+      "oldGitBlob": "fb57bb953194007113fdd20ccd2887e69e3250ba",
+      "oldBytes": 30620,
+      "sha256": "6d2eede9c2bbfacbcf05b0d990d51a23735be111c97f47e9f817fa5756e90978",
+      "bytes": 20972,
+      "seconds": 2.526,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-match-8.mp3",
+      "text": "J’ai des plumes et un bec. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-8"
+      ],
+      "phonemes": "ʒe de plˈymz e œ̃ bˈɛk. ki syˌiʒ ?",
+      "oldGitBlob": "5131d892c226c492d5670a3b4e7d818b1d2c9224",
+      "oldBytes": 27308,
+      "sha256": "bd406bf042fb40b43c5743d2da17267e86d3e6395ce881a2813fe12a0ec9df63",
+      "bytes": 16748,
+      "seconds": 1.999,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-match-9.mp3",
+      "text": "Je vis dans l’eau et j’ai des nageoires. Qui suis-je ?",
+      "keys": [
+        "atlas/animaux-match-9"
+      ],
+      "phonemes": "ʒə vˈi dɑ̃ lˈo e ʒe de naʒwˈaʁ. ki syˌiʒ ?",
+      "oldGitBlob": "5a1e51f0acfd3474a4b31bfc339c9f3c17da9c5b",
+      "oldBytes": 30044,
+      "sha256": "e8feb193dfd5d52bafc2c084d9b361a327d19c28e218b28bf4bcd0997edca7de",
+      "bytes": 19244,
+      "seconds": 2.326,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-0.mp3",
+      "text": "le chat",
+      "keys": [
+        "atlas/animaux-mot-0"
+      ],
+      "phonemes": "lə ʃˈa",
+      "oldGitBlob": "d1a1064e02b5590b98c3ebf60130d969ed23b7ec",
+      "oldBytes": 10028,
+      "sha256": "cc9f8aec730c18342df771459c23f2a0cfd4ac26ff4e1c5c9b70274101df4ae6",
+      "bytes": 6764,
+      "seconds": 0.751,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-1.mp3",
+      "text": "le chien",
+      "keys": [
+        "atlas/animaux-mot-1"
+      ],
+      "phonemes": "lə ʃjˈɛ̃",
+      "oldGitBlob": "8d012a7467082e49ada5c8ef56217b9e62ee4877",
+      "oldBytes": 10604,
+      "sha256": "ffd7bcda01fcf45f20f8280f5ee34ed4f8d1f00791c4a2e755128473889f5378",
+      "bytes": 7532,
+      "seconds": 0.842,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-2.mp3",
+      "text": "la vache",
+      "keys": [
+        "atlas/animaux-mot-2"
+      ],
+      "phonemes": "la vˈaʃ",
+      "oldGitBlob": "c610e52957ff534d5606358b49c079fa64ebe2f6",
+      "oldBytes": 10172,
+      "sha256": "4de66d8ac756f8dabdbbd2738d80da302a8d4e468dceae70a1ea327f46441228",
+      "bytes": 7148,
+      "seconds": 0.795,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-3.mp3",
+      "text": "le cheval",
+      "keys": [
+        "atlas/animaux-mot-3"
+      ],
+      "phonemes": "lə ʃəvˈal",
+      "oldGitBlob": "b1eeede64ea70ef536b3f8944dd799149a612600",
+      "oldBytes": 11756,
+      "sha256": "1f2de72e6539eb322ad30e883f8fba466af2e712c4a5a83b1e0612225e7b3cc1",
+      "bytes": 7724,
+      "seconds": 0.873,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-4.mp3",
+      "text": "le mouton",
+      "keys": [
+        "atlas/animaux-mot-4"
+      ],
+      "phonemes": "lə mutˈɔ̃",
+      "oldGitBlob": "65dfd7e65469b57e22f102da096ef8687a4ba1bb",
+      "oldBytes": 11036,
+      "sha256": "9b68184524c8b6fc19c8152165884fbeafa2d08556253b2648302fc012b1a5ce",
+      "bytes": 8108,
+      "seconds": 0.933,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-5.mp3",
+      "text": "le lion",
+      "keys": [
+        "atlas/animaux-mot-5"
+      ],
+      "phonemes": "lə ljˈɔ̃",
+      "oldGitBlob": "ee7c52714055d0e035c775b47429796f15b2d423",
+      "oldBytes": 10028,
+      "sha256": "a87854a4a5c778e5290ae6685bd573d4e613e3a13fa6177c528e7cf962b67704",
+      "bytes": 6956,
+      "seconds": 0.771,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-6.mp3",
+      "text": "l’éléphant",
+      "keys": [
+        "atlas/animaux-mot-6"
+      ],
+      "phonemes": "lelefˈɑ̃",
+      "oldGitBlob": "9b6a5f15b3b797849a5b6608165a38e598b5154a",
+      "oldBytes": 10316,
+      "sha256": "8b2e5bb66d94bb96739a2778c30d2ac94933c73e4821e7e41ef58bfa4905634b",
+      "bytes": 8108,
+      "seconds": 0.917,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-7.mp3",
+      "text": "le lapin",
+      "keys": [
+        "atlas/animaux-mot-7"
+      ],
+      "phonemes": "lə lapˈɛ̃",
+      "oldGitBlob": "8736c1857db0f46a14fae184d438b8a737bc1f7b",
+      "oldBytes": 10892,
+      "sha256": "f92ab11be6b0c29ec4087adfeed89235aa7973b4a7d3a13cbd3e6936a2996eb9",
+      "bytes": 8108,
+      "seconds": 0.918,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-8.mp3",
+      "text": "l’oiseau",
+      "keys": [
+        "atlas/animaux-mot-8"
+      ],
+      "phonemes": "lwazˈo",
+      "oldGitBlob": "c26f46bc72aef355e5f2f66486bc42ace12949d8",
+      "oldBytes": 9596,
+      "sha256": "524515ec508c7e77a86ed13bc9f4ee21e4ea53021ff01b56f36174dca924e89f",
+      "bytes": 6764,
+      "seconds": 0.746,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/animaux-mot-9.mp3",
+      "text": "le poisson",
+      "keys": [
+        "atlas/animaux-mot-9"
+      ],
+      "phonemes": "lə pwasˈɔ̃",
+      "oldGitBlob": "2e861e982e70933afe121fcf4ce810887ee281b6",
+      "oldBytes": 11612,
+      "sha256": "b92a9d66eab5006b92354f4a725118d29181a44db636f5c70f277315081832b9",
+      "bytes": 8300,
+      "seconds": 0.943,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-0.mp3",
+      "text": "Montre-moi la tête.",
+      "keys": [
+        "atlas/corps-find-0"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa la tˈɛt.",
+      "oldGitBlob": "9e1f7f7899738ff1b82a277b9250392cfcb04001",
+      "oldBytes": 13484,
+      "sha256": "2baaca734a1870070e7d2ea8020740606f5accf96666c291097e062c3c20da19",
+      "bytes": 11372,
+      "seconds": 1.342,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-1.mp3",
+      "text": "Montre-moi les cheveux.",
+      "keys": [
+        "atlas/corps-find-1"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa le ʃəvˈø.",
+      "oldGitBlob": "c56c27ebcea2b3d992126f127922274628e57a30",
+      "oldBytes": 13628,
+      "sha256": "86439d7cd05b7bdc19cb41f60bb3c7905aab01fa27c9e5c7ff608f93dc527508",
+      "bytes": 11180,
+      "seconds": 1.301,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-10.mp3",
+      "text": "Montre-moi les doigts.",
+      "keys": [
+        "atlas/corps-find-10"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa le dwˈa.",
+      "oldGitBlob": "32ef25cf510d86ceddd728b4b981254f1f20e31e",
+      "oldBytes": 13052,
+      "sha256": "a575f85f32db7326b5849fae58893ce120119a7e6c7e49ea8af73dd026b43601",
+      "bytes": 10220,
+      "seconds": 1.178,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-11.mp3",
+      "text": "Montre-moi le ventre.",
+      "keys": [
+        "atlas/corps-find-11"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa lə vˈɑ̃tʁ.",
+      "oldGitBlob": "a8a69bdc92701bbdb47902de5d925c6bda931da6",
+      "oldBytes": 14060,
+      "sha256": "3a2a164e39958a04c345af657dae8f60cd2262662df63a749bf84da8189a3b92",
+      "bytes": 11756,
+      "seconds": 1.383,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-12.mp3",
+      "text": "Montre-moi le dos.",
+      "keys": [
+        "atlas/corps-find-12"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa lə dˈɒs.",
+      "oldGitBlob": "705a1dbefed954819c1d9e500e2bebd34a340e18",
+      "oldBytes": 13340,
+      "sha256": "78207074d333fc072b744b8d53fba0c77a531fe2c036050c503edc9c2dde789d",
+      "bytes": 11180,
+      "seconds": 1.314,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-13.mp3",
+      "text": "Montre-moi les jambes.",
+      "keys": [
+        "atlas/corps-find-13"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa le ʒˈɑ̃b.",
+      "oldGitBlob": "6fbe37a6d38c7730ac86396620c123062a4f6b4a",
+      "oldBytes": 13772,
+      "sha256": "4fc7316348654722c89b06f6d8a142a6bd09b3c2c099280edc8e0aadad45628f",
+      "bytes": 11180,
+      "seconds": 1.317,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-14.mp3",
+      "text": "Montre-moi les genoux.",
+      "keys": [
+        "atlas/corps-find-14"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa le ʒənˈu.",
+      "oldGitBlob": "be36fb0b30838a211d84beb7bf7cbe901fd2d6f5",
+      "oldBytes": 13196,
+      "sha256": "f28930a39705739270cc1b477843fcca6c52fcd816ef36cdef79193b460e70ea",
+      "bytes": 10796,
+      "seconds": 1.25,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-15.mp3",
+      "text": "Montre-moi les pieds.",
+      "keys": [
+        "atlas/corps-find-15"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa le pjˈe.",
+      "oldGitBlob": "16a167151dc0262885e6bad0267b891b48c02f54",
+      "oldBytes": 13196,
+      "sha256": "da2ccea515b16cd15ceb78689a7b31bf8a3ec1ca2f384b65812d80f4651f8a84",
+      "bytes": 10412,
+      "seconds": 1.218,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-16.mp3",
+      "text": "Montre-moi les orteils.",
+      "keys": [
+        "atlas/corps-find-16"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa lez ɔʁtˈɛj.",
+      "oldGitBlob": "8228e54eaa93c1ae03851dca1a29fc0ed8fc6907",
+      "oldBytes": 15644,
+      "sha256": "76154a5000e9d1d6fbe0c46d20d0ebc77f0f02e0d73acf65b73367cd4adf087b",
+      "bytes": 12716,
+      "seconds": 1.494,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-2.mp3",
+      "text": "Montre-moi les yeux.",
+      "keys": [
+        "atlas/corps-find-2"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa lez jˈø.",
+      "oldGitBlob": "9b814877584058e0b65c96492f5d3823c04c72d0",
+      "oldBytes": 12908,
+      "sha256": "37d8182863204a053fbf6e9c0b538b9829ff144e9ab48a29b3766fc0b5373dac",
+      "bytes": 10604,
+      "seconds": 1.227,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-3.mp3",
+      "text": "Montre-moi le nez.",
+      "keys": [
+        "atlas/corps-find-3"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa lə nˈe.",
+      "oldGitBlob": "25a71512a7a8f23405bdf118ecededab20c072b5",
+      "oldBytes": 12332,
+      "sha256": "6f7f82909845f89dc73a39e723ee7a9354d65ab92bbdffdd568465e4fa1549c5",
+      "bytes": 9836,
+      "seconds": 1.133,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-4.mp3",
+      "text": "Montre-moi la bouche.",
+      "keys": [
+        "atlas/corps-find-4"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa la bˈuʃ.",
+      "oldGitBlob": "74cdda2c37caa8d6f1288d66345f56a296afd6ac",
+      "oldBytes": 13484,
+      "sha256": "fd4efe592aa46bf7ee2fe679c84e2597c9d4adc04b0a6c9b75781e96dcdeb91b",
+      "bytes": 11372,
+      "seconds": 1.322,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-5.mp3",
+      "text": "Montre-moi les oreilles.",
+      "keys": [
+        "atlas/corps-find-5"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa lez oʁˈɛj.",
+      "oldGitBlob": "5077de51d8e9407f5e68fc7fa97d2f6965e46c86",
+      "oldBytes": 14780,
+      "sha256": "34b5ed08c3c9e7c02a44186287c9b3dad9a3e6f24bed304f6d01cbf2d0c3e8a1",
+      "bytes": 12140,
+      "seconds": 1.432,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-6.mp3",
+      "text": "Montre-moi le cou.",
+      "keys": [
+        "atlas/corps-find-6"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa lə kˈu.",
+      "oldGitBlob": "aedb7359c0b903ac7f13bb26c8f93ff32650fd02",
+      "oldBytes": 12476,
+      "sha256": "0ff1612cd285d45c6a9a7e16f87b2b5b3528a8fe900260f2c9843941b82f4ad7",
+      "bytes": 10028,
+      "seconds": 1.171,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-7.mp3",
+      "text": "Montre-moi les épaules.",
+      "keys": [
+        "atlas/corps-find-7"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa lez epˈol.",
+      "oldGitBlob": "7719a6c620360b523f43ecdd668a9bcc147d4dec",
+      "oldBytes": 14636,
+      "sha256": "1eca224637f464896a202cb353f2551015ec667dde626b8a0b566d53d02838af",
+      "bytes": 12140,
+      "seconds": 1.418,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-8.mp3",
+      "text": "Montre-moi les bras.",
+      "keys": [
+        "atlas/corps-find-8"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa le bʁˈa.",
+      "oldGitBlob": "0365d775110bbb57268a11525ab95f3c5fac02b4",
+      "oldBytes": 12620,
+      "sha256": "094c934b97cd817a26b918e1867aef6e204a6ffed4f239f0fd9b637430af3628",
+      "bytes": 10028,
+      "seconds": 1.175,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-find-9.mp3",
+      "text": "Montre-moi les mains.",
+      "keys": [
+        "atlas/corps-find-9"
+      ],
+      "phonemes": "mˈɔ̃tʁmwˌa le mˈɛ̃.",
+      "oldGitBlob": "00c6fc68fe840653f891b34fdb21dddc00a31fb8",
+      "oldBytes": 12188,
+      "sha256": "16d378e3415fcafc61266eed7398d00c3c86a6add931bf40943b780bb7281b84",
+      "bytes": 9836,
+      "seconds": 1.148,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-intro.mp3",
+      "text": "Le corps humain. Fais connaissance avec Camille. Montre les parties de son corps.",
+      "keys": [
+        "atlas/corps-intro"
+      ],
+      "phonemes": "lə kˈɔʁ ymˈɛ̃. fˈɛ kɔnɛsˈɑ̃s avˌɛk kamˈij. mˈɔ̃tʁ le paʁtˈi də sˈɔ̃ kˈɔʁ.",
+      "oldGitBlob": "50d10919a07edb839a6994465f247dece9ef108e",
+      "oldBytes": 47756,
+      "sha256": "958224b7f9f552250e6c62ff55b612f8125379929ce299abbaf92d8b0edf755e",
+      "bytes": 36140,
+      "seconds": 4.429,
+      "masterLUFS": -21.18
+    },
+    {
+      "path": "/audio/atlas/corps-match-0.mp3",
+      "text": "Quel mot correspond à la partie indiquée ?",
+      "keys": [
+        "atlas/corps-match-0",
+        "atlas/corps-match-1",
+        "atlas/corps-match-2",
+        "atlas/corps-match-3",
+        "atlas/corps-match-4",
+        "atlas/corps-match-5",
+        "atlas/corps-match-6",
+        "atlas/corps-match-7",
+        "atlas/corps-match-8",
+        "atlas/corps-match-9",
+        "atlas/corps-match-10",
+        "atlas/corps-match-11",
+        "atlas/corps-match-12",
+        "atlas/corps-match-13",
+        "atlas/corps-match-14",
+        "atlas/corps-match-15",
+        "atlas/corps-match-16"
+      ],
+      "phonemes": "kɛl mˈo koʁɛspˈɔ̃ a la paʁtˈi ɛ̃dikˈe ?",
+      "oldGitBlob": "55739631dca6721099e0f45adddbb6474462f576",
+      "oldBytes": 21548,
+      "sha256": "197a277fc41c4f8e7ba258e9d73ba4552068d3dc025f1d3661072016ff60188f",
+      "bytes": 17900,
+      "seconds": 2.158,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-0.mp3",
+      "text": "la tête",
+      "keys": [
+        "atlas/corps-mot-0"
+      ],
+      "phonemes": "la tˈɛt",
+      "oldGitBlob": "94e602dd6bfb37ff64faa8b7fbae29fb530f7654",
+      "oldBytes": 10172,
+      "sha256": "7eb1b0632dd81a1b9118a71a41c14bba19eab0d7e046691fc2cdf5e2a695cecd",
+      "bytes": 7340,
+      "seconds": 0.84,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-1.mp3",
+      "text": "les cheveux",
+      "keys": [
+        "atlas/corps-mot-1"
+      ],
+      "phonemes": "le ʃəvˈø",
+      "oldGitBlob": "ca98aaa0bff17f733fba543b14f2ec95f9471c58",
+      "oldBytes": 10316,
+      "sha256": "0b2b90ebada14a68053f85f25b1d246638391638ab4a588d11d3984df15e9959",
+      "bytes": 7340,
+      "seconds": 0.84,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-10.mp3",
+      "text": "les doigts",
+      "keys": [
+        "atlas/corps-mot-10"
+      ],
+      "phonemes": "le dwˈa",
+      "oldGitBlob": "54c0c8d8be1af8d5fd177c2d19ca5ff48bdd2a7c",
+      "oldBytes": 9740,
+      "sha256": "07ae701591a0b67b7af2f05c41add6c36aff374b6ba6888ed3d8b7359e7f96d4",
+      "bytes": 5996,
+      "seconds": 0.665,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-11.mp3",
+      "text": "le ventre",
+      "keys": [
+        "atlas/corps-mot-11"
+      ],
+      "phonemes": "lə vˈɑ̃tʁ",
+      "oldGitBlob": "ee6937d9a19bd2fcf855057b31d04702cbf0a8ec",
+      "oldBytes": 11324,
+      "sha256": "f144c32f3df81c2f3b95a1d826e17ac68a3c4487a23cdf62af05f79fe2bfce08",
+      "bytes": 8108,
+      "seconds": 0.918,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-12.mp3",
+      "text": "le dos",
+      "keys": [
+        "atlas/corps-mot-12"
+      ],
+      "phonemes": "lə dˈɒs.",
+      "oldGitBlob": "525eae00b33c2922eb8b3f467716cdc064f46b69",
+      "oldBytes": 10604,
+      "sha256": "8cbcd7c7ba71f065113363398f192847383d97a355f6c21e0a658cdb807aa644",
+      "bytes": 5612,
+      "seconds": 0.618,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "",
+        "after": " kɔm dɑ̃z œ̃ mˈo."
+      }
+    },
+    {
+      "path": "/audio/atlas/corps-mot-13.mp3",
+      "text": "les jambes",
+      "keys": [
+        "atlas/corps-mot-13"
+      ],
+      "phonemes": "le ʒˈɑ̃b",
+      "oldGitBlob": "3fa1d02fe026a95242b0fc803a345134e5ae3f62",
+      "oldBytes": 10460,
+      "sha256": "72eed5e8d3275e07b66aebb4e2cd7799e4f32697b2b260de65223d6ad0f567e6",
+      "bytes": 6956,
+      "seconds": 0.776,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-14.mp3",
+      "text": "les genoux",
+      "keys": [
+        "atlas/corps-mot-14"
+      ],
+      "phonemes": "le ʒənˈu",
+      "oldGitBlob": "c38b49978ca9e88ccf308b0c401fbba209f42110",
+      "oldBytes": 9740,
+      "sha256": "cbf792ed5b86076f1eb0f9b4142a6a6c4ab601f15afc9ea86068a6e3bd00048a",
+      "bytes": 6764,
+      "seconds": 0.764,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-15.mp3",
+      "text": "les pieds",
+      "keys": [
+        "atlas/corps-mot-15"
+      ],
+      "phonemes": "le pjˈe",
+      "oldGitBlob": "4b6b50f929c472f4062eebfefa87d8b672711c4b",
+      "oldBytes": 10028,
+      "sha256": "c2bb10f01ba5620b3203850ec7ee78892c78b2ec15fa07a8292d8f2e5cf9e38b",
+      "bytes": 6764,
+      "seconds": 0.754,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-16.mp3",
+      "text": "les orteils",
+      "keys": [
+        "atlas/corps-mot-16"
+      ],
+      "phonemes": "lez ɔʁtˈɛj",
+      "oldGitBlob": "23dea28d41f07813a7ba3467710154881100ca6f",
+      "oldBytes": 12332,
+      "sha256": "f32842b87d4d10ece5421cd7520a525d50c71d17afad7da108112bb98f310990",
+      "bytes": 7724,
+      "seconds": 0.876,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-2.mp3",
+      "text": "les yeux",
+      "keys": [
+        "atlas/corps-mot-2"
+      ],
+      "phonemes": "lez jˈø",
+      "oldGitBlob": "16e68fdae56f83da2a4283439fc6552d7c6e39f9",
+      "oldBytes": 9596,
+      "sha256": "06fc41dadddc1d66b982c9a4812fc1c7d1b31131db10f8a968334c10a9384dae",
+      "bytes": 6956,
+      "seconds": 0.77,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-3.mp3",
+      "text": "le nez",
+      "keys": [
+        "atlas/corps-mot-3"
+      ],
+      "phonemes": "lə nˈe",
+      "oldGitBlob": "6c9b2d849dc6253533d72caab07a467c1c294693",
+      "oldBytes": 9596,
+      "sha256": "49f1c9e7c5b84fbbf3f2699e0d2ab6bfccc5617662b7c57e8593ddafe2863f27",
+      "bytes": 6188,
+      "seconds": 0.677,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-4.mp3",
+      "text": "la bouche",
+      "keys": [
+        "atlas/corps-mot-4"
+      ],
+      "phonemes": "la bˈuʃ",
+      "oldGitBlob": "7965eff904919e2ef2cddbeb1f2eb75d80281693",
+      "oldBytes": 10172,
+      "sha256": "243ce43f24de8a59df8f73e4d8bad19c230aa60e810bba6182a23ca1437cf557",
+      "bytes": 7340,
+      "seconds": 0.819,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-5.mp3",
+      "text": "les oreilles",
+      "keys": [
+        "atlas/corps-mot-5"
+      ],
+      "phonemes": "lez oʁˈɛj",
+      "oldGitBlob": "6e3eb3b226ea2cbe81831181717b16e276bfcfeb",
+      "oldBytes": 11468,
+      "sha256": "aa50cb07669664a8bb19d84376957e2140c726dea25c787e4aed121a82b48613",
+      "bytes": 7148,
+      "seconds": 0.801,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-6.mp3",
+      "text": "le cou",
+      "keys": [
+        "atlas/corps-mot-6"
+      ],
+      "phonemes": "lə kˈu !",
+      "oldGitBlob": "a4d0c6e11e8961c7494ee6000a24e5924156edde",
+      "oldBytes": 9740,
+      "sha256": "2e2159edaead613f26fc3e9779e034cc66f05b27dbd4b25a21df9246e59f6a09",
+      "bytes": 5228,
+      "seconds": 0.557,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "",
+        "after": " pa də pʁesipitɑsjˈɔ̃ !"
+      }
+    },
+    {
+      "path": "/audio/atlas/corps-mot-7.mp3",
+      "text": "les épaules",
+      "keys": [
+        "atlas/corps-mot-7"
+      ],
+      "phonemes": "lez epˈol",
+      "oldGitBlob": "1365047358b173302f070f2b37c28c2536efbb03",
+      "oldBytes": 11180,
+      "sha256": "c3bb8e5e757ee9469606fbfe61bbd90c44cab4ba1178e9de42c6236b0e4938b6",
+      "bytes": 8300,
+      "seconds": 0.952,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-8.mp3",
+      "text": "les bras",
+      "keys": [
+        "atlas/corps-mot-8"
+      ],
+      "phonemes": "le bʁˈa",
+      "oldGitBlob": "83e1ca2cf8b715318a4950a88ff38f4b20a367a6",
+      "oldBytes": 9308,
+      "sha256": "792da01379ebc4693973cc33d0d0c6fd62639f3c969f71abeefbe7ebad99bd05",
+      "bytes": 6572,
+      "seconds": 0.728,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/corps-mot-9.mp3",
+      "text": "les mains",
+      "keys": [
+        "atlas/corps-mot-9"
+      ],
+      "phonemes": "le mˈɛ̃",
+      "oldGitBlob": "8d38ff8ddc733222436ca20d9dbb6717cf20696d",
+      "oldBytes": 8876,
+      "sha256": "c92c098296102296aa46627626433f1bc29547bebd15e5ce7842af926767e839",
+      "bytes": 6764,
+      "seconds": 0.748,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-fin.mp3",
+      "text": "Bravo à toute la classe ! À bientôt pour une nouvelle découverte !",
+      "keys": [
+        "atlas/couleurs-fin"
+      ],
+      "phonemes": "bʁavˈo a tut la klˈas ! a bjɛ̃tˈoː puʁ yn nuvˈɛl dekuvˈɛʁt !",
+      "oldGitBlob": "3aa0b22f9f88be96c9a0488ab0c49dd343cc1578",
+      "oldBytes": 35804,
+      "sha256": "660b671295e2d19e7fe2bdca053380270641e8b1619180be063d7a74e48bf439",
+      "bytes": 29036,
+      "seconds": 3.537,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-0.mp3",
+      "text": "Trouve la couleur : rouge.",
+      "keys": [
+        "atlas/couleurs-find-0"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : ʁˈuʒ.",
+      "oldGitBlob": "507d40630dd19ab51270846cb1dd7647021c993e",
+      "oldBytes": 17516,
+      "sha256": "d362c3754a46a92e09edff3ffae08221231dd3a8c0564b40ca253d2da73829e3",
+      "bytes": 12524,
+      "seconds": 1.474,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-1.mp3",
+      "text": "Trouve la couleur : bleu.",
+      "keys": [
+        "atlas/couleurs-find-1"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : blˈø.",
+      "oldGitBlob": "a4c8ce7ad2fb463abdeb60e5c82d8cd416d7392b",
+      "oldBytes": 16652,
+      "sha256": "a263c04c7f36ffbed48c4f9eaf6b08c2ad35415c1c1f08de9024ef438b03a1ce",
+      "bytes": 11564,
+      "seconds": 1.365,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-10.mp3",
+      "text": "Trouve la couleur : gris.",
+      "keys": [
+        "atlas/couleurs-find-10"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : ɡʁˈi.",
+      "oldGitBlob": "5b431554f8475402c6dac68f1f84aed4154f7fc9",
+      "oldBytes": 16796,
+      "sha256": "fef7b720a8fb19241473169d946e4896d5539f096425c9a541999b50e7725f00",
+      "bytes": 11564,
+      "seconds": 1.364,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-11.mp3",
+      "text": "Trouve la couleur : turquoise.",
+      "keys": [
+        "atlas/couleurs-find-11"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : tyʁkwˈaz.",
+      "oldGitBlob": "e6e2ffed2a62f4e1882ac67c05e89200990d7319",
+      "oldBytes": 18812,
+      "sha256": "5596ab012dfab8f13aa127f9812f59c04bb2d4187829139de6b49b0eb718058a",
+      "bytes": 14252,
+      "seconds": 1.691,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-12.mp3",
+      "text": "Trouve la couleur : beige.",
+      "keys": [
+        "atlas/couleurs-find-12"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : bˈɛʒ.",
+      "oldGitBlob": "22832ce916c48f6ab6017e15a8a98b68c3662a90",
+      "oldBytes": 17516,
+      "sha256": "506c821f0050343ff6f2adffe48a4ad6cd7299f2e0ed6d2b4f5ebb60dee9c504",
+      "bytes": 12332,
+      "seconds": 1.448,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-13.mp3",
+      "text": "Trouve la couleur : bleu clair.",
+      "keys": [
+        "atlas/couleurs-find-13"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : blˈø klˈɛʁ.",
+      "oldGitBlob": "656d1fab8330accaa8a36ecdbba45f7c7a4aa9f7",
+      "oldBytes": 18524,
+      "sha256": "0a740896ad447df88736257d163a4948286c38eb6a225fee3439eb70caf8b1c8",
+      "bytes": 13484,
+      "seconds": 1.588,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-14.mp3",
+      "text": "Trouve la couleur : bleu foncé.",
+      "keys": [
+        "atlas/couleurs-find-14"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : blˈø fɔ̃sˈe.",
+      "oldGitBlob": "e884a270daf726d08df3bc68b4ef30ca43cc7a86",
+      "oldBytes": 18956,
+      "sha256": "319a415df1c011b21f6ba8e703b64527267bb70b5492e78d85f27a45b7757cd0",
+      "bytes": 13868,
+      "seconds": 1.647,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-15.mp3",
+      "text": "Trouve la couleur : vert clair.",
+      "keys": [
+        "atlas/couleurs-find-15"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : vˈɛʁ klˈɛʁ.",
+      "oldGitBlob": "59481991a9f8cb203217482bf3f69d784e66e599",
+      "oldBytes": 19244,
+      "sha256": "5623ea00772d35411a8a1dd51a83bf2e443cc1f873a19ad8a5aa1a6fe1b007e6",
+      "bytes": 14060,
+      "seconds": 1.667,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-16.mp3",
+      "text": "Trouve la couleur : vert foncé.",
+      "keys": [
+        "atlas/couleurs-find-16"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : vˈɛʁ fɔ̃sˈe.",
+      "oldGitBlob": "2872288cc45844277dbc8cb2002efbd89c2922ba",
+      "oldBytes": 19388,
+      "sha256": "2d543c3e6139a8533e77e841af65734f3a46de85bdebd621209e97ed004ee76d",
+      "bytes": 15212,
+      "seconds": 1.806,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-2.mp3",
+      "text": "Trouve la couleur : jaune.",
+      "keys": [
+        "atlas/couleurs-find-2"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : ʒˈon.",
+      "oldGitBlob": "c4a1e87810c0eceb8fe6909898632f01d0766804",
+      "oldBytes": 16796,
+      "sha256": "9b20b5756a43ae94d21a77368c7391e1dd7b3a2b520f6b150c7e7fc095b51c24",
+      "bytes": 12332,
+      "seconds": 1.444,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-3.mp3",
+      "text": "Trouve la couleur : vert.",
+      "keys": [
+        "atlas/couleurs-find-3"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : vˈɛʁ.",
+      "oldGitBlob": "bcddcddb9269f3f5ca2d4bcceba01e0d0a1ac020",
+      "oldBytes": 17516,
+      "sha256": "e9e6ac7eb85b1b84422eb26c424a34c0b928598a78217cc110313c5ac9dd7c7d",
+      "bytes": 12140,
+      "seconds": 1.428,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-4.mp3",
+      "text": "Trouve la couleur : orange.",
+      "keys": [
+        "atlas/couleurs-find-4"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : oʁˈɑ̃ʒ.",
+      "oldGitBlob": "af317e6ef89a1a41b0a43b7ea29278e90cca6731",
+      "oldBytes": 16940,
+      "sha256": "aca546e361f58f5d05eafb1d580c3d54fd6c2b93b1abb48bb6e686d261d06048",
+      "bytes": 13676,
+      "seconds": 1.623,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-5.mp3",
+      "text": "Trouve la couleur : violet.",
+      "keys": [
+        "atlas/couleurs-find-5"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : vjolˈɛ.",
+      "oldGitBlob": "a13504f240b6acd94f95e558ef20148460743c8e",
+      "oldBytes": 16652,
+      "sha256": "1b966409b22f9e917cb63542b38a42be68c8f5e39f7656c2f700420635965ffc",
+      "bytes": 12140,
+      "seconds": 1.439,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-6.mp3",
+      "text": "Trouve la couleur : rose.",
+      "keys": [
+        "atlas/couleurs-find-6"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : ʁˈɔz.",
+      "oldGitBlob": "0914f0700234465719d5d976684e76b6b690e116",
+      "oldBytes": 17516,
+      "sha256": "e2ac38de5afe7934d74422c2396fc9b580a6396a7717ba8ae33980795a7c8f3f",
+      "bytes": 12332,
+      "seconds": 1.451,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-7.mp3",
+      "text": "Trouve la couleur : marron.",
+      "keys": [
+        "atlas/couleurs-find-7"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : maʁˈɔ̃.",
+      "oldGitBlob": "cfc995c0d28f6a7764e714547cd284feb8fa027b",
+      "oldBytes": 16364,
+      "sha256": "890f69648670b225c1012b3dc96252b21d7b283758e51ee3e57f23c60b70c762",
+      "bytes": 12332,
+      "seconds": 1.463,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-8.mp3",
+      "text": "Trouve la couleur : noir.",
+      "keys": [
+        "atlas/couleurs-find-8"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : nwˈaʁ.",
+      "oldGitBlob": "284b61370a987d4c358e4ce8c250759c63dd31b2",
+      "oldBytes": 18236,
+      "sha256": "cf887c115a2aff22a9571c885cf2c8aa7cdb3a7325b00b0097c10d69918ddf50",
+      "bytes": 11948,
+      "seconds": 1.403,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-find-9.mp3",
+      "text": "Trouve la couleur : blanc.",
+      "keys": [
+        "atlas/couleurs-find-9"
+      ],
+      "phonemes": "tʁˈuv la kulˈœʁ : blˈɑ̃.",
+      "oldGitBlob": "402625291414127bf2845dba0c6e13cef455b6a8",
+      "oldBytes": 16652,
+      "sha256": "d41eb26e3a8bedc872702cfba7a6bff2fc4c6a26549419b943d1abcba02b57cc",
+      "bytes": 11756,
+      "seconds": 1.37,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-0.mp3",
+      "text": "De quelle couleur est la pomme ?",
+      "keys": [
+        "atlas/couleurs-identify-0"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ la pˈɔm ?",
+      "oldGitBlob": "97d602e2647ec1be0719977eac5d99ca37f0b38d",
+      "oldBytes": 16220,
+      "sha256": "d39bc9c28b16009070ab46f3c6db3dc0c2f1d9ec9e9116e4bcb4175de95d0c5e",
+      "bytes": 13100,
+      "seconds": 1.545,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-1.mp3",
+      "text": "De quelle couleur est le bateau ?",
+      "keys": [
+        "atlas/couleurs-identify-1"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə batˈo ?",
+      "oldGitBlob": "c01dc06922a00d74b894b509a197e6a02947acb2",
+      "oldBytes": 16220,
+      "sha256": "c8752839c6961dc6aca3b112dc59339cdd3d3f0f28331327cbff792f0e138e30",
+      "bytes": 13100,
+      "seconds": 1.549,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-10.mp3",
+      "text": "De quelle couleur est le galet ?",
+      "keys": [
+        "atlas/couleurs-identify-10"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə ɡalˈɛ ?",
+      "oldGitBlob": "4f9665094c21a56ce371208a8f609a06d871248a",
+      "oldBytes": 15932,
+      "sha256": "cb2f19d97de1974107033256c6a032c13ebb77b40f4fc9eb2369938081c0cf5a",
+      "bytes": 12332,
+      "seconds": 1.443,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-11.mp3",
+      "text": "De quelle couleur est le poisson ?",
+      "keys": [
+        "atlas/couleurs-identify-11"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə pwasˈɔ̃ ?",
+      "oldGitBlob": "3da353cac3624f38269e90feca14ed67f78da9e1",
+      "oldBytes": 16796,
+      "sha256": "97db0ee35cfedd594491e46e23f11c690cd2a297e044f767146341693ca9d46d",
+      "bytes": 13484,
+      "seconds": 1.601,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-12.mp3",
+      "text": "De quelle couleur est le coquillage ?",
+      "keys": [
+        "atlas/couleurs-identify-12"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə kokijˈaʒ ?",
+      "oldGitBlob": "dc548e38c34c0f8d44c32c904539c299a5528e44",
+      "oldBytes": 18524,
+      "sha256": "473f463f2f225be37815e560de2ac10798200be9adcd5328e4d003df68cd4715",
+      "bytes": 15212,
+      "seconds": 1.817,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-13.mp3",
+      "text": "De quelle couleur est la plume ?",
+      "keys": [
+        "atlas/couleurs-identify-13"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ la plˈym ?",
+      "oldGitBlob": "0cbfad4f3cd2282840bb940fe603ea90c17ec908",
+      "oldBytes": 16940,
+      "sha256": "35008d340281340d653e059da53bc3f7d020fbabce2daf8aa2412ccfc60b9375",
+      "bytes": 13100,
+      "seconds": 1.547,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-14.mp3",
+      "text": "De quelle couleur est le cartable ?",
+      "keys": [
+        "atlas/couleurs-identify-14"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə kaʁtˈabl ?",
+      "oldGitBlob": "1e0986f4fa79a37b8bb64d4f970c01874c7570f0",
+      "oldBytes": 18092,
+      "sha256": "6e52361f847e00f7e2f66917a7a77abd7a441a13594f5dcdf4e266c405370c41",
+      "bytes": 15020,
+      "seconds": 1.79,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-15.mp3",
+      "text": "De quelle couleur est le petit pois ?",
+      "keys": [
+        "atlas/couleurs-identify-15"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə pətˈi pwˈa ?",
+      "oldGitBlob": "562d5c837a19b382a8de462fc79145e5ee76b3bf",
+      "oldBytes": 17804,
+      "sha256": "fe44bbaebe8854be5ac1574a607bbc30a0144fc5611927f838f817ef073f1731",
+      "bytes": 15404,
+      "seconds": 1.826,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-16.mp3",
+      "text": "De quelle couleur est le sapin ?",
+      "keys": [
+        "atlas/couleurs-identify-16"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə sapˈɛ̃ ?",
+      "oldGitBlob": "3634aa338288a59e9b911f6919bace000efa5544",
+      "oldBytes": 16652,
+      "sha256": "93919951a24171f9a037d1d75473e51efe43296625651ece6f6f785aa911ea92",
+      "bytes": 13292,
+      "seconds": 1.575,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-2.mp3",
+      "text": "De quelle couleur est le soleil ?",
+      "keys": [
+        "atlas/couleurs-identify-2"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə solˈɛj ?",
+      "oldGitBlob": "fda2966cee5cb21f27e497904f7541d7e45cb5be",
+      "oldBytes": 17372,
+      "sha256": "581301a22cd59b803f06175482f5ae01584897b1f835b6ab0396b453d3b9662d",
+      "bytes": 14060,
+      "seconds": 1.669,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-3.mp3",
+      "text": "De quelle couleur est la feuille ?",
+      "keys": [
+        "atlas/couleurs-identify-3"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ la fˈœj ?",
+      "oldGitBlob": "d34cd22a96263b24d6885f51432f10372311c4b8",
+      "oldBytes": 16796,
+      "sha256": "d371694ba97972eefaf494c4e0a93dddc38decad793a222e6048eaca9cd4f4c7",
+      "bytes": 13292,
+      "seconds": 1.565,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-4.mp3",
+      "text": "De quelle couleur est l’orange ?",
+      "keys": [
+        "atlas/couleurs-identify-4"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ loʁˈɑ̃ʒ ?",
+      "oldGitBlob": "9c71f1fd63584c123ed81ad326a46b0510e449ad",
+      "oldBytes": 16364,
+      "sha256": "4af4233885d4306ff4c3696c4c212749024f9024c4e50b067db0b28bc690450c",
+      "bytes": 13484,
+      "seconds": 1.59,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-5.mp3",
+      "text": "De quelle couleur est le raisin ?",
+      "keys": [
+        "atlas/couleurs-identify-5"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə ʁɛzˈɛ̃ ?",
+      "oldGitBlob": "4e087089071ff5ad0a8e02ba129c1b39f4dc8a6d",
+      "oldBytes": 16220,
+      "sha256": "43fc88fbc6c61329a1ad7248151ee0dc8476e23cb2e3bdd4adae307226142bd4",
+      "bytes": 13292,
+      "seconds": 1.577,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-6.mp3",
+      "text": "De quelle couleur est la tulipe ?",
+      "keys": [
+        "atlas/couleurs-identify-6"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ la tylˈip ?",
+      "oldGitBlob": "8eabeeeea6866a2e2230cf0c3c55adc06117ea9d",
+      "oldBytes": 16796,
+      "sha256": "195d7808c46bc51004409339bf7ac71d73937ddc9204d046b959ea49e0057c4c",
+      "bytes": 13484,
+      "seconds": 1.588,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-7.mp3",
+      "text": "De quelle couleur est l’ours ?",
+      "keys": [
+        "atlas/couleurs-identify-7"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lˈuʁs ?",
+      "oldGitBlob": "30146948676df8516a22429dba013671f64352b6",
+      "oldBytes": 16076,
+      "sha256": "46fae533f23dd83a3597e4f782d42e41d5efd74dd1c79b367d60a48021d93a33",
+      "bytes": 12908,
+      "seconds": 1.523,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-8.mp3",
+      "text": "De quelle couleur est le chapeau ?",
+      "keys": [
+        "atlas/couleurs-identify-8"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə ʃapˈo ?",
+      "oldGitBlob": "4b9828ffb8ea4cd41d13cbd597e4b6c5f1927241",
+      "oldBytes": 16652,
+      "sha256": "5a36a1056e6ae26c1d6baa80de0d5d06cb90ac4c89708e2e8c3fc1cbf57fc5c7",
+      "bytes": 13292,
+      "seconds": 1.572,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-identify-9.mp3",
+      "text": "De quelle couleur est le nuage ?",
+      "keys": [
+        "atlas/couleurs-identify-9"
+      ],
+      "phonemes": "də kɛl kulˈœʁ ɛ lə nyˈaʒ ?",
+      "oldGitBlob": "bb7ab1c3b643648aeaee7f45b9a34e95df130223",
+      "oldBytes": 16796,
+      "sha256": "b50f4b752db3083ebea56e44ecd7d84c82dad2aed4ad05befbeb85fef63d1560",
+      "bytes": 13868,
+      "seconds": 1.642,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-intro.mp3",
+      "text": "Les couleurs. Ouvrons le nuancier. Quelle couleur vois-tu ?",
+      "keys": [
+        "atlas/couleurs-intro"
+      ],
+      "phonemes": "le kulˈœʁ. uvʁˈɔ̃ lə nyɑ̃sjˈe. kɛl kulˈœʁ vwˈatˈy ?",
+      "oldGitBlob": "f2073dec04f87aae55f7bd03df2016123c26d646",
+      "oldBytes": 39692,
+      "sha256": "e9439065882c5cf5d38bffc419654b9bc460035718f8fb2c749d236b256a701e",
+      "bytes": 23660,
+      "seconds": 2.865,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-match-0.mp3",
+      "text": "Quel objet a cette couleur ?",
+      "keys": [
+        "atlas/couleurs-match-0",
+        "atlas/couleurs-match-1",
+        "atlas/couleurs-match-2",
+        "atlas/couleurs-match-3",
+        "atlas/couleurs-match-4",
+        "atlas/couleurs-match-5",
+        "atlas/couleurs-match-6",
+        "atlas/couleurs-match-7",
+        "atlas/couleurs-match-8",
+        "atlas/couleurs-match-9",
+        "atlas/couleurs-match-10",
+        "atlas/couleurs-match-11",
+        "atlas/couleurs-match-12",
+        "atlas/couleurs-match-13",
+        "atlas/couleurs-match-14",
+        "atlas/couleurs-match-15",
+        "atlas/couleurs-match-16"
+      ],
+      "phonemes": "kɛl ɔbʒˈɛ a sɛt kulˈœʁ ?",
+      "oldGitBlob": "0bad2403d67ab7afc46ddc49753667ec83ace6f0",
+      "oldBytes": 15932,
+      "sha256": "d9708ed12baef568180fcce29e3c843dc8718a7867222ec74817edcddff71225",
+      "bytes": 12332,
+      "seconds": 1.458,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-0.mp3",
+      "text": "rouge",
+      "keys": [
+        "atlas/couleurs-mot-0"
+      ],
+      "phonemes": "ʁˈuʒ.",
+      "oldGitBlob": "1c649c68dbb692b7be1aae0b2704bc4b5e91d739",
+      "oldBytes": 9452,
+      "sha256": "d4f0811e2cf3032d119ac70d0b18a4faa14e45a318dbb25c041d35813c443873",
+      "bytes": 6956,
+      "seconds": 0.78,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-1.mp3",
+      "text": "bleu",
+      "keys": [
+        "atlas/couleurs-mot-1"
+      ],
+      "phonemes": "blˈø…",
+      "oldGitBlob": "748322ef048568ac747272c6878afbb4778aeb60",
+      "oldBytes": 8588,
+      "sha256": "d3ed5f1650b5fde0cc6a4a7cd9cd20ea1ff2a1677ed98dbcfcbb34adfb8b6b88",
+      "bytes": 6188,
+      "seconds": 0.685,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-10.mp3",
+      "text": "gris",
+      "keys": [
+        "atlas/couleurs-mot-10"
+      ],
+      "phonemes": "ɡʁˈi",
+      "oldGitBlob": "c5a4120b022abc9ca00613f4d75ec603ef036242",
+      "oldBytes": 8732,
+      "sha256": "be72fa007abd2fe348a5790fde7d81cb8fb409377b2d7604469c9e52e8e79bc7",
+      "bytes": 5420,
+      "seconds": 0.594,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-11.mp3",
+      "text": "turquoise",
+      "keys": [
+        "atlas/couleurs-mot-11"
+      ],
+      "phonemes": "tyʁkwˈaz",
+      "oldGitBlob": "fedf70a62807a3cbdacb7aaea81a5b21106425fd",
+      "oldBytes": 11180,
+      "sha256": "e27e7d1d27411190a03b3e26a8837ad1b705f714fd47b549a750fc21509f8b50",
+      "bytes": 8300,
+      "seconds": 0.944,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-12.mp3",
+      "text": "beige",
+      "keys": [
+        "atlas/couleurs-mot-12"
+      ],
+      "phonemes": "bˈɛʒ",
+      "oldGitBlob": "b92ee9b9c98469350c5d41465216c2651b84f201",
+      "oldBytes": 9452,
+      "sha256": "bef9021cf28f09e4f242ddfcaffb410a02e3be734bd1fbb4ee0224e55588d4f8",
+      "bytes": 5804,
+      "seconds": 0.633,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-13.mp3",
+      "text": "bleu clair",
+      "keys": [
+        "atlas/couleurs-mot-13"
+      ],
+      "phonemes": "blˈø klˈɛʁ",
+      "oldGitBlob": "48bddd062c7e2cb03641ffb0fd038a625326e6b5",
+      "oldBytes": 12332,
+      "sha256": "5e183baa7759abdfede2e8193a1c4360bae1471a92eb585749a5f88a23280227",
+      "bytes": 7724,
+      "seconds": 0.876,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-14.mp3",
+      "text": "bleu foncé",
+      "keys": [
+        "atlas/couleurs-mot-14"
+      ],
+      "phonemes": "blˈø fɔ̃sˈe",
+      "oldGitBlob": "7ae4411ee756f1ff44fefada99e66cb3df865bee",
+      "oldBytes": 12188,
+      "sha256": "2bac46fae5965c64dd40452589e527816e3139559802cdb4e73254d23fb682e4",
+      "bytes": 8684,
+      "seconds": 1.002,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-15.mp3",
+      "text": "vert clair",
+      "keys": [
+        "atlas/couleurs-mot-15"
+      ],
+      "phonemes": "vˈɛʁ klˈɛʁ",
+      "oldGitBlob": "02ada47f78033e534646de9c57416b7bd5b4ccdb",
+      "oldBytes": 11900,
+      "sha256": "e9af4f19320b74a1af41c6e1df795e340fa3cdd62b8c07999a53ab578db197ac",
+      "bytes": 7916,
+      "seconds": 0.894,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-16.mp3",
+      "text": "vert foncé",
+      "keys": [
+        "atlas/couleurs-mot-16"
+      ],
+      "phonemes": "vˈɛʁ fɔ̃sˈe",
+      "oldGitBlob": "0cd28eb386bdad84682d9975d8ed60683d877b57",
+      "oldBytes": 12044,
+      "sha256": "659bc467318447be986de5e929e84bcc4c79c1bcfe51c1f801f9d324fd4ea5c7",
+      "bytes": 8684,
+      "seconds": 1.002,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-2.mp3",
+      "text": "jaune",
+      "keys": [
+        "atlas/couleurs-mot-2"
+      ],
+      "phonemes": "ʒˈon",
+      "oldGitBlob": "c9c15b74dfea706e41dda17fe0b3efe8df03b335",
+      "oldBytes": 8876,
+      "sha256": "ca93041cbf7bdc5575bae85f9c38d12e6506518e4baa639cdcf10e9d196ed2c4",
+      "bytes": 5612,
+      "seconds": 0.602,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-3.mp3",
+      "text": "vert",
+      "keys": [
+        "atlas/couleurs-mot-3"
+      ],
+      "phonemes": "vˈɛʁ",
+      "oldGitBlob": "009233b77b92f02f2f617b1f92ecefb9cc54b078",
+      "oldBytes": 9452,
+      "sha256": "056ddc1a053e1c62e5e506738bdd7f78aa7cdef2ee661259c631d36c1ad86cf7",
+      "bytes": 5612,
+      "seconds": 0.612,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-4.mp3",
+      "text": "orange",
+      "keys": [
+        "atlas/couleurs-mot-4"
+      ],
+      "phonemes": "oʁˈɑ̃ʒ",
+      "oldGitBlob": "3a1870878b8d493a7abf23573446086de697af59",
+      "oldBytes": 9740,
+      "sha256": "fa151f680240c5efd09d4bea947f65e6758bda1352f668e35598c1b576ede1bb",
+      "bytes": 7340,
+      "seconds": 0.819,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-5.mp3",
+      "text": "violet",
+      "keys": [
+        "atlas/couleurs-mot-5"
+      ],
+      "phonemes": "vjolˈɛ",
+      "oldGitBlob": "00a2d22d0bd4d6ba5b0e95797943191bde55aa63",
+      "oldBytes": 9740,
+      "sha256": "ee30334012540dd5e207d83bbac2c0fc9c371b5535a27da665025ae81335b045",
+      "bytes": 5612,
+      "seconds": 0.607,
+      "masterLUFS": -20.0,
+      "pickup": "Selected complete earlier neural take from the same recording session."
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-6.mp3",
+      "text": "rose",
+      "keys": [
+        "atlas/couleurs-mot-6"
+      ],
+      "phonemes": "ʁˈɔz",
+      "oldGitBlob": "b5ffed29d4b689c160935fccd33555ea3f50ecb8",
+      "oldBytes": 9452,
+      "sha256": "cb0ac9b3241fb89ea2bc6a4a807cdd57865e546996eae595c27046863900c857",
+      "bytes": 5804,
+      "seconds": 0.634,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-7.mp3",
+      "text": "marron",
+      "keys": [
+        "atlas/couleurs-mot-7"
+      ],
+      "phonemes": "maʁˈɔ̃",
+      "oldGitBlob": "a7d37ffcbf3819a32b48c0c08ae355d215cb3f13",
+      "oldBytes": 9020,
+      "sha256": "8548c3b40e0ee5267a4820598ec2e8785433fbbd21216be1b96603274bbe314b",
+      "bytes": 6572,
+      "seconds": 0.725,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-8.mp3",
+      "text": "noir",
+      "keys": [
+        "atlas/couleurs-mot-8"
+      ],
+      "phonemes": "nwˈaʁ",
+      "oldGitBlob": "bc251b3246cbff3e8013eb804eb9d52b21eae082",
+      "oldBytes": 10028,
+      "sha256": "568acc0e947f9dadd16315cc04231ae0ac1f59490e2a2479672d069368445406",
+      "bytes": 6188,
+      "seconds": 0.689,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/couleurs-mot-9.mp3",
+      "text": "blanc",
+      "keys": [
+        "atlas/couleurs-mot-9"
+      ],
+      "phonemes": "blˈɑ̃ !",
+      "oldGitBlob": "d7857cb106497c0c08fae29aca002e4eca36c2c0",
+      "oldBytes": 8588,
+      "sha256": "5706eb1d74e135b1ca3ad3a330233961e543227236034de142c4e5514389837a",
+      "bytes": 6380,
+      "seconds": 0.718,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-find-0.mp3",
+      "text": "Où est le cercle ?",
+      "keys": [
+        "atlas/formes-find-0"
+      ],
+      "phonemes": "u ɛ lə sˈɛʁkl ?",
+      "oldGitBlob": "54a903d3655db13c12a3d18404ecfa0286472b70",
+      "oldBytes": 12044,
+      "sha256": "f26fbf57fc5b5faa39833e9e6e150ad177f6ec3d77326b473b6e5a24ba2679e4",
+      "bytes": 10220,
+      "seconds": 1.187,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-find-1.mp3",
+      "text": "Où est le carré ?",
+      "keys": [
+        "atlas/formes-find-1"
+      ],
+      "phonemes": "u ɛ lə kaʁˈe ?",
+      "oldGitBlob": "877d1553d8fb7fc29793c37873d5f880f1df5d67",
+      "oldBytes": 10748,
+      "sha256": "7623ffabb22b36763227316e5d1967caeb9f9ba08cda4b9fb405f268cf9ebd1b",
+      "bytes": 9260,
+      "seconds": 1.067,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-find-2.mp3",
+      "text": "Où est le triangle ?",
+      "keys": [
+        "atlas/formes-find-2"
+      ],
+      "phonemes": "u ɛ lə tʁiˈɑ̃ɡl ?",
+      "oldGitBlob": "611aebb95e363ef4f9f70c61c14b2671c89114f8",
+      "oldBytes": 12332,
+      "sha256": "4320f093b86d3e9043ed67df2c8c697a9b3bdad861593d7d00f2bfbfd17b951c",
+      "bytes": 10220,
+      "seconds": 1.186,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-find-3.mp3",
+      "text": "Où est le rectangle ?",
+      "keys": [
+        "atlas/formes-find-3"
+      ],
+      "phonemes": "u ɛ lə ʁɛktˈɑ̃ɡl ?",
+      "oldGitBlob": "05ad87a1703b78a37818349ab7ba477808b669ae",
+      "oldBytes": 12908,
+      "sha256": "6a8638e37a7fa23c966c46b0a376bd15a0b4e1196716041bafb113c43f38a649",
+      "bytes": 10796,
+      "seconds": 1.25,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-find-4.mp3",
+      "text": "Où est l’étoile ?",
+      "keys": [
+        "atlas/formes-find-4"
+      ],
+      "phonemes": "u ɛ letwˈal ?",
+      "oldGitBlob": "077071bea241d77f272d9c7a5251744995dc7f6d",
+      "oldBytes": 11756,
+      "sha256": "1329c6460e50afed97e8e8684254de263c024daa8160fa9861bb7fe1c45b2bb3",
+      "bytes": 8876,
+      "seconds": 1.018,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-find-5.mp3",
+      "text": "Où est le cœur ?",
+      "keys": [
+        "atlas/formes-find-5"
+      ],
+      "phonemes": "u ɛ lə kˈœʁ ?",
+      "oldGitBlob": "07e53c6c373fb5bacc723d606b1b00e7eabc6a9d",
+      "oldBytes": 11324,
+      "sha256": "cb4a9f8e307468c71d6f1679100549b8a48a2f511fe328e1fc66416a59ea08ae",
+      "bytes": 8876,
+      "seconds": 1.02,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-intro.mp3",
+      "text": "Les formes. Cherchons les formes cachées dans les objets de la classe.",
+      "keys": [
+        "atlas/formes-intro"
+      ],
+      "phonemes": "le fˈɔʁm. ʃɛʁʃˈɔ̃ le fˈɔʁm kaʃˈe dɑ̃ lez ɔbʒˈɛ də la klˈas.",
+      "oldGitBlob": "e8854ec16593ede28d83b2fa1c43da1b45d3d705",
+      "oldBytes": 36668,
+      "sha256": "13e7e1bea227982eaa63daaa7a7c1f6ad5e2ebd3239e8a3e2e40859826ab0508",
+      "bytes": 28268,
+      "seconds": 3.451,
+      "masterLUFS": -20.02
+    },
+    {
+      "path": "/audio/atlas/formes-match-0.mp3",
+      "text": "Quelle forme dessine le contour de cette horloge ?",
+      "keys": [
+        "atlas/formes-match-0"
+      ],
+      "phonemes": "kɛl fˈɔʁm dɛsˈin lə kɔ̃tˈuʁ də sɛt ɔʁlˈɔʒ ?",
+      "oldGitBlob": "4a2b2f1a83641b6bd1c90d0f0905398f564c14b6",
+      "oldBytes": 23420,
+      "sha256": "3625f31007b77f3fe087cdafb1d2d48bdc8b074fdad7c01bd73e4c198125b7be",
+      "bytes": 21932,
+      "seconds": 2.65,
+      "masterLUFS": -20.18
+    },
+    {
+      "path": "/audio/atlas/formes-match-1.mp3",
+      "text": "Quelle est la forme de ce carreau ?",
+      "keys": [
+        "atlas/formes-match-1"
+      ],
+      "phonemes": "kɛl ɛ la fˈɔʁm də sə kaʁˈo ?",
+      "oldGitBlob": "8131e775c8a99b8f0b7ecad346d6fbd0e7c64110",
+      "oldBytes": 16220,
+      "sha256": "b4656db7f8dedc9e68582aa18d863d252a05b352e5ba69b4a2dcab34f02c484f",
+      "bytes": 13292,
+      "seconds": 1.581,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-match-2.mp3",
+      "text": "Quelle est la forme de ce fanion ?",
+      "keys": [
+        "atlas/formes-match-2"
+      ],
+      "phonemes": "kɛl ɛ la fˈɔʁm də sə fanjˈɔ̃ ?",
+      "oldGitBlob": "525304fd24f312233ce885cda4701a24e699b668",
+      "oldBytes": 16652,
+      "sha256": "826fbff55c1f38ac329428f27c19bbbf6d7a5caabf2a879510687adba83c6b03",
+      "bytes": 13868,
+      "seconds": 1.645,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-match-3.mp3",
+      "text": "Quelle est la forme de cette porte ?",
+      "keys": [
+        "atlas/formes-match-3"
+      ],
+      "phonemes": "kɛl ɛ la fˈɔʁm də sɛt pˈɔʁt ?",
+      "oldGitBlob": "8383b0fa8166ad67e8ed38b6cbf370b25194b565",
+      "oldBytes": 17660,
+      "sha256": "87d9441a31a5539009ebdfba76613e9ba189a20002aa6bb9506449a6459c407c",
+      "bytes": 14252,
+      "seconds": 1.685,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-match-4.mp3",
+      "text": "Quelle forme décore la baguette ?",
+      "keys": [
+        "atlas/formes-match-4"
+      ],
+      "phonemes": "kɛl fˈɔʁm dekˈɔʁ la baɡˈɛt ?",
+      "oldGitBlob": "14fb9118512591812e01ec2f1b944882f96bda72",
+      "oldBytes": 17228,
+      "sha256": "4156660bf7b31a429bd44c422d1d9b73059ef2c832a0983637b8d7e226da090f",
+      "bytes": 14444,
+      "seconds": 1.721,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-match-5.mp3",
+      "text": "Quelle forme a ce médaillon ?",
+      "keys": [
+        "atlas/formes-match-5"
+      ],
+      "phonemes": "kɛl fˈɔʁm a sə medajˈɔ̃ ?",
+      "oldGitBlob": "3bc56e49a8b612ace8ee8a06397a4fdb8cd47095",
+      "oldBytes": 14780,
+      "sha256": "b693041438c18a985d5a612f1a0413125b3d1f9964dad913c5650cd0827e7356",
+      "bytes": 12716,
+      "seconds": 1.504,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-mot-0.mp3",
+      "text": "le cercle",
+      "keys": [
+        "atlas/formes-mot-0"
+      ],
+      "phonemes": "lə sˈɛʁkl",
+      "oldGitBlob": "2ddd81072eb055222302f8f847f8e5a078692da2",
+      "oldBytes": 12044,
+      "sha256": "9cedfcd8d4ed9022352671756351eb5d1789fc30f910f4447d3e04fa060ef56e",
+      "bytes": 7724,
+      "seconds": 0.887,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-mot-1.mp3",
+      "text": "le carré",
+      "keys": [
+        "atlas/formes-mot-1"
+      ],
+      "phonemes": "lə kaʁˈe",
+      "oldGitBlob": "e02cf4142d9c09fd9d74c0d1b85383fc61e828d1",
+      "oldBytes": 10748,
+      "sha256": "4caf2e47d6c2c8325cdb2b7443e65eacac0eb85743680158a63472465aa668d4",
+      "bytes": 7532,
+      "seconds": 0.842,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-mot-2.mp3",
+      "text": "le triangle",
+      "keys": [
+        "atlas/formes-mot-2"
+      ],
+      "phonemes": "lə tʁiˈɑ̃ɡl",
+      "oldGitBlob": "0cebfc0119062e9f76a82de7244717c704c7b994",
+      "oldBytes": 12332,
+      "sha256": "5a864f7c805284b5c87d036ae7994e40b2791734a8489164bf7721f188586a20",
+      "bytes": 8876,
+      "seconds": 1.026,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-mot-3.mp3",
+      "text": "le rectangle",
+      "keys": [
+        "atlas/formes-mot-3"
+      ],
+      "phonemes": "lə ʁɛktˈɑ̃ɡl",
+      "oldGitBlob": "91dbce67b882116b05d25ee708669b8f1b6f05cb",
+      "oldBytes": 12764,
+      "sha256": "2f9873deec4cf478b2b54f4094c6d467c0aaa1583bf0f24dbe08694a219c8930",
+      "bytes": 9452,
+      "seconds": 1.097,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-mot-4.mp3",
+      "text": "l’étoile",
+      "keys": [
+        "atlas/formes-mot-4"
+      ],
+      "phonemes": "letwˈal",
+      "oldGitBlob": "dd9b17dc59389bb804fd5e6ec64db39d7c674cc4",
+      "oldBytes": 10748,
+      "sha256": "d88d5b52ca0b13bfd730a427a6daae9b6da56acf815439e549befd6768c744b5",
+      "bytes": 7724,
+      "seconds": 0.869,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/formes-mot-5.mp3",
+      "text": "le cœur",
+      "keys": [
+        "atlas/formes-mot-5"
+      ],
+      "phonemes": "lə kˈœʁ",
+      "oldGitBlob": "dfb41c14b582f94ef498adfb746e436b9b53b668",
+      "oldBytes": 11036,
+      "sha256": "9a207adb15d9757fa200f75eb40c8021297b83f497c7358117a7903de5339fd7",
+      "bytes": 6956,
+      "seconds": 0.787,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-find-0.mp3",
+      "text": "Où est la pomme ?",
+      "keys": [
+        "atlas/fruits-find-0"
+      ],
+      "phonemes": "u ɛ la pˈɔm ?",
+      "oldGitBlob": "2fc57857e2db4d42fcea7a5dad9e43f62e1b6617",
+      "oldBytes": 11036,
+      "sha256": "a02eb20acedb95e1d947debe2edb1dcc5e70d65505ce363eff740d471bca9322",
+      "bytes": 9068,
+      "seconds": 1.052,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-find-1.mp3",
+      "text": "Où est la banane ?",
+      "keys": [
+        "atlas/fruits-find-1"
+      ],
+      "phonemes": "u ɛ la banˈan ?",
+      "oldGitBlob": "515154b9f417c61ba4d2c9d79e3a99ec04204df6",
+      "oldBytes": 11324,
+      "sha256": "8218a3e2d6d5f4f3aa82011586dc7b3437e84bf13fe10a2af215bd04c92db34e",
+      "bytes": 9644,
+      "seconds": 1.117,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-find-2.mp3",
+      "text": "Où est l’orange ?",
+      "keys": [
+        "atlas/fruits-find-2"
+      ],
+      "phonemes": "u ɛ loʁˈɑ̃ʒ ?",
+      "oldGitBlob": "c76b5ad57e7b7f086f6905fc467eea281c844e42",
+      "oldBytes": 11036,
+      "sha256": "b956fd7f8f55c0934fbaa6373582d7b393f8a8748f64d9df093d76e4c6bae0ac",
+      "bytes": 9452,
+      "seconds": 1.1,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-find-3.mp3",
+      "text": "Où est la fraise ?",
+      "keys": [
+        "atlas/fruits-find-3"
+      ],
+      "phonemes": "u ɛ la fʁˈɛz ?",
+      "oldGitBlob": "9cc7e55b93cf5605b5b5050295c784c206bd861d",
+      "oldBytes": 11900,
+      "sha256": "5432b2313eb9a323788cf008b068f5b8bb43f9bc710207a14bb32a7463ceefb0",
+      "bytes": 9644,
+      "seconds": 1.116,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-find-4.mp3",
+      "text": "Où est le raisin ?",
+      "keys": [
+        "atlas/fruits-find-4"
+      ],
+      "phonemes": "u ɛ lə ʁɛzˈɛ̃ ?",
+      "oldGitBlob": "f45faebadbe0886cba83f6db4942e46de0f2e656",
+      "oldBytes": 10748,
+      "sha256": "6a96b594e922e802f55bdc096dc1d601aac2fc8b63a2d5ffb697ea7a2a904028",
+      "bytes": 9452,
+      "seconds": 1.103,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-find-5.mp3",
+      "text": "Où est la poire ?",
+      "keys": [
+        "atlas/fruits-find-5"
+      ],
+      "phonemes": "u ɛ la pwˈaʁ ?",
+      "oldGitBlob": "06e7b4e22f78f2aa14f75589e6062c3789c9ce8b",
+      "oldBytes": 12044,
+      "sha256": "d7b28ef2c321f41f15aa11b18069af1c2801b0a17de3cd7eb7ee68a706bcd937",
+      "bytes": 9068,
+      "seconds": 1.046,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-find-6.mp3",
+      "text": "Où est le citron ?",
+      "keys": [
+        "atlas/fruits-find-6"
+      ],
+      "phonemes": "u ɛ lə sitʁˈɔ̃ ?",
+      "oldGitBlob": "37546cf0ab5df88d7d33b20153d027a7cf780fec",
+      "oldBytes": 11324,
+      "sha256": "cc52fa9f6ed438bcd059fe19b9a809dd9489c85221e59e2277c870d7b11b4c4c",
+      "bytes": 9644,
+      "seconds": 1.117,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-find-7.mp3",
+      "text": "Où est la pastèque ?",
+      "keys": [
+        "atlas/fruits-find-7"
+      ],
+      "phonemes": "u ɛ la pastˈɛk ?",
+      "oldGitBlob": "085de835b982c7a57594c5f861d7d74a91eda3a6",
+      "oldBytes": 12764,
+      "sha256": "f22b87b527cb1d15203511934d62ab534f9a7592e5e778841ab7e903b4f337d6",
+      "bytes": 10412,
+      "seconds": 1.202,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-intro.mp3",
+      "text": "Les fruits. Ouvrons notre panier de fruits. Quelles couleurs vois-tu ?",
+      "keys": [
+        "atlas/fruits-intro"
+      ],
+      "phonemes": "le fʁyˈi. uvʁˈɔ̃ notʁ panjˈe də fʁyˈi. kɛl kulˈœʁ vwˈatˈy ?",
+      "oldGitBlob": "790ae231871d147f37a1fff41bad094103d68cad",
+      "oldBytes": 42428,
+      "sha256": "def7bfb03e78c6323dbe21d0894c361e736243067fde4b740d35c7ea80cb886b",
+      "bytes": 27116,
+      "seconds": 3.303,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-match-0.mp3",
+      "text": "Sur nos images, quel fruit rouge a une queue et une feuille ?",
+      "keys": [
+        "atlas/fruits-match-0"
+      ],
+      "phonemes": "syʁ noz imˈaʒ, kɛl fʁyˈi ʁˈuʒ a yn kˈø e yn fˈœj ?",
+      "oldGitBlob": "b31c498ce5796a8ad6d02cd428753de09eaa5a47",
+      "oldBytes": 28172,
+      "sha256": "7f94661be65df77ade210071b31289a5cca333622b30db718780df612dacbf8e",
+      "bytes": 24812,
+      "seconds": 3.012,
+      "masterLUFS": -20.01
+    },
+    {
+      "path": "/audio/atlas/fruits-match-1.mp3",
+      "text": "Quel fruit jaune est long et courbé ?",
+      "keys": [
+        "atlas/fruits-match-1"
+      ],
+      "phonemes": "kɛl fʁyˈi ʒˈon ɛ lˈɔ̃ e kuʁbˈe ?",
+      "oldGitBlob": "9cb4a86669ab45921078fe7859b469ac9302a1e0",
+      "oldBytes": 17804,
+      "sha256": "09c5a068df636a37888e19b9f3b24e613839ba921463900009cb33551f51e5de",
+      "bytes": 14060,
+      "seconds": 1.677,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-match-2.mp3",
+      "text": "Quel fruit rond a une écorce orange ?",
+      "keys": [
+        "atlas/fruits-match-2"
+      ],
+      "phonemes": "kɛl fʁyˈi ʁˈɔ̃ a yn ekˈɔʁs oʁˈɑ̃ʒ ?",
+      "oldGitBlob": "300b9f1c1ccc3b9d55f1556a8015b4614ea56531",
+      "oldBytes": 19100,
+      "sha256": "68f6bced46a669503c38f416860471396199a3ab2b2b96d56770468c9ecadeac",
+      "bytes": 16556,
+      "seconds": 1.973,
+      "masterLUFS": -20.09
+    },
+    {
+      "path": "/audio/atlas/fruits-match-3.mp3",
+      "text": "Quel fruit rouge porte de tout petits grains ?",
+      "keys": [
+        "atlas/fruits-match-3"
+      ],
+      "phonemes": "kɛl fʁyˈi ʁˈuʒ pˈɔʁt də tu pətˈi ɡʁˈɛ̃ ?",
+      "oldGitBlob": "fda90c82e6fbf59e48af5256859659382c5718f5",
+      "oldBytes": 20828,
+      "sha256": "67dac649bcd2c22b39ffe988e3b8c36cb3d2050ba72a4f23cc3268bc3171936b",
+      "bytes": 19244,
+      "seconds": 2.306,
+      "masterLUFS": -22.2
+    },
+    {
+      "path": "/audio/atlas/fruits-match-4.mp3",
+      "text": "Quel fruit violet forme une grappe ?",
+      "keys": [
+        "atlas/fruits-match-4"
+      ],
+      "phonemes": "kɛl fʁyˈi vjolˈɛ fˈɔʁm yn ɡʁˈap ?",
+      "oldGitBlob": "6fef4fdfaf71de271656e6f5970a3d78b3675187",
+      "oldBytes": 18956,
+      "sha256": "60c75cb6716b523befa9d35005b1f1e5f2651b50fdb55a2f96d6c51e1ed63369",
+      "bytes": 15596,
+      "seconds": 1.855,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-match-5.mp3",
+      "text": "Quel fruit vert est plus large en bas ?",
+      "keys": [
+        "atlas/fruits-match-5"
+      ],
+      "phonemes": "kɛl fʁyˈi vˈɛʁ ɛ ply lˈaʁʒ ɑ̃ bˈa ?",
+      "oldGitBlob": "d5988c54345c02bf6ed0ed6083331bf086944e02",
+      "oldBytes": 18236,
+      "sha256": "a184fe46c81e44ae77af8916f6944e9bbae1712dbc2a42dbe05a545126ad183b",
+      "bytes": 15788,
+      "seconds": 1.877,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-match-6.mp3",
+      "text": "Quel fruit jaune a deux petits bouts pointus ?",
+      "keys": [
+        "atlas/fruits-match-6"
+      ],
+      "phonemes": "kɛl fʁyˈi ʒˈon a dˈø pətˈi bˈu pwɛ̃tˈy ?",
+      "oldGitBlob": "8dcc6019b154ab5995f2415d8d098b94fe55ef62",
+      "oldBytes": 20684,
+      "sha256": "2bc57ddcef3b6c3dcdc6fac1ee99d72db674e938db610d55981adbf6c04c658f",
+      "bytes": 17900,
+      "seconds": 2.157,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-match-7.mp3",
+      "text": "Quel fruit a une peau verte et une chair rouge à pépins ?",
+      "keys": [
+        "atlas/fruits-match-7"
+      ],
+      "phonemes": "kɛl fʁyˈi a yn pˈo vˈɛʁt e yn ʃˈɛʁ ʁˈuʒ a pepˈɛ̃ ?",
+      "oldGitBlob": "b4577ff8af20cd2b661e9f072b84711c25eac4e6",
+      "oldBytes": 24428,
+      "sha256": "e4fb9fbc5b54a1feec790aaa3a45a613b6706376646c670aa22319008e36e89f",
+      "bytes": 22316,
+      "seconds": 2.704,
+      "masterLUFS": -20.45
+    },
+    {
+      "path": "/audio/atlas/fruits-mot-0.mp3",
+      "text": "la pomme",
+      "keys": [
+        "atlas/fruits-mot-0"
+      ],
+      "phonemes": "la pˈɔm",
+      "oldGitBlob": "537b2e4aa25dc75fd8f5fd3ae277138fbb467b92",
+      "oldBytes": 10172,
+      "sha256": "dd9ea61a818283ec6ed97260446047a2c5ab3f77b0b68b563391cb6e74e84a7a",
+      "bytes": 7340,
+      "seconds": 0.826,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-mot-1.mp3",
+      "text": "la banane",
+      "keys": [
+        "atlas/fruits-mot-1"
+      ],
+      "phonemes": "la banˈan",
+      "oldGitBlob": "af0c81a87aad31da2893f703f9d97efb492fcb19",
+      "oldBytes": 10748,
+      "sha256": "679a2405aebbff73508ff20368729677008c4591f85072efb0868e631a8f3866",
+      "bytes": 8300,
+      "seconds": 0.941,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-mot-2.mp3",
+      "text": "l’orange",
+      "keys": [
+        "atlas/fruits-mot-2"
+      ],
+      "phonemes": "loʁˈɑ̃ʒ",
+      "oldGitBlob": "0eda28e67348a67fa2db4f3e4718e6e2deee242b",
+      "oldBytes": 10172,
+      "sha256": "03e3f1f3115faa10f41e9bf5230c462739bd4c20dbe700b1d23766c4269f58d6",
+      "bytes": 7916,
+      "seconds": 0.893,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-mot-3.mp3",
+      "text": "la fraise",
+      "keys": [
+        "atlas/fruits-mot-3"
+      ],
+      "phonemes": "la fʁˈɛz",
+      "oldGitBlob": "d409549ac011063be9efbae6866b6ed938c0f459",
+      "oldBytes": 11036,
+      "sha256": "f9d2184b3498b1647ca27484aee1480c67bbc2c3b9a47f6e2b8d1751515e4170",
+      "bytes": 7916,
+      "seconds": 0.894,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-mot-4.mp3",
+      "text": "le raisin",
+      "keys": [
+        "atlas/fruits-mot-4"
+      ],
+      "phonemes": "lə ʁɛzˈɛ̃",
+      "oldGitBlob": "2c3841572c868e840ff4630e29db35897fc8a677",
+      "oldBytes": 10892,
+      "sha256": "9cc1dd93919fe1f21b344a385e4c4dfb60038e3a3b16108198caf43981d972ce",
+      "bytes": 8108,
+      "seconds": 0.924,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-mot-5.mp3",
+      "text": "la poire",
+      "keys": [
+        "atlas/fruits-mot-5"
+      ],
+      "phonemes": "la pwˈaʁ",
+      "oldGitBlob": "b2681a68c433d0b44029e5236f939b1f2c68d3ac",
+      "oldBytes": 11180,
+      "sha256": "8ccf6d90c96aec2c30089385d00560381dd9996698a21c98522c06b5b44a704e",
+      "bytes": 7340,
+      "seconds": 0.827,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-mot-6.mp3",
+      "text": "le citron",
+      "keys": [
+        "atlas/fruits-mot-6"
+      ],
+      "phonemes": "lə sitʁˈɔ̃",
+      "oldGitBlob": "3c75237ccd24b05d2257d0df9af497a93a7a3d9b",
+      "oldBytes": 11324,
+      "sha256": "cac30dacc4cc9d843b221247933c962188caf653b958e2a79b0aca122ce282e3",
+      "bytes": 8300,
+      "seconds": 0.953,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/fruits-mot-7.mp3",
+      "text": "la pastèque",
+      "keys": [
+        "atlas/fruits-mot-7"
+      ],
+      "phonemes": "la pastˈɛk",
+      "oldGitBlob": "12bcbc77a73d7af62d71041762f3d3db6aea12a1",
+      "oldBytes": 12044,
+      "sha256": "3d2b3076b9ca2246ef4ddf340d70aedd98f0bbde8d88714c208fdbe8d7f80e00",
+      "bytes": 8876,
+      "seconds": 1.012,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-find-0.mp3",
+      "text": "Quel jour vient après dimanche ?",
+      "keys": [
+        "atlas/jours-find-0"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ apʁˌɛ dimˈɑ̃ʃ ?",
+      "oldGitBlob": "b3af86bf32fda8379b7afdb60ab9a03444cc8f9a",
+      "oldBytes": 17372,
+      "sha256": "f546db3079fc3094488047c294401ea30b23eaba350cf91ce8bdd943fe58cd07",
+      "bytes": 14444,
+      "seconds": 1.724,
+      "masterLUFS": -20.48
+    },
+    {
+      "path": "/audio/atlas/jours-find-1.mp3",
+      "text": "Quel jour vient avant mercredi ?",
+      "keys": [
+        "atlas/jours-find-1"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ avˌɑ̃ mɛʁkʁədˈi ?",
+      "oldGitBlob": "c1e6b00462dc547c6c5a0b27776bded488a0cd51",
+      "oldBytes": 17660,
+      "sha256": "bed2f3ea5b9e39d608608efd4dc7eda767fcc5a855922b81e9b4d07fc438a494",
+      "bytes": 14252,
+      "seconds": 1.694,
+      "masterLUFS": -20.62
+    },
+    {
+      "path": "/audio/atlas/jours-find-2.mp3",
+      "text": "Quel jour vient après mardi ?",
+      "keys": [
+        "atlas/jours-find-2",
+        "atlas/jours-order-2"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ apʁˌɛ maʁdˈi ?",
+      "oldGitBlob": "143696d8df18868c8e47be2fecc1c2fc4a5fcc37",
+      "oldBytes": 16364,
+      "sha256": "3fb1c41cb24e4c2370ac31869f699133e5120cb5430be11c10088b91220c7764",
+      "bytes": 13100,
+      "seconds": 1.55,
+      "masterLUFS": -20.27
+    },
+    {
+      "path": "/audio/atlas/jours-find-3.mp3",
+      "text": "Quel jour vient avant vendredi ?",
+      "keys": [
+        "atlas/jours-find-3"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ avˌɑ̃ vɑ̃dʁədˈi ?",
+      "oldGitBlob": "d4ca667edcbcd7457b1b9ec979c9a32e28cb8e98",
+      "oldBytes": 17228,
+      "sha256": "88e82d515e10ce9dcbd6feec5be23dca57a193f21a661b820209c856084f5281",
+      "bytes": 13868,
+      "seconds": 1.637,
+      "masterLUFS": -20.32
+    },
+    {
+      "path": "/audio/atlas/jours-find-4.mp3",
+      "text": "Quel jour vient après jeudi ?",
+      "keys": [
+        "atlas/jours-find-4",
+        "atlas/jours-order-4"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ apʁˌɛ ʒødˈi ?",
+      "oldGitBlob": "a6dbfb2d7565b88876f7e4902ff39f7a0fcdb175",
+      "oldBytes": 16508,
+      "sha256": "e4af9059bb3dcc8255c4264b91698552a968cbef8be359e5bae5518f7e263b10",
+      "bytes": 12908,
+      "seconds": 1.525,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-find-5.mp3",
+      "text": "Quel jour vient avant dimanche ?",
+      "keys": [
+        "atlas/jours-find-5"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ avˌɑ̃ dimˈɑ̃ʃ ?",
+      "oldGitBlob": "70a82857650582bbaffa87405689213513a5ae83",
+      "oldBytes": 16796,
+      "sha256": "ee18901d76376a145a10c7ad516ee89dcb8ec15f910fd43cb53a4282cfd63a98",
+      "bytes": 14060,
+      "seconds": 1.678,
+      "masterLUFS": -20.69
+    },
+    {
+      "path": "/audio/atlas/jours-find-6.mp3",
+      "text": "Quel jour vient après samedi ?",
+      "keys": [
+        "atlas/jours-find-6",
+        "atlas/jours-order-6"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ apʁˌɛ samdˈi ?",
+      "oldGitBlob": "84a54cd7eb28e535e83390aa61652c4aaee51b01",
+      "oldBytes": 17084,
+      "sha256": "b37d5e9e5718972322af4bb26337972a0fe088221516f9afa637e332e6617b7b",
+      "bytes": 13292,
+      "seconds": 1.567,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-intro.mp3",
+      "text": "Les jours de la semaine. Sept jours se suivent et la semaine recommence.",
+      "keys": [
+        "atlas/jours-intro"
+      ],
+      "phonemes": "le ʒˈuʁ də la səmˈɛn. sˈɛt ʒˈuʁ sə syˈivt e la səmˈɛn ʁəkɔmˈɑ̃s.",
+      "oldGitBlob": "e7cde5c6f0617d024b2ba85788c13703f445e86d",
+      "oldBytes": 37100,
+      "sha256": "97f7d267dea9776ae5b1105fe6c83f6b76746c4075ae2ff69c1dd10e5cf98b7e",
+      "bytes": 31916,
+      "seconds": 3.902,
+      "masterLUFS": -20.56
+    },
+    {
+      "path": "/audio/atlas/jours-match-0.mp3",
+      "text": "Quel est le premier jour de notre semaine ?",
+      "keys": [
+        "atlas/jours-match-0"
+      ],
+      "phonemes": "kɛl ɛ lə pʁəmjˈe ʒˈuʁ də notʁ səmˈɛn ?",
+      "oldGitBlob": "4c62883870760ee0c84a67a2cb2cab3a7b315f27",
+      "oldBytes": 19676,
+      "sha256": "ee0c808f85b038740c53b604eb4b26da435735f901182a21b67911f752573c40",
+      "bytes": 16940,
+      "seconds": 2.029,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-match-1.mp3",
+      "text": "Quel est le deuxième jour de notre semaine ?",
+      "keys": [
+        "atlas/jours-match-1"
+      ],
+      "phonemes": "kɛl ɛ lə døzjˈɛm ʒˈuʁ də notʁ səmˈɛn ?",
+      "oldGitBlob": "4061016a9d43330b79597dd39373afbab74e2189",
+      "oldBytes": 19964,
+      "sha256": "b0502c79b577d86cc6c07c61bdbd2c0938127071829f7032e7d9c6a28a5bd11c",
+      "bytes": 17324,
+      "seconds": 2.076,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-match-2.mp3",
+      "text": "Quel est le troisième jour de notre semaine ?",
+      "keys": [
+        "atlas/jours-match-2"
+      ],
+      "phonemes": "kɛl ɛ lə tʁwazjˈɛm ʒˈuʁ də notʁ səmˈɛn ?",
+      "oldGitBlob": "59bd7c8b21278fc5c657dd436a4bbfd0cd3420be",
+      "oldBytes": 20252,
+      "sha256": "55b2cd0903bc782c550866f6d126c9f5690f46c22d61ccb2a457f02443dc0d01",
+      "bytes": 17900,
+      "seconds": 2.15,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-match-3.mp3",
+      "text": "Quel est le quatrième jour de notre semaine ?",
+      "keys": [
+        "atlas/jours-match-3"
+      ],
+      "phonemes": "kɛl ɛ lə katʁiˈɛm ʒˈuʁ də notʁ səmˈɛn ?",
+      "oldGitBlob": "67803556c32f0bfa16d4d812e1f49a7e52f3d0c5",
+      "oldBytes": 21116,
+      "sha256": "71bbb90544b4d620bad51a62ce26af1d80045213976b052e0c0e13d3c5e17a56",
+      "bytes": 17708,
+      "seconds": 2.131,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-match-4.mp3",
+      "text": "Quel est le cinquième jour de notre semaine ?",
+      "keys": [
+        "atlas/jours-match-4"
+      ],
+      "phonemes": "kɛl ɛ lə sɛ̃kjˈɛm ʒˈuʁ də notʁ səmˈɛn ?",
+      "oldGitBlob": "dd05020c55262d9d139b65a91fc62f5aca57a320",
+      "oldBytes": 20396,
+      "sha256": "9725d3b2bb2422f0f9a1f5c934c1b8ad8e8a5437877d1ab890f2cdcbbde6f163",
+      "bytes": 17516,
+      "seconds": 2.09,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-match-5.mp3",
+      "text": "Quel est le sixième jour de notre semaine ?",
+      "keys": [
+        "atlas/jours-match-5"
+      ],
+      "phonemes": "kɛl ɛ lə sizjˈɛm ʒˈuʁ də notʁ səmˈɛn ?",
+      "oldGitBlob": "efe6d891088343d20c6fa9db265f88545a81e2e8",
+      "oldBytes": 20108,
+      "sha256": "8b2e299c78c778fcbc0bd13ccbbdcd88f8f4a9fbb53e9a3c01b23b8db93a81e0",
+      "bytes": 17516,
+      "seconds": 2.1,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-match-6.mp3",
+      "text": "Quel est le septième jour de notre semaine ?",
+      "keys": [
+        "atlas/jours-match-6"
+      ],
+      "phonemes": "kɛl ɛ lə sɛtjˈɛm ʒˈuʁ də notʁ səmˈɛn ?",
+      "oldGitBlob": "b0858723dc96b1662ab98da1b10b2c7aa51a1e01",
+      "oldBytes": 20108,
+      "sha256": "c7f98ccf99ca82bb1e46d34c7b8d68af589eb91fc9ea593f4b5844a72bc669de",
+      "bytes": 17132,
+      "seconds": 2.042,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-mot-0.mp3",
+      "text": "lundi",
+      "keys": [
+        "atlas/jours-mot-0"
+      ],
+      "phonemes": "lœ̃dˈi",
+      "oldGitBlob": "7555071dc4b791cd7e1b6d63b7b1d93a6e36c5e4",
+      "oldBytes": 9164,
+      "sha256": "900f7ad46eb298414873534656d75bf7ad10d8ea64a480e6511bfde82aa43056",
+      "bytes": 6572,
+      "seconds": 0.725,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-mot-1.mp3",
+      "text": "mardi",
+      "keys": [
+        "atlas/jours-mot-1"
+      ],
+      "phonemes": "maʁdˈi",
+      "oldGitBlob": "1d43b6dac18813ff836afd3077501e24938d4a81",
+      "oldBytes": 9740,
+      "sha256": "7c047f1d0d8ca429e538e60dd017d2ba6eeaad8804febc0ed84155ddee1d4bb3",
+      "bytes": 6764,
+      "seconds": 0.746,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-mot-2.mp3",
+      "text": "mercredi",
+      "keys": [
+        "atlas/jours-mot-2"
+      ],
+      "phonemes": "mɛʁkʁədˈi",
+      "oldGitBlob": "54c1e326e8bac2fbdc24ceadefc135e971f87e31",
+      "oldBytes": 11036,
+      "sha256": "27321d13e3ea2ea318d2310a47c9822ea1c32742cdf7cc70730059b4e0644b16",
+      "bytes": 7916,
+      "seconds": 0.898,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-mot-3.mp3",
+      "text": "jeudi",
+      "keys": [
+        "atlas/jours-mot-3"
+      ],
+      "phonemes": "ʒødˈi",
+      "oldGitBlob": "7f4a976bfda4162e7d4c51d5b3cf4aab5d960e08",
+      "oldBytes": 9020,
+      "sha256": "2bb76c63831a5ac66b8d0d34302b6bc66e5838fa6b0f9e1f38d980fe24b5d5a0",
+      "bytes": 6188,
+      "seconds": 0.681,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-mot-4.mp3",
+      "text": "vendredi",
+      "keys": [
+        "atlas/jours-mot-4"
+      ],
+      "phonemes": "vɑ̃dʁədˈi",
+      "oldGitBlob": "f141102d59f6f95b32bcecf5e5f8ccf90befc475",
+      "oldBytes": 10460,
+      "sha256": "a0fc66db85204f8ada9db99d1f0e5bf8bc66b059d3d5218b85300365600a5824",
+      "bytes": 7724,
+      "seconds": 0.875,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-mot-5.mp3",
+      "text": "samedi",
+      "keys": [
+        "atlas/jours-mot-5"
+      ],
+      "phonemes": "samdˈi",
+      "oldGitBlob": "347d6d6ec1f647264fc2c7832c18948f099db874",
+      "oldBytes": 9740,
+      "sha256": "c514c45ff8b765bf45daa9dfdb44b26d1d3523aa7cc4f606f0e1b647ca321266",
+      "bytes": 6380,
+      "seconds": 0.718,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-mot-6.mp3",
+      "text": "dimanche",
+      "keys": [
+        "atlas/jours-mot-6"
+      ],
+      "phonemes": "dimˈɑ̃ʃ",
+      "oldGitBlob": "b0acab20a5df311798066bd140dcc1b9403bfb98",
+      "oldBytes": 10028,
+      "sha256": "5aa7c201b9e4ae115dccc86e7eef63253fa649f8a7f1e226271a34eca34b8266",
+      "bytes": 7724,
+      "seconds": 0.871,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-order-0.mp3",
+      "text": "Quel jour commence notre semaine ?",
+      "keys": [
+        "atlas/jours-order-0"
+      ],
+      "phonemes": "kɛl ʒˈuʁ kɔmˈɑ̃s notʁ səmˈɛn ?",
+      "oldGitBlob": "81d64536cd7d3e49e12876e580f333fb8f363921",
+      "oldBytes": 18380,
+      "sha256": "b194b76e03b15132f383141897e4f4596f8467c2278e396b26c0a63a9305db2b",
+      "bytes": 15596,
+      "seconds": 1.859,
+      "masterLUFS": -20.11
+    },
+    {
+      "path": "/audio/atlas/jours-order-1.mp3",
+      "text": "Quel jour vient après lundi ?",
+      "keys": [
+        "atlas/jours-order-1"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ apʁˌɛ lœ̃dˈi ?",
+      "oldGitBlob": "211cfdd96f8388affdaf693346b18a870941f78d",
+      "oldBytes": 16076,
+      "sha256": "78e670388fd1630d9ea577d1ed9ec0b7bcc42f1b32664a132b70c06cf14e2fcd",
+      "bytes": 12908,
+      "seconds": 1.53,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-order-3.mp3",
+      "text": "Quel jour vient après mercredi ?",
+      "keys": [
+        "atlas/jours-order-3"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ apʁˌɛ mɛʁkʁədˈi ?",
+      "oldGitBlob": "6f81a1f1b0e9b95e6613fcf0ecb4dae2c989f7d0",
+      "oldBytes": 17804,
+      "sha256": "108a7a085b16e76e09e150f6846d1adda898fa8fab328544100082069f9abdf9",
+      "bytes": 14444,
+      "seconds": 1.724,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/jours-order-5.mp3",
+      "text": "Quel jour vient après vendredi ?",
+      "keys": [
+        "atlas/jours-order-5"
+      ],
+      "phonemes": "kɛl ʒˈuʁ vjˈɛ̃ apʁˌɛ vɑ̃dʁədˈi ?",
+      "oldGitBlob": "ec64e1445b382823417b8b1120f579453fd0da31",
+      "oldBytes": 17372,
+      "sha256": "9948edd925156a169f9749dcc1183ded08232cdfad3195e50fae16f9caa25a76",
+      "bytes": 14060,
+      "seconds": 1.668,
+      "masterLUFS": -20.31
+    },
+    {
+      "path": "/audio/atlas/nombres-find-0.mp3",
+      "text": "Combien y a-t-il de pommes ?",
+      "keys": [
+        "atlas/nombres-find-0",
+        "atlas/nombres-find-1",
+        "atlas/nombres-find-2",
+        "atlas/nombres-find-3",
+        "atlas/nombres-find-4",
+        "atlas/nombres-find-5",
+        "atlas/nombres-find-6",
+        "atlas/nombres-find-7",
+        "atlas/nombres-find-8",
+        "atlas/nombres-find-9"
+      ],
+      "phonemes": "kɔ̃bjˈɛ̃ i atil də pˈɔm ?",
+      "oldGitBlob": "27424561a8d4fe1175c30a030fe6184d7b8dd608",
+      "oldBytes": 16508,
+      "sha256": "0bc919fb76e1ff1a994f00c1c9064a8422c1a03cee5c320788995ce6245fb36b",
+      "bytes": 12140,
+      "seconds": 1.42,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-intro.mp3",
+      "text": "Les nombres. Comptons ensemble, une pomme après l’autre, de un à dix.",
+      "keys": [
+        "atlas/nombres-intro"
+      ],
+      "phonemes": "le nˈɔ̃bʁ. kɔ̃tˈɔ̃z ɑ̃sˈɑ̃bl, yn pˈɔm apʁˌɛ lˈotʁ, də œ̃n a dˈis.",
+      "oldGitBlob": "65512a0c9ca3299967f8ed73dc1cfe0988b3d82b",
+      "oldBytes": 40412,
+      "sha256": "39266669fdc94818b43e43de6b7d2300ec6ad967ff6b011ed0274e38c7e81930",
+      "bytes": 31340,
+      "seconds": 3.83,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-0.mp3",
+      "text": "Où vois-tu une pomme ?",
+      "keys": [
+        "atlas/nombres-match-0"
+      ],
+      "phonemes": "u vwˈaty yn pˈɔm ?",
+      "oldGitBlob": "ac5dcd568a379f49a4f69b9383f2509e06366eda",
+      "oldBytes": 14060,
+      "sha256": "dc0d761add93ed2b621ea141b9883a6fd0f1c4830930bae3d965220c89e06a42",
+      "bytes": 10988,
+      "seconds": 1.289,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-1.mp3",
+      "text": "Où vois-tu deux pommes ?",
+      "keys": [
+        "atlas/nombres-match-1"
+      ],
+      "phonemes": "u vwˈaty dˈø pˈɔm ?",
+      "oldGitBlob": "b23c04b97fd3e7846dac59e7ca5ca9e2f61543b7",
+      "oldBytes": 14348,
+      "sha256": "f16d2f1c380434d88f077fbb12afb2a6b6af3f096610ae65ce09c198035e6d66",
+      "bytes": 11180,
+      "seconds": 1.319,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-2.mp3",
+      "text": "Où vois-tu trois pommes ?",
+      "keys": [
+        "atlas/nombres-match-2"
+      ],
+      "phonemes": "u vwˈaty tʁwˈa pˈɔm ?",
+      "oldGitBlob": "b579fde936dc50f300eab5545bb31a0aaa134f9f",
+      "oldBytes": 14636,
+      "sha256": "466f571b24bed2b0d52b7517d1a8dded989a1fcc8a11a1c2b5f0ba16b4670bcb",
+      "bytes": 11756,
+      "seconds": 1.37,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-3.mp3",
+      "text": "Où vois-tu quatre pommes ?",
+      "keys": [
+        "atlas/nombres-match-3"
+      ],
+      "phonemes": "u vwˈaty kˈatʁ pˈɔm ?",
+      "oldGitBlob": "0f0634a03e750e49582f430f3d3390f96928e23a",
+      "oldBytes": 15212,
+      "sha256": "9cef5b45a869fdaf1848f22cb162a045f1c8c29e4e4f550ab4bde22adef7ab97",
+      "bytes": 12332,
+      "seconds": 1.457,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-4.mp3",
+      "text": "Où vois-tu cinq pommes ?",
+      "keys": [
+        "atlas/nombres-match-4"
+      ],
+      "phonemes": "u vwˈaty sˈɛ̃k pˈɔm ?",
+      "oldGitBlob": "2dd4587594407bf093659657dd976acc7bc94e32",
+      "oldBytes": 14636,
+      "sha256": "fa707f5f34e844712623c989de06fbfd024c2dda1909c03c5b85cec708a3c281",
+      "bytes": 11756,
+      "seconds": 1.39,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-5.mp3",
+      "text": "Où vois-tu six pommes ?",
+      "keys": [
+        "atlas/nombres-match-5"
+      ],
+      "phonemes": "u vwˈaty sˈi pˈɔm ?",
+      "oldGitBlob": "e137720839fb8410e1358f44629ca2a0ef30da3d",
+      "oldBytes": 14348,
+      "sha256": "311854c634b0edd234f2c0aec715771c5b2fcbae32434f01920c19bfd6f2e145",
+      "bytes": 11372,
+      "seconds": 1.335,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-6.mp3",
+      "text": "Où vois-tu sept pommes ?",
+      "keys": [
+        "atlas/nombres-match-6"
+      ],
+      "phonemes": "u vwˈaty sˈɛt pˈɔm ?",
+      "oldGitBlob": "51f2e3125d45d081ccc42b2da600f83759549141",
+      "oldBytes": 14924,
+      "sha256": "7b5b6c7bea1b7222f25ce89c002e5987c77140fbc7b669d643562f28c51e0f9d",
+      "bytes": 11756,
+      "seconds": 1.371,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-7.mp3",
+      "text": "Où vois-tu huit pommes ?",
+      "keys": [
+        "atlas/nombres-match-7"
+      ],
+      "phonemes": "u vwˈaty yˈi pˈɔm ?",
+      "oldGitBlob": "ea4a4604c7ef3647b8a5734d5f9b731562baf3a5",
+      "oldBytes": 14060,
+      "sha256": "0040b541f66cf9e7b8a530fe2d6227a0c4b12587acb7d45058ea85d2c3c92847",
+      "bytes": 11180,
+      "seconds": 1.317,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-8.mp3",
+      "text": "Où vois-tu neuf pommes ?",
+      "keys": [
+        "atlas/nombres-match-8"
+      ],
+      "phonemes": "u vwˈaty nˈœf pˈɔm ?",
+      "oldGitBlob": "c3a344488554807123d4af978815fa144b5057f6",
+      "oldBytes": 14492,
+      "sha256": "5333c584c1f0f730fcec63c9c86ff72b66c0dde37d7ae2bef6ba556236af41a6",
+      "bytes": 11372,
+      "seconds": 1.344,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-match-9.mp3",
+      "text": "Où vois-tu dix pommes ?",
+      "keys": [
+        "atlas/nombres-match-9"
+      ],
+      "phonemes": "u vwˈaty dˈi pˈɔm ?",
+      "oldGitBlob": "300e67afd9b934f6f6443934cf2b8dc071565fee",
+      "oldBytes": 14204,
+      "sha256": "f61571c5ef603face7849026d767a23add9f5c196896519b694b1ac14debbf22",
+      "bytes": 11180,
+      "seconds": 1.317,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-0.mp3",
+      "text": "un",
+      "keys": [
+        "atlas/nombres-mot-0"
+      ],
+      "phonemes": "ˈœ̃ !",
+      "oldGitBlob": "e02f41f69803848d4229e2ed772b6114e8cc142b",
+      "oldBytes": 6860,
+      "sha256": "6045dd311b4328b3d1acc42def4e514477a9a5c40d753bdef82a59e14e8c69ae",
+      "bytes": 5228,
+      "seconds": 0.575,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "lydˈo tə dˈi : ",
+        "after": ""
+      }
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-1.mp3",
+      "text": "deux",
+      "keys": [
+        "atlas/nombres-mot-1"
+      ],
+      "phonemes": "dˈø.",
+      "oldGitBlob": "134b689d99f7078bc2da8cc90442c38d5d82d251",
+      "oldBytes": 8156,
+      "sha256": "5b598a4b7a95692e399878a480399b23297bd29c73481849d41c97ad03de293f",
+      "bytes": 5612,
+      "seconds": 0.621,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-2.mp3",
+      "text": "trois",
+      "keys": [
+        "atlas/nombres-mot-2"
+      ],
+      "phonemes": "tʁwˈa.",
+      "oldGitBlob": "14621e4128dd94dbd0fef08809a13cfb47ab69cd",
+      "oldBytes": 8732,
+      "sha256": "fa395856bf8c5ccda913334b49b312baf909b6a71000b56c2e381931f3e1c5a2",
+      "bytes": 3500,
+      "seconds": 0.353,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "",
+        "after": " kɔm dɑ̃z œ̃ mˈo."
+      }
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-3.mp3",
+      "text": "quatre",
+      "keys": [
+        "atlas/nombres-mot-3"
+      ],
+      "phonemes": "kˈatʁ",
+      "oldGitBlob": "432d2f67a28221fa767929ac5119fb4a90932230",
+      "oldBytes": 9308,
+      "sha256": "4a515e8ab7637fa9a1876bf482ba5ffda33e184c1a6b83284f653f5e86f8e6f5",
+      "bytes": 6572,
+      "seconds": 0.726,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-4.mp3",
+      "text": "cinq",
+      "keys": [
+        "atlas/nombres-mot-4"
+      ],
+      "phonemes": "sˈɛ̃k",
+      "oldGitBlob": "84e29225640bdff37b1b162c32eb01b3c74ed5ff",
+      "oldBytes": 9596,
+      "sha256": "4bb3ba7f732d0fee3fe41b44ef875ca3fa0689fc7d1c527adacaaeb189224157",
+      "bytes": 6188,
+      "seconds": 0.682,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-5.mp3",
+      "text": "six",
+      "keys": [
+        "atlas/nombres-mot-5"
+      ],
+      "phonemes": "sˈis",
+      "oldGitBlob": "dcbec802f91b344e52c004f65a9f5b1037f9ab0f",
+      "oldBytes": 9020,
+      "sha256": "fa1f6a966d070822c9cfc2a834e17367fec483ebbd8193fc32fa74d8277bc398",
+      "bytes": 6188,
+      "seconds": 0.681,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-6.mp3",
+      "text": "sept",
+      "keys": [
+        "atlas/nombres-mot-6"
+      ],
+      "phonemes": "sˈɛt",
+      "oldGitBlob": "a3fd0eaf83734aac626479a1e4260739d83ab83d",
+      "oldBytes": 9164,
+      "sha256": "1cb757227041d058797cec9df9a873947454bd21a7baa0ccf44b3ef49f1dee1a",
+      "bytes": 5996,
+      "seconds": 0.65,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-7.mp3",
+      "text": "huit",
+      "keys": [
+        "atlas/nombres-mot-7"
+      ],
+      "phonemes": "ɥˈit…",
+      "oldGitBlob": "387de873a8ceda043e8afd3a792e593b9fd015dc",
+      "oldBytes": 8876,
+      "sha256": "d5c867de8a2c4918cfc9f996d830e7f0f9b1a18268cd3eadd46b07e434886864",
+      "bytes": 5612,
+      "seconds": 0.621,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-8.mp3",
+      "text": "neuf",
+      "keys": [
+        "atlas/nombres-mot-8"
+      ],
+      "phonemes": "nˈœf",
+      "oldGitBlob": "876f4b2ae9599e3f7af3422257222298495ba39f",
+      "oldBytes": 9164,
+      "sha256": "37fb56da4fe349a37bb315fa1d171b73a65c0688c39ce7c0993f667698ef0ec8",
+      "bytes": 5228,
+      "seconds": 0.573,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-mot-9.mp3",
+      "text": "dix",
+      "keys": [
+        "atlas/nombres-mot-9"
+      ],
+      "phonemes": "dˈis.",
+      "oldGitBlob": "f9e6477c98038eb8e15d32998a6dd0e08a5c7afc",
+      "oldBytes": 8732,
+      "sha256": "d3b7fd30fea6ba6785b1bba376325412b53d80c4280dbfba1cc52e4909684c8c",
+      "bytes": 4268,
+      "seconds": 0.447,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "",
+        "after": " kɔm dɑ̃z œ̃ mˈo."
+      }
+    },
+    {
+      "path": "/audio/atlas/nombres-order-0.mp3",
+      "text": "Quel nombre vient en premier ?",
+      "keys": [
+        "atlas/nombres-order-0"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ ɑ̃ pʁəmjˈe ?",
+      "oldGitBlob": "25f5742e22af99682d41586b145f0bb7d31147d8",
+      "oldBytes": 16076,
+      "sha256": "d2e2a495e4d541454d9abc089c402ab93ea0ab56ca25ad0f74e1675e5ee98563",
+      "bytes": 12908,
+      "seconds": 1.525,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-order-1.mp3",
+      "text": "Quel nombre vient après un ?",
+      "keys": [
+        "atlas/nombres-order-1"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ apʁˌɛz ˈœ̃ ?",
+      "oldGitBlob": "d8ca128a87dbf708732cd80325bbb22bf2f90be4",
+      "oldBytes": 15500,
+      "sha256": "c52c8d97ca33d809ae78b4134d096987a4afe305c761594d0b34e73dde203873",
+      "bytes": 13292,
+      "seconds": 1.57,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-order-2.mp3",
+      "text": "Quel nombre vient après deux ?",
+      "keys": [
+        "atlas/nombres-order-2"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ apʁˌɛ dˈø ?",
+      "oldGitBlob": "ece52b6d3df36d660309924390fdcbe0a7c8bb25",
+      "oldBytes": 16076,
+      "sha256": "cf484e6a4d2d269840e858d4d2cd058b6be23d4207ff75ddb93a265d28d6d48f",
+      "bytes": 13100,
+      "seconds": 1.538,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-order-3.mp3",
+      "text": "Quel nombre vient après trois ?",
+      "keys": [
+        "atlas/nombres-order-3"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ apʁˌɛ tʁwˈa ?",
+      "oldGitBlob": "481d8a36f1f47d53f67dde646a5fba1f72beab75",
+      "oldBytes": 17228,
+      "sha256": "36174f6bc671e7c6e9f6d2624849e83f8e54f6623f0951c60407b48831ac6b5d",
+      "bytes": 13100,
+      "seconds": 1.559,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-order-4.mp3",
+      "text": "Quel nombre vient après quatre ?",
+      "keys": [
+        "atlas/nombres-order-4"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ apʁˌɛ kˈatʁ ?",
+      "oldGitBlob": "f7f5aabdfe5f376f75afaa0a56c860edb19caac4",
+      "oldBytes": 17804,
+      "sha256": "944f9fc665a052a36d37a5da5e01f9f739505117397bf957ced08103c85c99c8",
+      "bytes": 14060,
+      "seconds": 1.659,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-order-5.mp3",
+      "text": "Quel nombre vient après cinq ?",
+      "keys": [
+        "atlas/nombres-order-5"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ apʁˌɛ sˈɛ̃k ?",
+      "oldGitBlob": "49b1391fa8fbb93881c604d82d95a56cb2816e9d",
+      "oldBytes": 18092,
+      "sha256": "03383eec955e7bd6ad8146f5dc4ae8c619f89c36ee50e2a3d024147d6f31a9fd",
+      "bytes": 13292,
+      "seconds": 1.576,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-order-6.mp3",
+      "text": "Quel nombre vient après six ?",
+      "keys": [
+        "atlas/nombres-order-6"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ apʁˌɛ sˈis ?",
+      "oldGitBlob": "dce82e9d1e8c0f09489543d5560db5ec4e484f5a",
+      "oldBytes": 17516,
+      "sha256": "1c6dfcd6d5ae29cc266891d8859e0f10a33a00d6ce8821f1c8b1479d5add19fe",
+      "bytes": 13676,
+      "seconds": 1.623,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-order-7.mp3",
+      "text": "Quel nombre vient après sept ?",
+      "keys": [
+        "atlas/nombres-order-7"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ apʁˌɛ sˈɛt ?",
+      "oldGitBlob": "91baf1aa53093f71991d65740cc72d5f29f1ee78",
+      "oldBytes": 17660,
+      "sha256": "01d9585e3dd39389de4c3160643e3608cab97e11dca5ee52332b748b7e13a79d",
+      "bytes": 13292,
+      "seconds": 1.582,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-order-8.mp3",
+      "text": "Quel nombre vient après huit ?",
+      "keys": [
+        "atlas/nombres-order-8"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ apʁˌɛ ɥˈit ?",
+      "oldGitBlob": "6c3e4b3cc0e2e6efd4693f725d8021c05b79c41f",
+      "oldBytes": 17228,
+      "sha256": "27f2f5fe8005aebad2ed3430361209a6b647c1708f9c1e09cdc06207a0887e2e",
+      "bytes": 13484,
+      "seconds": 1.608,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/nombres-order-9.mp3",
+      "text": "Quel nombre vient après neuf ?",
+      "keys": [
+        "atlas/nombres-order-9"
+      ],
+      "phonemes": "kɛl nˈɔ̃bʁ vjˈɛ̃ apʁˌɛ nˈœf ?",
+      "oldGitBlob": "fad66ec8861f86a9fdef64724457f7c9f241c4be",
+      "oldBytes": 16940,
+      "sha256": "6e913b8e42bb18e181bc32d25404980cb9c96467e56ca05c2f6e02bfa2b64936",
+      "bytes": 13676,
+      "seconds": 1.625,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/saisons-find-0.mp3",
+      "text": "Quelle est cette saison ?",
+      "keys": [
+        "atlas/saisons-find-0",
+        "atlas/saisons-find-1",
+        "atlas/saisons-find-2",
+        "atlas/saisons-find-3"
+      ],
+      "phonemes": "kɛl ɛ sɛt sɛzˈɔ̃ ?",
+      "oldGitBlob": "86d039c1502a773f8b96c37aa0d89a74f103e858",
+      "oldBytes": 12332,
+      "sha256": "41d0ac585c58e01ffba2a6a59b85cf99c8f3e4c706987158e96bc8bb7b762ec6",
+      "bytes": 10796,
+      "seconds": 1.256,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/saisons-intro.mp3",
+      "text": "Les saisons. Visitons quatre paysages. Les saisons ne se ressemblent pas partout dans le monde.",
+      "keys": [
+        "atlas/saisons-intro"
+      ],
+      "phonemes": "le sɛzˈɔ̃. vizitˈɔ̃ kˈatʁ pɛizˈaʒ. le sɛzˈɔ̃ nə sə ʁəsˈɑ̃bl pa paʁtˈu dɑ̃ lə mˈɔ̃d.",
+      "oldGitBlob": "5844583799df0de649aa145da39cb25149424cac",
+      "oldBytes": 52796,
+      "sha256": "c2a346d1a455be91cdbfe579ccb324344cd6c41e8b9c470c06028a6c75658ea3",
+      "bytes": 41708,
+      "seconds": 5.131,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/saisons-match-0.mp3",
+      "text": "Dans notre imagier, quand le papillon visite-t-il les fleurs ?",
+      "keys": [
+        "atlas/saisons-match-0"
+      ],
+      "phonemes": "dɑ̃ notʁ imaʒjˈe, kɑ̃ lə papijˈɔ̃ vizˈittil le flˈœʁ ?",
+      "oldGitBlob": "215f83dc2a33d0ec362053e61f9c8fc97327f3cc",
+      "oldBytes": 29612,
+      "sha256": "6752e3646666fac89e552968dd4f8856625736e21e104a126a6aceb2e802907a",
+      "bytes": 25004,
+      "seconds": 3.04,
+      "masterLUFS": -20.29
+    },
+    {
+      "path": "/audio/atlas/saisons-match-1.mp3",
+      "text": "Dans notre imagier, en quelle saison emporte-t-on ce parasol ?",
+      "keys": [
+        "atlas/saisons-match-1"
+      ],
+      "phonemes": "dɑ̃ notʁ imaʒjˈe, ɑ̃ kɛl sɛzˈɔ̃ ɑ̃pˈɔʁttɔ̃ sə paʁasˈɔl ?",
+      "oldGitBlob": "e19dfa3ffdba3ab074b267f61451097aabf2a5c1",
+      "oldBytes": 30764,
+      "sha256": "51d20decb80c2b551b03ec5a2246cef996ddacfde48e01327cdb6defdc5525d2",
+      "bytes": 26924,
+      "seconds": 3.287,
+      "masterLUFS": -20.69
+    },
+    {
+      "path": "/audio/atlas/saisons-match-2.mp3",
+      "text": "Dans notre imagier, quand le vent emporte-t-il les feuilles rousses ?",
+      "keys": [
+        "atlas/saisons-match-2"
+      ],
+      "phonemes": "dɑ̃ notʁ imaʒjˈe, kɑ̃ lə vˈɑ̃ ɑ̃pˈɔʁttil le fˈœj ʁˈus ?",
+      "oldGitBlob": "73ef4d3dd2286643411634a3b582a1707eec593f",
+      "oldBytes": 28172,
+      "sha256": "34ceb117bf1205ab2f533526df53ef75d28806d4cbb3d330a70a16574e9d040d",
+      "bytes": 25580,
+      "seconds": 3.098,
+      "masterLUFS": -20.05
+    },
+    {
+      "path": "/audio/atlas/saisons-match-3.mp3",
+      "text": "Dans notre imagier, en quelle saison porte-t-on cette écharpe ?",
+      "keys": [
+        "atlas/saisons-match-3"
+      ],
+      "phonemes": "dɑ̃ notʁ imaʒjˈe, ɑ̃ kɛl sɛzˈɔ̃ pˈɔʁttɔ̃ sɛt eʃˈaʁp ?",
+      "oldGitBlob": "de8d2d2b71368655c8e7ddd2416f3f97bd5839f7",
+      "oldBytes": 29900,
+      "sha256": "4f304069e43acf4b2fa129edef32fcd523a28e3bba2a54c6dab0d8547e561a4a",
+      "bytes": 26156,
+      "seconds": 3.187,
+      "masterLUFS": -21.06
+    },
+    {
+      "path": "/audio/atlas/saisons-mot-0.mp3",
+      "text": "le printemps",
+      "keys": [
+        "atlas/saisons-mot-0"
+      ],
+      "phonemes": "lə pʁɛ̃tˈɑ̃",
+      "oldGitBlob": "799d0b26610527789aff2f87058a24c88b9ff2bf",
+      "oldBytes": 11324,
+      "sha256": "c7fc960fbb48529ed7372005eea5d75a68e98c599133023759572417c19b6bbf",
+      "bytes": 9068,
+      "seconds": 1.04,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/saisons-mot-1.mp3",
+      "text": "l’été",
+      "keys": [
+        "atlas/saisons-mot-1"
+      ],
+      "phonemes": "letˈe.",
+      "oldGitBlob": "cce29dc59bfa02e1e8c159353872ffa074ae81d4",
+      "oldBytes": 9164,
+      "sha256": "ab69302d7a5299e42e1cfc05d20509c429d9fc71a41540352d622a805cf7f702",
+      "bytes": 4460,
+      "seconds": 0.475,
+      "masterLUFS": -20.0,
+      "discardedContext": {
+        "before": "",
+        "after": " kɔm dɑ̃z œ̃ mˈo."
+      }
+    },
+    {
+      "path": "/audio/atlas/saisons-mot-2.mp3",
+      "text": "l’automne",
+      "keys": [
+        "atlas/saisons-mot-2"
+      ],
+      "phonemes": "lotˈɔn",
+      "oldGitBlob": "5cd272e7e1bea75b9237b9c4ea631dc803c6980a",
+      "oldBytes": 10172,
+      "sha256": "800c4b663913986e421ce60be7c5f740912ce9217d1eabd9cadcaa576aaf74f6",
+      "bytes": 7532,
+      "seconds": 0.852,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/atlas/saisons-mot-3.mp3",
+      "text": "l’hiver",
+      "keys": [
+        "atlas/saisons-mot-3"
+      ],
+      "phonemes": "livˈɛʁ",
+      "oldGitBlob": "68c8ee5f7f140329f572d8b71ab47b825aa4a56b",
+      "oldBytes": 10604,
+      "sha256": "8a3d05fd2520f14b5d93f620bf8fa5caa3be0822f9fa6bce86bafe429477dc64",
+      "bytes": 7148,
+      "seconds": 0.795,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/bleu.mp3",
+      "text": "Bleu.",
+      "keys": [
+        "bleu"
+      ],
+      "phonemes": "blˈø…",
+      "oldGitBlob": "1fe77d083d623584e42c978f9d60da0f61513a30",
+      "oldBytes": 9255,
+      "sha256": "a161fc47d2e38aa6da1d7be36426f88d94b7bd75c793ec875e8c0644b9cdcfd4",
+      "bytes": 6188,
+      "seconds": 0.685,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/bravo.mp3",
+      "text": "Bravo les artistes !",
+      "keys": [
+        "bravo:fallback"
+      ],
+      "phonemes": "bʁavˈo lez aʁtˈist !",
+      "oldGitBlob": "97c31dda76c783efc5b8f538df71d04eb63f60d5",
+      "oldBytes": 19313,
+      "sha256": "545b5d131d8a7f85036cee96aeeba119b562f4fcb41ae53df75a370bf14d588d",
+      "bytes": 12140,
+      "seconds": 1.423,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/directed/again.mp3",
+      "text": "Regardons encore une fois.",
+      "keys": [
+        "again"
+      ],
+      "phonemes": "ʁəɡaʁdˈɔ̃z ɑ̃kˌɔʁ yn fwˈa.",
+      "oldGitBlob": "05a3eea4be29f04fed6ed6457f735d7c1d8f6a48",
+      "oldBytes": 19638,
+      "sha256": "ad6586ac7abce6a6a19d975c3c00f5863df2bb426d9eeafea119cebd0d7702dc",
+      "bytes": 13100,
+      "seconds": 1.538,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/directed/bravo.mp3",
+      "text": "Très bel effort ! À bientôt, les artistes !",
+      "keys": [
+        "bravo"
+      ],
+      "phonemes": "tʁɛ bˈɛl efˈɔʁ ! a bjɛ̃tˈoː, lez aʁtˈist !",
+      "oldGitBlob": "a0b220dbc8dcdfe4406dc2ab57996a84bf5a9cb9",
+      "oldBytes": 38604,
+      "sha256": "2b58431e0bd5f896bfd5e9b2718a2929207e8e5be1312f9e7a9612677eb3f664",
+      "bytes": 19628,
+      "seconds": 2.363,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/directed/intro.mp3",
+      "text": "Bonjour les amis ! Bienvenue dans mon atelier !",
+      "keys": [
+        "intro"
+      ],
+      "phonemes": "bɔ̃ʒˈuʁ lez amˈi ! bjɛ̃vnˈy dɑ̃ mɔ̃n atəljˈe !",
+      "oldGitBlob": "9610dec07a1ab5a7591cfa2f247a80dec87179d9",
+      "oldBytes": 35508,
+      "sha256": "b65e61558053ee6a205f8ed0c9612c3b07b324d9838ec6e1d4762bc7a1f52333",
+      "bytes": 20588,
+      "seconds": 2.495,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/find-bleu.mp3",
+      "text": "Où est le bleu ?",
+      "keys": [
+        "find-bleu"
+      ],
+      "phonemes": "u ɛ lə blˈø ?",
+      "oldGitBlob": "70b40527028509910d4207146a6d1dfb139a09c5",
+      "oldBytes": 11679,
+      "sha256": "eda8f2ee3aef673d761d836ba1203b053fd04dc8f3ac7a43f2f6ecb7ca7a85dc",
+      "bytes": 8300,
+      "seconds": 0.957,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/find-jaune.mp3",
+      "text": "Où est le jaune ?",
+      "keys": [
+        "find-jaune"
+      ],
+      "phonemes": "u ɛ lə ʒˈon ?",
+      "oldGitBlob": "efeb771263fb9a65c672130a300b4ed62b25bbed",
+      "oldBytes": 12983,
+      "sha256": "b368400d26854e228979b22fa2d081b96627e29ac9995e8fa7415e0faa6a8f60",
+      "bytes": 9260,
+      "seconds": 1.066,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/find-rouge.mp3",
+      "text": "Où est le rouge ?",
+      "keys": [
+        "find-rouge"
+      ],
+      "phonemes": "u ɛ lə ʁˈuʒ ?",
+      "oldGitBlob": "1b230884458490273ae27764ca40ad8cb0b1ffac",
+      "oldBytes": 13401,
+      "sha256": "ac9af038015b5d7bd4e5b3cc9a9200eaad1f42e97f2f1cea472f5de45b707744",
+      "bytes": 9644,
+      "seconds": 1.122,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/find-vert.mp3",
+      "text": "Où est le vert ?",
+      "keys": [
+        "find-vert"
+      ],
+      "phonemes": "u ɛ lə vˈɛʁ ?",
+      "oldGitBlob": "4ee7e209b774d41923f94dc9b579e259190c9c6c",
+      "oldBytes": 13031,
+      "sha256": "10872a60640323ee7a73294b0169301457f7cff7dd2c2c68fcfeb757050a302d",
+      "bytes": 8684,
+      "seconds": 0.995,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/intro.mp3",
+      "text": "Bonjour ! Découvrons les couleurs avec Ludo !",
+      "keys": [
+        "intro:fallback"
+      ],
+      "phonemes": "bɔ̃ʒˈuʁ ! dekuvʁˈɔ̃ le kulˈœʁ avˌɛk lydˈo !",
+      "oldGitBlob": "f6e759ba833817346e3870d5b39255f382fcc51e",
+      "oldBytes": 35473,
+      "sha256": "2cf3539f2e5851e26cce226b1f21b22e2a376cd2fd7551116e7b679b2f7070da",
+      "bytes": 20396,
+      "seconds": 2.457,
+      "masterLUFS": -20.95
+    },
+    {
+      "path": "/audio/jaune.mp3",
+      "text": "Jaune.",
+      "keys": [
+        "jaune"
+      ],
+      "phonemes": "ʒˈon.",
+      "oldGitBlob": "289b087bd10cf247a0bcdf694af71f98c3a3d10f",
+      "oldBytes": 9779,
+      "sha256": "a0c79e8d556eca35d1d04d152b702bf34d889e9f296c2e2fbc98a15ecfdb978b",
+      "bytes": 6380,
+      "seconds": 0.712,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/rouge.mp3",
+      "text": "Rouge.",
+      "keys": [
+        "rouge"
+      ],
+      "phonemes": "ʁˈuʒ.",
+      "oldGitBlob": "dfc538e27f9cacda4a5229ab6873f71cd9c2dceb",
+      "oldBytes": 10455,
+      "sha256": "f335858a10eef005d0c5a38ced1866386d971aff7094212850436500b42e600e",
+      "bytes": 6956,
+      "seconds": 0.78,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/vert.mp3",
+      "text": "Vert.",
+      "keys": [
+        "vert"
+      ],
+      "phonemes": "vˈɛʁ.",
+      "oldGitBlob": "36afcab4a86a4a9e3d71eed1e60338a9a22e31be",
+      "oldBytes": 10713,
+      "sha256": "a630548d5ba7882fbfd86ee9e90469d6405b868995925b091837192372070742",
+      "bytes": 6380,
+      "seconds": 0.7,
+      "masterLUFS": -20.0
+    },
+    {
+      "path": "/audio/yes.mp3",
+      "text": "Oui, bravo !",
+      "keys": [
+        "yes"
+      ],
+      "phonemes": "wˈi, bʁavˈo !",
+      "oldGitBlob": "511b5c3a6003cd22be9d95c8cf360fa0556e470d",
+      "oldBytes": 15453,
+      "sha256": "c0fad58b2396d38d22a7752c09c61b2f700e489eb6ec199cd11a0e76c719c9dd",
+      "bytes": 8492,
+      "seconds": 0.977,
+      "masterLUFS": -20.0
+    }
+  ]
+}
